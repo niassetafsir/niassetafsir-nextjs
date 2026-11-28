@@ -58,15 +58,15 @@ export default async function HomePage() {
         </h1>
         <p className="font-arabic text-gold/70 text-lg mb-1" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
         <p className="font-english text-sm italic mb-5" style={{ color: FAINT }}>
-          Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His School on the Qurʾān
+          Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
         </p>
 
         <p className="font-english text-[15px] sm:text-lg leading-relaxed mb-5" style={{ color: TEXT }}>
-          Shaykh Ibrāhīm Niasse (d. 1975) explained the Qurʾān throughout his life: in his 1964 Ramaḍān
-          sessions on the whole Qurʾān, and in sermons, letters, treatises and answers to questions
-          brought before him. This collection gathers those explanations, with the commentaries of his
-          students, verse by verse, so that a reader can follow what he said about a verse from one work
-          and one decade to the next.
+          Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in his 1964 Ramaḍān
+          sessions covering the entire Qurʾān, as well as in sermons, letters, treatises, and responses
+          to questions put to him. This collection brings these explanations together with the
+          commentaries of his students, organized verse by verse. Readers can follow how Shaykh Ibrāhīm
+          and his students interpreted a given verse across different works and decades.
         </p>
 
         {/* Search first: most visitors come with a verse or a question. */}

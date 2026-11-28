@@ -41,7 +41,7 @@ export default async function AboutPage() {
         <div className="font-wordmark text-gold text-4xl" dir="rtl" translate="no">منطق الفيضة</div>
         <h1 className="font-english text-gold text-xl font-semibold mt-1">Manṭiq al-Fayḍa</h1>
         <div className="font-english text-white/40 text-sm mt-2 italic">
-          Shaykh Ibrāhīm Niasse and His School on the Qurʾān
+          Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
         </div>
       </div>
       <VerseMarker className="mb-8" />

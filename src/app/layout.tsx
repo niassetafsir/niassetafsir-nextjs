@@ -7,7 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: {
-    default: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His School on the Qurʾān | niassetafsir.org",
+    default: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His Students on the Qurʾān | niassetafsir.org",
     template: "%s | niassetafsir.org",
   },
   description: "Manṭiq al-Fayḍa gathers the passages where Shaykh Ibrāhīm Niasse explains or argues from a Qurʾānic verse — in his tafsīr, treatises, letters, sermons and reported sayings — each documented from its source and indexed verse by verse, with Fī Riyāḍ al-Tafsīr in Arabic and English.",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://niassetafsir.org",
     siteName: "niassetafsir.org",
-    title: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His School on the Qurʾān",
+    title: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His Students on the Qurʾān",
     // No footnote count here. It was "1,994-footnote" while the apparatus held
     // 1,997, and a figure in an Open Graph description is the least visible
     // place a stale number can hide -- it renders in link previews, not on the
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His School on the Qurʾān",
+    title: "Manṭiq al-Fayḍa — Shaykh Ibrāhīm Niasse and His Students on the Qurʾān",
     description: "Every place Shaykh Ibrāhīm Niasse uses a Qurʾānic verse, across his works, indexed verse by verse.",
     images: ["/og-image.png"],
   },

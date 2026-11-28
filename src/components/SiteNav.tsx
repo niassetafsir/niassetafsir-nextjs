@@ -125,7 +125,7 @@ function MobileNav() {
             <div>
               <p className="font-wordmark text-gold text-lg" dir="rtl" translate="no">منطق الفيضة</p>
               <p className="font-english text-[10px]" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                Shaykh Ibrāhīm Niasse and His School on the Qurʾān
+                Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
               </p>
             </div>
             <button onClick={() => setOpen(false)}
@@ -233,7 +233,7 @@ export default function SiteNav() {
               منطق الفيضة
             </span>
             <span className="hidden 2xl:block font-english text-gold/40 text-[8px] leading-tight tracking-wide group-hover:text-gold/60 transition-colors truncate max-w-full">
-              Shaykh Ibrāhīm Niasse and His School on the Qurʾān
+              Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
             </span>
           </Link>
         </div>
