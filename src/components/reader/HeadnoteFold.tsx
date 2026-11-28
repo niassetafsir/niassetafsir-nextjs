@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * The translator's headnote, folded once read. Open on a reader's first visit
@@ -11,6 +11,18 @@ export default function HeadnoteFold({ lessonId, topics, body, author }: {
 }) {
   const key = `headnote-open-${lessonId}`;
   const [open, setOpen] = useState(true);
+  const ref = useRef<HTMLDetailsElement>(null);
+  // The Headnote button in the side panel opens or closes this fold.
+  useEffect(() => { window.dispatchEvent(new CustomEvent('headnote-state', { detail: open })); }, [open]);
+  useEffect(() => {
+    const on = () => {
+      const d = ref.current; if (!d) return;
+      d.open = !d.open;
+      if (d.open) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.addEventListener('headnote-toggle', on);
+    return () => window.removeEventListener('headnote-toggle', on);
+  }, []);
   useEffect(() => {
     try {
       const v = localStorage.getItem(key);
@@ -19,7 +31,7 @@ export default function HeadnoteFold({ lessonId, topics, body, author }: {
     } catch { /* storage unavailable */ }
   }, [key]);
   return (
-    <details className="bp-headnote" open={open} onToggle={e => {
+    <details ref={ref} className="bp-headnote" open={open} onToggle={e => {
       const v = (e.currentTarget as HTMLDetailsElement).open;
       setOpen(v);
       try { localStorage.setItem(key, v ? '1' : '0'); } catch { /* ignore */ }

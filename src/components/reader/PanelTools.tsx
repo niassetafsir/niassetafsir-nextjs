@@ -6,10 +6,16 @@ import { useEffect, useState } from 'react';
  * ways to read it (comparison, citations, overview), which used to be a row of
  * tabs above the text.
  */
-export default function PanelTools({ hasCompare, hasCitations }: { hasCompare: boolean; hasCitations: boolean }) {
+export default function PanelTools({ hasCompare, hasCitations, hasHeadnote = false }: { hasCompare: boolean; hasCitations: boolean; hasHeadnote?: boolean }) {
   const [q, setQ] = useState('');
   const [res, setRes] = useState<{ i: number; n: number } | null>(null);
   const [mode, setMode] = useState('tafsir');
+  const [noteOpen, setNoteOpen] = useState(false);
+  useEffect(() => {
+    const on = (e: Event) => setNoteOpen((e as CustomEvent<boolean>).detail);
+    window.addEventListener('headnote-state', on);
+    return () => window.removeEventListener('headnote-state', on);
+  }, []);
   useEffect(() => {
     const on = (e: Event) => setRes((e as CustomEvent<{ i: number; n: number }>).detail);
     window.addEventListener('reader-search-result', on);
@@ -19,9 +25,12 @@ export default function PanelTools({ hasCompare, hasCitations }: { hasCompare: b
     ['tafsir', 'The lesson'],
     ...(hasCompare ? [['compare', 'Compare with Jalālayn & Rūḥ al-bayān']] : []),
     ...(hasCitations ? [['citations', 'Sources and notes']] : []),
-    ['overview', 'Overview'],
+    // A lesson with a headnote has no Overview: the headnote covers it (AK, 28 Nov).
+    ...(hasHeadnote ? [] : [['overview', 'Overview']]),
   ] as [string, string][];
-  const pick = (m: string) => {
+  // Pressing the open view again closes it and returns to the lesson.
+  const pick = (picked: string) => {
+    const m = picked === mode && picked !== 'tafsir' ? 'tafsir' : picked;
     setMode(m);
     window.dispatchEvent(new CustomEvent('lesson-mode', { detail: m }));
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -34,11 +43,15 @@ export default function PanelTools({ hasCompare, hasCitations }: { hasCompare: b
           placeholder="A word, in English or Arabic" />
         {res && <span className="bp-search-res" aria-live="polite">{res.n ? `${res.i} of ${res.n} · Enter for next` : 'Not found in this lesson'}</span>}
       </form>
-      {modes.length > 1 && (
+      {(modes.length > 1 || hasHeadnote) && (
         <div className="bp-modes">
           {modes.map(([id, label]) => (
             <button key={id} type="button" aria-pressed={mode === id} onClick={() => pick(id)}>{label}</button>
           ))}
+          {hasHeadnote && (
+            <button type="button" aria-pressed={noteOpen}
+              onClick={() => window.dispatchEvent(new CustomEvent('headnote-toggle'))}>Headnote</button>
+          )}
         </div>
       )}
     </div>

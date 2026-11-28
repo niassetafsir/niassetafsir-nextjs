@@ -52,7 +52,7 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
           {bottomContent}
         </div>
         <aside className="bp-aside" aria-label="Contents">
-          <PanelTools hasCompare={hasCompare} hasCitations={hasCitations} />
+          <PanelTools hasCompare={hasCompare} hasCitations={hasCitations} hasHeadnote={!!headnote} />
           <p className="bp-label" style={{ margin: '1.1rem 0 .2rem 4px' }}>Contents</p>
           <p style={{ margin: '0 0 .5rem 4px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--bp-sub)' }}>Volumes of the Arabic edition (Tunis, 2022)</p>
           <VolumeLessonTree volumes={volumes} currentLessonId={lesson.id} density="comfortable" />
