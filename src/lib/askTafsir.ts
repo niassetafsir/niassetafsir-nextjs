@@ -326,10 +326,12 @@ export async function askTafsir(raw: string): Promise<AskAnswer> {
       if (c.path === 'students' && voice !== 'reported') voice = 'student';
       if (c.path !== 'students' && (voice === 'student' || voice === 'reported')) voice = 'niasse';
       let english: string | undefined;
-      // The alignment is paragraph to paragraph. Under a short quotation from a
-      // long paragraph the English would translate other sentences, so it is
-      // shown only when the quotation is most of its paragraph.
-      if (c.lessonId != null && paraIndex != null && ar.length >= 0.6 * paraLen) {
+      // The alignment is paragraph to paragraph. Under a quotation from part of
+      // a paragraph the English would open on other sentences (a quote on
+      // recognition as the spirit of the spirit, the last third of Lesson 16
+      // ¶2, came with that paragraph's English on Q. 6:36), so the English is
+      // shown only when the quotation is the paragraph, near enough whole.
+      if (c.lessonId != null && paraIndex != null && ar.length >= 0.9 * paraLen) {
         const l = en.get(c.lessonId);
         const idx = l?.para2en.get(paraIndex);
         if (l && idx && idx.length) english = idx.map(i => l.paras[i]).filter(Boolean).join(' ');
