@@ -1483,9 +1483,10 @@ html[data-theme='dark'] .lesson-reading-page.book-page {
   --bp-rule: #3A422B; --bp-btn-ink: #141A0E;
   --body-text: var(--bp-ink); --body-sub: var(--bp-sub); --body-faint: #A39C88;
 }
-html .lesson-reading-page.book-page .bp-grid { max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 2.25rem; align-items: flex-start; }
-html .lesson-reading-page.book-page .bp-aside { flex: 1 1 240px; max-width: 280px; position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto; font-family: 'EB Garamond', var(--font-english); }
-html .lesson-reading-page.book-page .bp-main { flex: 999 1 560px; min-width: 0; max-width: 800px; }
+/* Contents panel pinned to the right edge of the window (as on usul.ai); the text takes the rest, centred, up to a comfortable measure. AK 28 Nov. */
+html .lesson-reading-page.book-page .bp-grid { max-width: none; margin: 0; padding: 1.25rem 0 2rem 1.5rem; display: flex; flex-wrap: nowrap; gap: 2.5rem; align-items: flex-start; }
+html .lesson-reading-page.book-page .bp-aside { flex: 0 0 290px; margin-left: auto; padding: 0 1.25rem 0 1.25rem; border-left: 1px solid var(--bp-rule); position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto; font-family: 'EB Garamond', var(--font-english); }
+html .lesson-reading-page.book-page .bp-main { flex: 1 1 auto; min-width: 0; max-width: 980px; margin: 0 auto; }
 @media (max-width: 1023px) { html .lesson-reading-page.book-page .bp-aside { display: none; } html .lesson-reading-page.book-page .bp-grid { padding: 1rem; } }
 html .lesson-reading-page.book-page .bp-label { font: 600 12px/1 'EB Garamond', serif; letter-spacing: .12em; color: var(--bp-sub) !important; text-transform: uppercase; }
 html .lesson-reading-page.book-page .bp-aside details > summary { cursor: pointer; padding: 6px 4px; list-style-position: inside; color: var(--bp-olive) !important; }
