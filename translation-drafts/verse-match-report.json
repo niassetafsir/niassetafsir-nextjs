@@ -168629,27 +168629,9 @@
     "spanCount": 64,
     "spans": [
       {
-        "paraIndex": 1,
+        "paraIndex": 2,
         "spanIndex": 0,
-        "text": "بِسْمِ ٱللَّهِ الرَّحْمَنِ الرَّحِيمِ فُلْ هُوَ اللَّهُ أَحَدُّ",
-        "attests": [
-          {
-            "verse": "112:1",
-            "rule": "align",
-            "mode": "dotted",
-            "run": 4
-          }
-        ],
-        "match": {
-          "verse": "112:1",
-          "score": 0.75,
-          "type": "fuzzy"
-        }
-      },
-      {
-        "paraIndex": 3,
-        "spanIndex": 0,
-        "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
+        "text": "بِسْمِ ٱللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
           {
             "verse": "112:1",
@@ -168669,7 +168651,7 @@
       {
         "paraIndex": 4,
         "spanIndex": 0,
-        "text": "من قرأ قل هو الله أحد ثلاث مرار فكأنما قرأ القرآن أجمع",
+        "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
           {
             "verse": "112:1",
@@ -168678,26 +168660,16 @@
             "run": 4
           }
         ],
-        "match": null
-      },
-      {
-        "paraIndex": 7,
-        "spanIndex": 0,
-        "text": "أخبروه أن اللّه يحبه",
-        "match": null
-      },
-      {
-        "paraIndex": 12,
-        "spanIndex": 0,
-        "text": "الله أوسع من ذلك",
         "match": {
-          "verse": "2:61",
-          "score": 0.75,
-          "type": "fuzzy"
+          "verse": "112:1",
+          "score": 1,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
         }
       },
       {
-        "paraIndex": 14,
+        "paraIndex": 6,
         "spanIndex": 0,
         "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
@@ -168717,37 +168689,37 @@
         }
       },
       {
-        "paraIndex": 15,
+        "paraIndex": 7,
         "spanIndex": 0,
         "text": "فُلْ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 0,
         "text": "فُلْ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 1,
         "text": "هُوَ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 2,
         "text": "اللَّهُ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 3,
         "text": "أَحَدُّ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 4,
         "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ اِ۬للَّهُ اُ۬لصَّمَدُۖ لَمْ يَلِدْ وَلَمْ يُولَدْۖ",
         "attests": [
@@ -168773,7 +168745,7 @@
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 5,
         "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
@@ -168793,61 +168765,61 @@
         }
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 6,
         "text": "هُوَ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 7,
         "text": "اللَّهُ",
         "match": null
       },
       {
-        "paraIndex": 17,
+        "paraIndex": 9,
         "spanIndex": 8,
         "text": "أَحَدٌ",
         "match": null
       },
       {
-        "paraIndex": 18,
+        "paraIndex": 10,
         "spanIndex": 0,
         "text": "هُوَ",
         "match": null
       },
       {
-        "paraIndex": 18,
+        "paraIndex": 10,
         "spanIndex": 1,
         "text": "أللَّه",
         "match": null
       },
       {
-        "paraIndex": 19,
+        "paraIndex": 11,
         "spanIndex": 0,
         "text": "أَحَدٌ",
         "match": null
       },
       {
-        "paraIndex": 20,
+        "paraIndex": 12,
         "spanIndex": 0,
         "text": "هُوَ",
         "match": null
       },
       {
-        "paraIndex": 20,
+        "paraIndex": 12,
         "spanIndex": 1,
         "text": "أللَّه",
         "match": null
       },
       {
-        "paraIndex": 20,
+        "paraIndex": 12,
         "spanIndex": 2,
         "text": "أَحَدُّ",
         "match": null
       },
       {
-        "paraIndex": 20,
+        "paraIndex": 12,
         "spanIndex": 3,
         "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
@@ -168867,7 +168839,7 @@
         }
       },
       {
-        "paraIndex": 20,
+        "paraIndex": 12,
         "spanIndex": 4,
         "text": "قُلْ هُوَ اَ۬للَّهُ أَحَدٌۖ",
         "attests": [
@@ -168887,19 +168859,19 @@
         }
       },
       {
-        "paraIndex": 21,
+        "paraIndex": 13,
         "spanIndex": 0,
         "text": "الصَّمَدُ",
         "match": null
       },
       {
-        "paraIndex": 21,
+        "paraIndex": 13,
         "spanIndex": 1,
         "text": "الصَمَدٌ",
         "match": null
       },
       {
-        "paraIndex": 22,
+        "paraIndex": 14,
         "spanIndex": 0,
         "text": "هُوَ اَ۬للَّهُ أَحَدٌۖ اِ۬للَّهُ اُ۬لصَّمَدُۖ",
         "attests": [
@@ -168918,7 +168890,7 @@
         }
       },
       {
-        "paraIndex": 22,
+        "paraIndex": 14,
         "spanIndex": 1,
         "text": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
         "attests": [
@@ -168938,7 +168910,7 @@
         }
       },
       {
-        "paraIndex": 22,
+        "paraIndex": 14,
         "spanIndex": 2,
         "text": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
         "attests": [
@@ -168958,7 +168930,7 @@
         }
       },
       {
-        "paraIndex": 22,
+        "paraIndex": 14,
         "spanIndex": 3,
         "text": "لَمْ يَلِد وَلَمْ يُولَدٌ",
         "attests": [
@@ -168978,13 +168950,27 @@
         }
       },
       {
-        "paraIndex": 26,
+        "paraIndex": 18,
         "spanIndex": 0,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ ٱلرَّحِيمِ فُلَ اَعْوذُ بِرَبِّ اِلْبَلَوِ",
-        "match": null
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ ٱلرَّحِيمِ قُلَ اَعُوذُ بِرَبِّ اِ۬لْفَلَقِ",
+        "attests": [
+          {
+            "verse": "113:1",
+            "rule": "align",
+            "mode": "plain",
+            "run": 4
+          }
+        ],
+        "match": {
+          "verse": "113:1",
+          "score": 1,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
+        }
       },
       {
-        "paraIndex": 27,
+        "paraIndex": 19,
         "spanIndex": 0,
         "text": "قُلَ أَعُوذُ بِرَبِّ النَّاسٍ",
         "attests": [
@@ -169004,7 +168990,7 @@
         }
       },
       {
-        "paraIndex": 27,
+        "paraIndex": 19,
         "spanIndex": 1,
         "text": "قُلَ اَعُوذُ بِرَبِّ اِ۬لْفَلَقِ",
         "attests": [
@@ -169024,13 +169010,13 @@
         }
       },
       {
-        "paraIndex": 27,
+        "paraIndex": 19,
         "spanIndex": 2,
         "text": "بِرَبِّ اِ۬لْفَلَقِ",
         "match": null
       },
       {
-        "paraIndex": 27,
+        "paraIndex": 19,
         "spanIndex": 3,
         "text": "غَاسِقٍ اِذَا وَقَبَ",
         "match": {
@@ -169042,13 +169028,19 @@
         }
       },
       {
-        "paraIndex": 32,
+        "paraIndex": 24,
         "spanIndex": 0,
-        "text": "بِسْمِ اللَّهِ ٱلرَّحْمَنِ الرَّحِيمِ فُلَ يا محمد وآعْوذْ",
+        "text": "بِسْمِ اللَّهِ ٱلرَّحْمَنِ الرَّحِيمِ قُلَ",
         "match": null
       },
       {
-        "paraIndex": 33,
+        "paraIndex": 24,
+        "spanIndex": 1,
+        "text": "أَعُوذُ",
+        "match": null
+      },
+      {
+        "paraIndex": 25,
         "spanIndex": 0,
         "text": "بِرَبِّ النَّاسِ مَلِكِ ٱلنَّاسِ إِلَهِ النَّاسِ",
         "attests": [
@@ -169072,7 +169064,7 @@
         }
       },
       {
-        "paraIndex": 33,
+        "paraIndex": 25,
         "spanIndex": 1,
         "text": "مِن شَرِّ اِ۬لْوَسْوَاسِ اِ۬لْخَنَّاسِ",
         "attests": [
@@ -169092,13 +169084,38 @@
         }
       },
       {
-        "paraIndex": 33,
+        "paraIndex": 25,
         "spanIndex": 2,
+        "text": "اَ۬لذِے يُوَسْوِسُ فِيِ صُدُورِ ٱلنَّاسِ مِنَ الْجِنَّةِ وَالنَّاس",
+        "attests": [
+          {
+            "verse": "114:5",
+            "rule": "align",
+            "mode": "plain",
+            "run": 8
+          },
+          {
+            "verse": "114:6",
+            "rule": "align",
+            "mode": "plain",
+            "run": 8
+          }
+        ],
+        "match": {
+          "verse": "114:5-114:6",
+          "score": 1,
+          "type": "pair",
+          "scope": "none"
+        }
+      },
+      {
+        "paraIndex": 25,
+        "spanIndex": 3,
         "text": "الْخَنَّاسِ",
         "match": null
       },
       {
-        "paraIndex": 34,
+        "paraIndex": 26,
         "spanIndex": 0,
         "text": "بِرَبِّ ٱلنَّاسِ مَلِكِ النَّاس إِلَهِ النَّاسِ",
         "attests": [
@@ -169122,13 +169139,13 @@
         }
       },
       {
-        "paraIndex": 39,
+        "paraIndex": 31,
         "spanIndex": 0,
         "text": "بِسْمِ اللَّهِ الرَّحْمَنِ اِلرَّحِيمِ",
         "match": null
       },
       {
-        "paraIndex": 39,
+        "paraIndex": 31,
         "spanIndex": 1,
         "text": "اِلْحَمْدُ لِلهِ رَبِّ الْعَلَمِينَ",
         "match": {
@@ -169145,7 +169162,7 @@
         }
       },
       {
-        "paraIndex": 39,
+        "paraIndex": 31,
         "spanIndex": 2,
         "text": "الرَّحْمَنِ الرَّحِيمِ",
         "attests": [
@@ -169159,37 +169176,45 @@
         "match": null
       },
       {
-        "paraIndex": 40,
+        "paraIndex": 32,
         "spanIndex": 0,
         "text": "نَعْبُدْ",
         "match": null
       },
       {
-        "paraIndex": 40,
+        "paraIndex": 32,
         "spanIndex": 1,
         "text": "وَإِيَّاكَ",
         "match": null
       },
       {
-        "paraIndex": 41,
+        "paraIndex": 33,
         "spanIndex": 0,
         "text": "نَسْتَعِين",
         "match": null
       },
       {
-        "paraIndex": 41,
+        "paraIndex": 33,
         "spanIndex": 1,
-        "text": "إهْدِنَا ألصِّرَاط الْمُسْتَقِيمَ",
+        "text": "إهْدِنَا اَ۬لصِّرَٰطَ الْمُسْتَقِيمَ",
+        "attests": [
+          {
+            "verse": "1:6",
+            "rule": "align",
+            "mode": "plain",
+            "run": 3
+          }
+        ],
         "match": {
           "verse": "1:6",
-          "score": 0.95,
+          "score": 1,
           "type": "substring",
           "scope": "none",
           "within": "clause"
         }
       },
       {
-        "paraIndex": 41,
+        "paraIndex": 33,
         "spanIndex": 2,
         "text": "صِرَٰطَ اَ۬لذِينَ أَنْعَمْتَ عَلَيْهِمْ",
         "match": {
@@ -169201,47 +169226,82 @@
         }
       },
       {
-        "paraIndex": 43,
+        "paraIndex": 35,
         "spanIndex": 0,
-        "text": "عَبْرِ ٱلْتَعْصَّوبِ عَلَّيْهِمْ",
-        "match": null
+        "text": "غَيْرِ اِ۬لْمَغْضُوبِ عَلَيْهِمْ",
+        "match": {
+          "verse": "1:7",
+          "score": 0.33,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
+        }
       },
       {
-        "paraIndex": 44,
+        "paraIndex": 35,
+        "spanIndex": 1,
+        "text": "صِرَٰطَ اَ۬لذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+        "match": {
+          "verse": "1:7",
+          "score": 0.41,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
+        }
+      },
+      {
+        "paraIndex": 36,
         "spanIndex": 0,
         "text": "وَلا الضَّالِينَ",
         "match": null
       },
       {
-        "paraIndex": 46,
+        "paraIndex": 38,
         "spanIndex": 0,
         "text": "بِسْمِ اللَهِ الرَّحْمَنِ الرَّحِيمِ",
         "match": null
       },
       {
-        "paraIndex": 48,
+        "paraIndex": 40,
         "spanIndex": 0,
         "text": "ذَلِكَ الْكِتَبُ",
         "match": null
       },
       {
-        "paraIndex": 48,
+        "paraIndex": 40,
         "spanIndex": 1,
-        "text": "لا رَيْبٌ جِيهِ",
+        "text": "لا رَيْبٌ فِيهِۖ",
         "match": {
           "verse": "2:2",
-          "score": 0.67,
-          "type": "fuzzy"
+          "score": 0.31,
+          "type": "ambiguous",
+          "scope": "none",
+          "candidates": [
+            "2:2",
+            "3:9",
+            "3:25",
+            "4:87",
+            "6:12",
+            "10:37",
+            "17:99",
+            "18:21",
+            "22:7",
+            "32:2",
+            "40:59",
+            "42:7",
+            "45:26",
+            "45:32"
+          ]
         }
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 0,
         "text": "هُدىً لِلْمُتَّقِينَ",
         "match": null
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 1,
         "text": "ألذِينَ يُومِنُونَ بِالْغَيْبِ",
         "match": {
@@ -169253,26 +169313,45 @@
         }
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 2,
         "text": "وَيُقِيمُونَ الصَّلَوَةَ",
         "match": null
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 3,
         "text": "ارجع فصل فإنك لم تصل",
         "match": null
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 4,
         "text": "ارجع فصل فإنك لم تصل",
         "match": null
       },
       {
-        "paraIndex": 50,
+        "paraIndex": 42,
         "spanIndex": 5,
+        "text": "وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَۖ",
+        "match": {
+          "verse": "8:3",
+          "score": 0.47,
+          "type": "ambiguous",
+          "scope": "none",
+          "candidates": [
+            "2:3",
+            "8:3",
+            "22:35",
+            "28:54",
+            "32:16",
+            "42:38"
+          ]
+        }
+      },
+      {
+        "paraIndex": 42,
+        "spanIndex": 6,
         "text": "لا رَيْبَ فِيهِ",
         "match": {
           "verse": "2:2",
@@ -169298,20 +169377,14 @@
         }
       },
       {
-        "paraIndex": 50,
-        "spanIndex": 6,
-        "text": "هُدىً لِلْمُتَّفِيرَ",
+        "paraIndex": 42,
+        "spanIndex": 7,
+        "text": "هُدࣰي لِّلْمُتَّقِينَ",
         "match": null
       },
       {
-        "paraIndex": 52,
-        "spanIndex": 0,
-        "text": "وَمِمَّا زرَفْهمْ يُنجِفَونَ",
-        "match": null
-      },
-      {
-        "paraIndex": 52,
-        "spanIndex": 1,
+        "paraIndex": 42,
+        "spanIndex": 8,
         "text": "اَ۬لذِينَ يُومِنُونَ بِالْغَيْبِ وَيُقِيمُونَ اَ۬لصَّلَوٰةَ",
         "match": {
           "verse": "2:3",
@@ -169322,7 +169395,7 @@
         }
       },
       {
-        "paraIndex": 53,
+        "paraIndex": 43,
         "spanIndex": 0,
         "text": "وَبِالآَخِرَةِ هُمْ يُوقِنُونَ أُوْلِّيكَ عَلَىٰ هَدىً مِن رَبِّهِمْ وَأَوْلِّيِكَ هُمَ الْمَفْلِحُونَ",
         "match": {
@@ -169332,7 +169405,7 @@
         }
       },
       {
-        "paraIndex": 53,
+        "paraIndex": 43,
         "spanIndex": 1,
         "text": "يُومِنُونَ بِمَا أنزِلَ إِلَيْكَ",
         "match": {
@@ -169348,6 +169421,60 @@
       }
     ],
     "paraAttests": {
+      "5": [
+        {
+          "verse": "112:1",
+          "rule": "align",
+          "mode": "plain",
+          "run": 4
+        }
+      ],
+      "6": [
+        {
+          "verse": "2:163",
+          "rule": "align",
+          "mode": "plain",
+          "run": 9
+        }
+      ],
+      "7": [
+        {
+          "verse": "108:1",
+          "rule": "align",
+          "mode": "plain",
+          "run": 7
+        },
+        {
+          "verse": "108:2",
+          "rule": "align",
+          "mode": "plain",
+          "run": 7
+        },
+        {
+          "verse": "109:1",
+          "rule": "align",
+          "mode": "plain",
+          "run": 11
+        },
+        {
+          "verse": "109:2",
+          "rule": "align",
+          "mode": "plain",
+          "run": 11
+        },
+        {
+          "verse": "110:1",
+          "rule": "align",
+          "mode": "plain",
+          "run": 5
+        },
+        {
+          "verse": "112:1",
+          "rule": "align",
+          "mode": "plain",
+          "run": 4
+        }
+      ],
       "8": [
         {
           "verse": "112:1",
@@ -169356,57 +169483,7 @@
           "run": 4
         }
       ],
-      "10": [
-        {
-          "verse": "112:1",
-          "rule": "align",
-          "mode": "plain",
-          "run": 4
-        }
-      ],
-      "11": [
-        {
-          "verse": "112:1",
-          "rule": "align",
-          "mode": "plain",
-          "run": 4
-        }
-      ],
-      "15": [
-        {
-          "verse": "108:1",
-          "rule": "align",
-          "mode": "plain",
-          "run": 3
-        },
-        {
-          "verse": "109:1",
-          "rule": "align",
-          "mode": "dotted",
-          "run": 11
-        },
-        {
-          "verse": "109:2",
-          "rule": "align",
-          "mode": "plain",
-          "run": 10
-        },
-        {
-          "verse": "112:1",
-          "rule": "align",
-          "mode": "plain",
-          "run": 4
-        }
-      ],
-      "16": [
-        {
-          "verse": "112:1",
-          "rule": "align",
-          "mode": "dotted",
-          "run": 4
-        }
-      ],
-      "17": [
+      "9": [
         {
           "verse": "108:1",
           "rule": "align",
@@ -169414,45 +169491,81 @@
           "run": 3
         }
       ],
-      "21": [
+      "13": [
         {
           "verse": "112:1",
           "rule": "align",
-          "mode": "dotted",
+          "mode": "plain",
           "run": 6
         },
         {
           "verse": "112:2",
           "rule": "align",
           "mode": "plain",
-          "run": 5
+          "run": 6
         }
       ],
-      "22": [
+      "14": [
         {
           "verse": "112:1",
           "rule": "align",
-          "mode": "dotted",
+          "mode": "plain",
           "run": 4
+        },
+        {
+          "verse": "112:4",
+          "rule": "align",
+          "mode": "plain",
+          "run": 9
         }
       ],
-      "27": [
+      "19": [
         {
           "verse": "113:2",
           "rule": "align",
           "mode": "plain",
-          "run": 4
-        }
-      ],
-      "33": [
+          "run": 9
+        },
         {
-          "verse": "114:6",
+          "verse": "113:3",
+          "rule": "align",
+          "mode": "plain",
+          "run": 9
+        },
+        {
+          "verse": "113:4",
+          "rule": "align",
+          "mode": "plain",
+          "run": 5
+        },
+        {
+          "verse": "113:5",
           "rule": "align",
           "mode": "plain",
           "run": 7
         }
       ],
-      "35": [
+      "26": [
+        {
+          "verse": "113:2",
+          "rule": "align",
+          "mode": "plain",
+          "run": 18
+        },
+        {
+          "verse": "113:3",
+          "rule": "align",
+          "mode": "plain",
+          "run": 18
+        },
+        {
+          "verse": "113:4",
+          "rule": "align",
+          "mode": "plain",
+          "run": 18
+        }
+      ],
+      "27": [
         {
           "verse": "114:2",
           "rule": "align",
@@ -169466,7 +169579,7 @@
           "run": 5
         }
       ],
-      "37": [
+      "29": [
         {
           "verse": "113:1",
           "rule": "align",
@@ -169474,7 +169587,7 @@
           "run": 4
         }
       ],
-      "40": [
+      "32": [
         {
           "verse": "1:4",
           "rule": "align",
@@ -169482,7 +169595,7 @@
           "run": 3
         }
       ],
-      "48": [
+      "40": [
         {
           "verse": "2:1",
           "rule": "align",
@@ -169496,44 +169609,96 @@
           "run": 3
         }
       ],
-      "58": [
+      "42": [
+        {
+          "verse": "2:3",
+          "rule": "align",
+          "mode": "plain",
+          "run": 8
+        },
+        {
+          "verse": "23:2",
+          "rule": "align",
+          "mode": "plain",
+          "run": 5
+        }
+      ],
+      "45": [
+        {
+          "verse": "8:64",
+          "rule": "align",
+          "mode": "plain",
+          "run": 8
+        },
+        {
+          "verse": "92:17",
+          "rule": "align",
+          "mode": "plain",
+          "run": 6
+        },
+        {
+          "verse": "92:18",
+          "rule": "align",
+          "mode": "plain",
+          "run": 6
+        }
+      ],
+      "47": [
         {
           "verse": "1:2",
           "rule": "align",
           "mode": "plain",
-          "run": 8
+          "run": 24
         },
         {
           "verse": "1:3",
           "rule": "align",
           "mode": "plain",
-          "run": 8
+          "run": 24
         },
         {
           "verse": "1:4",
           "rule": "align",
-          "mode": "lamnun",
-          "run": 12
+          "mode": "plain",
+          "run": 24
+        },
+        {
+          "verse": "1:5",
+          "rule": "align",
+          "mode": "plain",
+          "run": 24
+        },
+        {
+          "verse": "1:6",
+          "rule": "align",
+          "mode": "plain",
+          "run": 24
         }
       ],
-      "60": [
+      "48": [
         {
           "verse": "112:1",
           "rule": "align",
-          "mode": "dotted",
-          "run": 11
+          "mode": "plain",
+          "run": 15
         },
         {
           "verse": "112:2",
           "rule": "align",
           "mode": "plain",
-          "run": 10
+          "run": 15
         },
         {
           "verse": "112:3",
           "rule": "align",
           "mode": "plain",
-          "run": 10
+          "run": 15
+        },
+        {
+          "verse": "112:4",
+          "rule": "align",
+          "mode": "plain",
+          "run": 15
         }
       ]
     }
