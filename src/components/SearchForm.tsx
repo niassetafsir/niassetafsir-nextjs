@@ -67,7 +67,7 @@ export default function SearchForm({
       </div>
       <button type="submit"
         className="bg-gold font-english text-base font-semibold px-6 py-3.5 sm:py-3 rounded-lg whitespace-nowrap transition-opacity hover:opacity-90"
-        style={{ background: 'var(--gold, #C9A84C)', color: '#0D1F0A', border: '1px solid var(--gold, #C9A84C)' }}>
+        style={{ background: 'var(--gold, #C9A84C)', color: 'var(--on-gold, #0D1F0A)', border: '1px solid var(--gold, #C9A84C)' }}>
         Search
       </button>
     </form>

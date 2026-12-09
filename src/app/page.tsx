@@ -4,6 +4,7 @@ import { SURAH_LIST } from '@/lib/verseRanges';
 import { showcaseCards, SHOWCASE_VERSE, beyondIndex, studentIndex } from '@/lib/homeShowcase';
 import topicsData from '@/data/topics.json';
 import VerseMarker from '@/components/VerseMarker';
+import VersePicker from '@/components/VersePicker';
 
 const FAINT = 'var(--body-faint, rgba(232,232,224,0.45))';
 const SUB = 'var(--body-sub, rgba(232,232,224,0.70))';
@@ -75,6 +76,11 @@ export default async function HomePage() {
         {/* Search first: most visitors come with a verse or a question. */}
         <SearchForm ayahCounts={SURAH_LIST.map(s => s.ayahCount)} />
 
+        {/* Straight to a verse: sūra, then āya. */}
+        <div className="mt-3 text-left">
+          <VersePicker surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
+        </div>
+
         <div className="flex flex-wrap justify-center gap-2 mt-3">
           {examples.map(e => (
             <Link key={e.q} href={`/search?q=${encodeURIComponent(e.q)}`}
@@ -83,11 +89,6 @@ export default async function HomePage() {
               {e.label}
             </Link>
           ))}
-          <Link href="/verse"
-            className="font-english text-[13px] rounded-full border px-3 py-1 transition-colors hover:border-gold/60"
-            style={{ borderColor: LINE, color: GOLD }}>
-            Go to a verse →
-          </Link>
         </div>
 
         <p className="font-english text-[12px] mt-6 mb-2" style={{ color: FAINT }}>Topics</p>

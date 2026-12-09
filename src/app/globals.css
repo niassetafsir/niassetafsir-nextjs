@@ -223,6 +223,7 @@ body {
 }
 @media (max-width: 767px) {
 [data-theme="light"] {
+  --on-gold: #F3EAD3;
   --panel-title-en: rgba(22,22,22,0.85);
   --panel-header-text: rgba(22,22,22,0.85);
   --panel-header-bg: rgba(243,234,211,0.97);
@@ -1789,6 +1790,8 @@ html .lesson-reading-page.book-page .bp-headnote > summary i { font-weight: 400;
 html .lesson-reading-page.book-page .bp-headnote p { font: calc(1rem * var(--reading-en-scale, 1))/1.6 'EB Garamond', serif; color: var(--bp-ink) !important; text-align: justify; margin: .7rem 0 0; }
 html .lesson-reading-page.book-page .bp-headnote .bp-topics b { font: 600 12px 'EB Garamond', serif; letter-spacing: .14em; color: var(--bp-olive) !important; margin-right: .6em; }
 html .lesson-reading-page.book-page .bp-headnote .bp-sig { text-align: right; font-style: italic; }
+html .lesson-reading-page.book-page .bp-headnote > .bp-hn-title { font: 600 13px 'EB Garamond', serif; letter-spacing: .14em; color: var(--bp-olive) !important; }
+html .lesson-reading-page.book-page .bp-headnote > .bp-hn-title i { font-weight: 400; letter-spacing: 0; color: var(--bp-sub) !important; }
 html .lesson-reading-page.book-page .bp-book { margin-top: 1.2rem; padding: .9rem; border: 1px solid var(--bp-gold); background: var(--bp-panel); display: flex; flex-direction: column; gap: .4rem; font-family: 'EB Garamond', serif; }
 html .lesson-reading-page.book-page .bp-book a.bp-order { background: var(--bp-olive); color: var(--bp-btn-ink) !important; text-align: center; padding: .55rem .8rem; border-radius: 4px; font-weight: 600; }
 html .lesson-reading-page.book-page .book-reader { font-family: 'EB Garamond', var(--font-english); }
@@ -2120,4 +2123,8 @@ html[data-theme="light"] button[role="tab"][aria-selected="true"] { color: #F3EA
 }
 @media (max-width: 767px) {
 [data-theme="light"] .home-cover { padding-bottom: 10px !important; }
+}
+/* Submit buttons on the maroon fill take paper-coloured text on phones. */
+@media (max-width: 767px) {
+  [data-theme="light"] button[type="submit"][style*="--gold"] { color: var(--on-gold, #F3EAD3) !important; }
 }

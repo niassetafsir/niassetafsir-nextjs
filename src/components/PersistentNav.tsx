@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { MOBILE_BAR, OPEN_MENU_EVENT, activeTab, type MobileTab } from '@/lib/nav';
 
 /**
@@ -21,6 +22,24 @@ import { MOBILE_BAR, OPEN_MENU_EVENT, activeTab, type MobileTab } from '@/lib/na
 
 export default function PersistentNav() {
   const pathname = usePathname();
+  // Out of the way while the reader scrolls down; back as soon as they
+  // scroll up, or reach the top or the foot of the page.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    setHidden(false);
+    const on = () => {
+      const y = window.scrollY;
+      const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+      if (y < 80 || atEnd) setHidden(false);
+      else if (y > lastY.current + 6) setHidden(true);
+      else if (y < lastY.current - 6) setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [pathname]);
 
   // The lesson page has its own navigation -- the drawer and the prev/next card
   // -- and the bar would eat screen height during reading, which on a phone is
@@ -43,6 +62,8 @@ export default function PersistentNav() {
         backdropFilter: 'blur(12px)',
         borderColor: 'var(--persistent-nav-border, rgba(201,168,76,0.12))',
         paddingBottom: 'env(safe-area-inset-bottom)',
+        transform: hidden ? 'translateY(100%)' : 'none',
+        transition: 'transform 200ms ease',
       }}>
       {MOBILE_BAR.map(t => {
         const on = !isHome && active?.id === t.id;

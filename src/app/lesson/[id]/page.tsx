@@ -25,7 +25,6 @@ import path from 'path';
 import ComparativeCommentary from '@/components/ComparativeCommentary';
 import BookLayout from '@/components/reader/BookLayout';
 import BookReader, { type ReaderBlock } from '@/components/reader/BookReader';
-import HeadnoteFold from '@/components/reader/HeadnoteFold';
 import headnotes from '@/data/headnotes.json';
 import { volumesFromLessons } from '@/lib/volumes';
 import { injectFootnoteLinks, injectVerseNumbers, highlightEnVerses, stripEnFootnotes } from '@/lib/textInject';
@@ -288,27 +287,30 @@ export default async function LessonPage({ params }: { params: { id: string } })
         <LessonCitations lessonId={lesson.id} />
       </>}
       overview={<>
-        {/* Summary and notes are different things and are no longer alternatives.
-            This panel used to try the note first and fall back to the summary,
-            which meant a lesson with a note would have shown no overview at all
-            -- and, since every note was null, the branch never ran. The summary
-            describes what the lesson covers; a note argues about it. */}
-        <div className="p-5" dir="ltr">
-          <div className="mb-3 pb-3 border-b border-gold/15">
-            <div className="font-english text-white/40 text-xs italic">
-              Lesson overview
-            </div>
+        {/* The translator's headnote is the lesson's overview (AK, 9 Dec 2026):
+            it opens from the Overview tab, not above the text. A lesson
+            without a headnote keeps its one-paragraph summary. */}
+        {hn ? (
+          <div className="bp-headnote bp-overview" dir="ltr">
+            <div className="bp-hn-title">OVERVIEW <i>· by the translator</i></div>
+            <p className="bp-topics"><b>KEY TOPICS</b>{hn.topics.join(' · ')}</p>
+            {hn.body.map((para, i) => <p key={i}>{para}</p>)}
+            <p className="bp-sig">{hn.author}</p>
           </div>
-          {/* All 56 lessons carry a summary, so the "forthcoming" fallback that
-              used to sit here could never render. A lesson that somehow lacks
-              one now shows nothing rather than a promise. */}
-          {lesson.lessonSummary && (
-            <p className="font-english text-sm leading-7" style={{color:'var(--body-text, rgba(255,255,255,0.75))'}}>
-              {lesson.lessonSummary}
-            </p>
-          )}
-
-        </div>
+        ) : (
+          <div className="p-5" dir="ltr">
+            <div className="mb-3 pb-3 border-b border-gold/15">
+              <div className="font-english text-white/40 text-xs italic">
+                Lesson overview
+              </div>
+            </div>
+            {lesson.lessonSummary && (
+              <p className="font-english text-sm leading-7" style={{color:'var(--body-text, rgba(255,255,255,0.75))'}}>
+                {lesson.lessonSummary}
+              </p>
+            )}
+          </div>
+        )}
       </>}
     />
     </>
@@ -346,7 +348,6 @@ export default async function LessonPage({ params }: { params: { id: string } })
         volumes={volumesFromLessons(lessonIndex) as any}
         jumpVerses={jumpVerses}
         topContent={topContent}
-        headnote={hn ? <HeadnoteFold lessonId={lesson.id} topics={hn.topics} body={hn.body} author={hn.author} /> : null}
         bottomContent={bottomContent}
         hasCompare={!!(jalalaynArabicText || ruhArabicText)}
         hasCitations={hasApparatus(lesson.id)}

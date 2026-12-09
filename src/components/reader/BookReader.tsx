@@ -127,7 +127,11 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     } catch { /* storage unavailable */ }
     const q = new URLSearchParams(window.location.search);
     let para: number | null = null;
+    const hash = /^#ar-para-(\d+)$/.exec(window.location.hash);
     if (q.get('para') !== null) para = Number(q.get('para'));
+    // Links from verse pages, search and the home page address a passage as
+    // #ar-para-N; the anchor only exists once its page is open, so open it.
+    else if (hash) para = Number(hash[1]);
     else if (q.get('verse') && verseParas[q.get('verse') as string] !== undefined) para = verseParas[q.get('verse') as string];
     if (para !== null && blockOfPara.has(para)) {
       const bi = blockOfPara.get(para) as number;

@@ -97,7 +97,7 @@ export default function VersePicker({
         type="submit"
         disabled={!valid}
         className="font-english text-[13px] font-semibold rounded-lg px-3.5 py-1.5 transition-opacity disabled:opacity-40"
-        style={{ background: 'var(--gold, #C9A84C)', color: '#0D1F0A' }}
+        style={{ background: 'var(--gold, #C9A84C)', color: 'var(--on-gold, #0D1F0A)' }}
       >
         Go
       </button>
