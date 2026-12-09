@@ -25,18 +25,19 @@ export const SHOWN_ACTS: ReadonlySet<ExegeticalAct> = new Set<ExegeticalAct>([
 // Keyed by locus and verse; the corpus data is unchanged.
 const ARGUED_APPLICATIONS: ReadonlySet<string> = new Set([
   'rihlat-077:9:91', 'kashif-237:62:3',
-  'qanabil-p05-07:13:39', 'qanabil-p42-39:99:2',
   // Allusions read one by one (AK, 27 Nov 2026: "do them"). An allusion
-  // shows only where the verse is read or argued from: the nearness verses
-  // and the caliphate argument in al-Qanābil, the two "names" of 89:3, the
-  // women among "the chosen" in the Tadhyīl. Travel narrative, greetings,
+  // shows only where the verse is read or argued from: the women among
+  // "the chosen" in the Tadhyīl. Travel narrative, greetings,
   // closing prayers and borrowed phrasing stay off.
   'kashif-246:38:47',
+  // al-Qanābil: only where al-Mishrī sets out what the verse means (AK, 9 Dec
+  // 2026: "not full complete quotes... passing remarks. i want prose that is
+  // intentionally quranic commentary"). The nearness verses (his distinction
+  // between nearness of the Essence and nearness of help), the two readings
+  // of 89:3, and the guile and scheming of Allah stay; borrowed phrases and
+  // passing references come off.
   'qanabil-p04-01:3:54', 'qanabil-p05-02:50:16', 'qanabil-p05-03:8:24', 'qanabil-p05-04:7:56',
-  'qanabil-p05-05:53:9', 'qanabil-p05-06:21:87', 'qanabil-p06-08:98:6', 'qanabil-p07-09:98:7',
-  'qanabil-p07-10:89:28', 'qanabil-p10-12:25:70', 'qanabil-p18-18:2:30', 'qanabil-p18-18:38:26',
-  'qanabil-p18-19:9:30', 'qanabil-p23-23:4:150', 'qanabil-p29-27:89:3', 'qanabil-p31-29:56:30',
-  'qanabil-p40-34:89:3', 'qanabil-p42-37:48:4', 'qanabil-p42-38:57:20',
+  'qanabil-p29-27:89:3', 'qanabil-p40-34:89:3',
 ]);
 
 // Passages in verse. AK, 27 Nov 2026: "i want only prose." The three
@@ -66,6 +67,10 @@ const NOT_COMMENTARY: ReadonlySet<string> = new Set([
   'mawsua8-sabil-022:37:164', 'mawsua4-mawlid-jumua1381-001:22:47', 'mawsua4-yawm-akhir-003:22:47',
   'mawsua4-ramadan1391-008:21:8', 'mawsua4-ramadan1392-010:28:38', 'mawsua4-ramadan1392-011:79:24',
   'mawsua4-bayadin1370-002:28:35', 'mawsua4-bayadin1370-003:12:8', 'mawsua4-bayadin1370-004:2:215',
+  // al-Qanābil, 9 Dec 2026: a verse quoted as proof or as a sign, and a
+  // verse alluded to in passing, not explained.
+  'qanabil-q19-29:99:1', 'qanabil-q19-30:10:24', 'qanabil-q17-21:5:3', 'qanabil-q17-22:57:3',
+  'qanabil-p11-15:85:22',
   'mawsua4-kano-tawsia-C036:43:36', 'mawsua7-haqiba-015:4:59', 'mawsua4-jumua-thaniya-002:33:56',
 ]);
 
