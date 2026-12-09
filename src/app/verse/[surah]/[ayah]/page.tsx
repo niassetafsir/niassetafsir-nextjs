@@ -25,6 +25,7 @@ import VerseNavigator from '@/components/VerseNavigator';
 import { openAtVerse } from '@/lib/verseInParagraph';
 import Fold from '@/components/Fold';
 import Rose from '@/components/Rose';
+import { preload } from 'react-dom';
 import SelectionActions from '@/components/SelectionActions';
 import SourceComparison from '@/components/SourceComparison';
 import { comparisonsForVerse } from '@/lib/sourceComparison';
@@ -163,6 +164,15 @@ export async function generateMetadata({
     description:
       `What Shaykh Ibrāhīm Niasse says about Q ${surah}:${ayah} (Sūrat ${meta.nameEn}), ` +
       `from his tafsīr and his other works.`,
+    alternates: { canonical: `/verse/${surah}/${ayah}` },
+    other: {
+      citation_title: `Shaykh Ibrāhīm Niasse on Q ${surah}:${ayah} (Sūrat ${meta.nameEn})`,
+      citation_author: 'Niasse, Ibrāhīm',
+      citation_journal_title: 'Manṭiq al-Fayḍa: Shaykh Ibrāhīm Niasse and His Students on the Qurʾān',
+      citation_publisher: 'niassetafsir.org',
+      citation_public_url: `https://niassetafsir.org/verse/${surah}/${ayah}`,
+      'DC.contributor': 'Kunateh, Amadu (editor)',
+    },
   };
 }
 
@@ -196,6 +206,9 @@ export default async function VersePage({
   const schoolGroups = groupByAct(school);
   const comparisons = comparisonsForVerse(surah, ayah);
   const text = VERSES[`${surah}:${ayah}`];
+  // The āya is the largest thing on the page: fetch its face with the page.
+  preload('/type/ScheherazadeNew-Regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  preload('/type/Alkalami-Regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   const rendering = RENDERINGS[`${surah}:${ayah}`];
 
   // Root annotation for this one āya. VERSE_ROOTS is 634 KB and stays on the

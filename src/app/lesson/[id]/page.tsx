@@ -16,6 +16,7 @@ import SelectionActions from '@/components/SelectionActions';
 import LessonCitations from '@/components/LessonCitations';
 import { hasApparatus } from '@/lib/apparatus';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { SURAH_LIST } from '@/lib/verseRanges';
 import { splitArabicCommentary } from '@/lib/arabicCommentary';
 import { toLessonIndex } from '@/lib/volumes';
@@ -91,7 +92,45 @@ function jumpVersesFor(lessonId: number): { verse: string; paraIndex: number }[]
     });
 }
 
+/**
+ * Title, description and the citation_* tags Zotero, Mendeley and Google
+ * Scholar read, so a lesson can be saved and cited as a chapter of the
+ * printed edition.
+ */
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  const lesson = await getLesson(Number(params.id));
+  if (!lesson) return {};
+  const pages = printedPages(lesson.id);
+  const [first, last] = (pages ?? '').replace('ff.', '').split('–');
+  const title = `Lesson ${lesson.id}: ${lesson.verseRange || lesson.sura || ''}`.trim();
+  return {
+    title: `${title} · Fī Riyāḍ al-Tafsīr`,
+    description: lesson.lessonSummary?.slice(0, 200) ||
+      `Shaykh Ibrāhīm Niasse's commentary on ${lesson.verseRange}, from Fī Riyāḍ al-Tafsīr (Ramaḍān 1383 / 1964).`,
+    alternates: { canonical: `/lesson/${lesson.id}` },
+    other: {
+      citation_title: title,
+      citation_author: 'Niasse, Ibrāhīm',
+      citation_book_title: 'Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm',
+      citation_editor: 'al-Tijānī, Muḥammad b. al-Shaykh ʿAbd Allāh',
+      citation_publisher: 'Majmaʿ al-Yamāma',
+      citation_publication_date: '2022',
+      ...(lesson.volume ? { citation_volume: String(lesson.volume) } : {}),
+      ...(first ? { citation_firstpage: first } : {}),
+      ...(last ? { citation_lastpage: last } : {}),
+      citation_language: lesson.hasEnglish ? 'ar, en' : 'ar',
+      citation_public_url: `https://niassetafsir.org/lesson/${lesson.id}`,
+      'DC.contributor': 'Kunateh, Amadu (digital edition and translation)',
+    },
+  };
+}
+
 export default async function LessonPage({ params }: { params: { id: string } }) {
+  // The reading faces, fetched with the page so the text does not reflow.
+  preload('/type/eb-garamond/eb-garamond-latin-400-normal.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  preload('/type/eb-garamond/eb-garamond-latin-ext-400-normal.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  preload('/type/Alkalami-Regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  preload('/type/FaydaText-Regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   // 57.json was a 128-character placeholder duplicating Lesson 56's own sūras
   // (Al-Ikhlas / Al-Falaq / Al-Nas) and has been deleted. While it existed, its
   // explicit "Q. 112:1-114:6" outranked the chain in build-lesson-ranges.py and
