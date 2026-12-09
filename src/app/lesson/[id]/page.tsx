@@ -27,6 +27,7 @@ import ComparativeCommentary from '@/components/ComparativeCommentary';
 import BookLayout from '@/components/reader/BookLayout';
 import BookReader, { type ReaderBlock } from '@/components/reader/BookReader';
 import headnotes from '@/data/headnotes.json';
+import audioTimings from '@/data/audioTimings.json';
 import { volumesFromLessons } from '@/lib/volumes';
 import { injectFootnoteLinks, injectVerseNumbers, highlightEnVerses, stripEnFootnotes } from '@/lib/textInject';
 import { getNiasseVerseExcerpts, getNiasseUnits } from '@/lib/niasseVerseExcerpt';
@@ -294,6 +295,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
             blocks={readerBlocks}
             translated={translated}
             verseParas={verseParas}
+            audioStarts={(audioTimings as Record<string, { starts: Record<string, number> }>)[String(lesson.id)]?.starts}
             prevId={lesson.prevId}
             nextId={lesson.nextId}
             draftNotice={translated}

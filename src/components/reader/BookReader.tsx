@@ -38,6 +38,8 @@ interface Props {
   nextId?: number | null;
   /** Shown above the text on every page of a translated lesson. */
   draftNotice?: boolean;
+  /** Seconds into the lesson recording where each paragraph (by paraIndex) begins. */
+  audioStarts?: Record<string, number>;
 }
 
 const WORDS_PER_PAGE = 1400;
@@ -96,7 +98,7 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
-export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice }: Props) {
+export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, audioStarts }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
   const pageOfBlock = useMemo(() => {
     const m = new Map<number, number>();
@@ -264,6 +266,17 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
             <div className="br-side" dir="ltr">
               <span className="br-num">¶ {n + 1}</span>
               <PassageMenu lessonId={lessonId} n={n} text={enText || b.ar.map(plain).join('\n\n')} />
+              {audioStarts?.[String(n)] !== undefined && (() => {
+                const t = audioStarts[String(n)];
+                return (
+                  <button type="button" className="br-listen" title="Listen from here"
+                    aria-label={`Listen from ${Math.floor(t / 60)} minutes ${Math.floor(t % 60)} seconds`}
+                    onClick={() => window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: t }))}
+                    style={{ display: 'block', marginTop: 6, fontSize: 11, color: '#8a6d1f', background: 'none', border: 0, padding: '6px 0', cursor: 'pointer' }}>
+                    ▶ {Math.floor(t / 60)}:{String(Math.floor(t % 60)).padStart(2, '0')}
+                  </button>
+                );
+              })()}
             </div>
             <div className="br-text">
               {b.arIdx.map(a => <span key={a} id={`ar-para-${a}`} className="br-anchor" />)}

@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 // Sūrah number → audio URL (from audio_index.json)
 const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
@@ -38,6 +38,26 @@ interface LessonAudioBarProps {
 export default function LessonAudioBar({ lessonId }: LessonAudioBarProps) {
   const [expanded, setExpanded] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // "Listen from here" buttons on the passages dispatch this event with a
+  // start time in seconds (src/data/audioTimings.json).
+  const pendingSeek = useRef<number | null>(null);
+  useEffect(() => {
+    const onSeek = (e: Event) => {
+      const t = (e as CustomEvent<number>).detail;
+      const el = audioRef.current;
+      if (el) { el.currentTime = t; el.play().catch(() => {}); }
+      else { pendingSeek.current = t; setExpanded(true); }
+    };
+    window.addEventListener('lesson-audio-seek', onSeek);
+    return () => window.removeEventListener('lesson-audio-seek', onSeek);
+  }, []);
+  useEffect(() => {
+    const el = audioRef.current;
+    if (expanded && el && pendingSeek.current !== null) {
+      el.currentTime = pendingSeek.current; pendingSeek.current = null;
+      el.play().catch(() => {});
+    }
+  }, [expanded]);
 
   const suraNum = LESSON_SURA[lessonId];
   const audio = suraNum ? AUDIO_MAP[suraNum] : null;
