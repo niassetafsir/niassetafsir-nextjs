@@ -17,7 +17,8 @@ import PanelTools from '@/components/reader/PanelTools';
  * themes.
  */
 interface Props {
-  lesson: { id: number; verseRange: string; sura?: string; volume?: number | null; hasEnglish?: boolean };
+  lesson: { id: number; verseRange: string; sura?: string; volume?: number | null; hasEnglish?: boolean;
+    arabicTitle?: string; pages?: string; hasAudio?: boolean };
   volumes: TreeVolume[];
   jumpVerses: { verse: string; paraIndex: number }[];
   topContent?: React.ReactNode;
@@ -35,11 +36,23 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
       {topContent && <div className="lesson-reader-gutter" style={{ maxWidth: 1400, margin: '0 auto', padding: '0 1.5rem' }}>{topContent}</div>}
       <div className="bp-grid" dir="ltr">
         <div className="bp-main">
-          <header className="bp-head">
-            <span className="bp-kicker">{lesson.volume ? `Volume ${lesson.volume} · ` : ''}{lesson.sura || ''}</span>
-            <h1>LESSON {lesson.id}</h1>
-            <p className="bp-sub">{lesson.verseRange}</p>
-            <div className="bp-dots" aria-hidden="true"><span /><span /><span /></div>
+          {/* The lesson's title in both languages and its particulars, as a
+              library catalogue sets out a book (after usul.ai). */}
+          <header className="bp-head bp-head-meta">
+            <div className="bp-titles">
+              <div>
+                <h1>Lesson {lesson.id}</h1>
+                <p className="bp-sub">{lesson.verseRange}</p>
+              </div>
+              {lesson.arabicTitle && <p className="bp-title-ar" dir="rtl" lang="ar">{lesson.arabicTitle}</p>}
+            </div>
+            <dl className="bp-facts">
+              {lesson.volume ? <div><dt>Volume</dt><dd>{lesson.volume}{lesson.pages ? `, pp. ${lesson.pages}` : ''}</dd></div> : null}
+              <div><dt>Given</dt><dd>Ramaḍān 1383 / 1964</dd></div>
+              <div><dt>Edition</dt><dd>Tunis, Majmaʿ al-Yamāma, 2022</dd></div>
+              <div><dt>English</dt><dd>{lesson.hasEnglish ? 'Draft translation' : 'Arabic only'}</dd></div>
+              <div><dt>Recording</dt><dd>{lesson.hasAudio ? 'Arabic audio' : 'None yet'}</dd></div>
+            </dl>
           </header>
           {headnote}
           {children}

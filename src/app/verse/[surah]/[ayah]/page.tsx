@@ -25,6 +25,7 @@ import VerseNavigator from '@/components/VerseNavigator';
 import { openAtVerse } from '@/lib/verseInParagraph';
 import Fold from '@/components/Fold';
 import Rose from '@/components/Rose';
+import SelectionActions from '@/components/SelectionActions';
 import SourceComparison from '@/components/SourceComparison';
 import { comparisonsForVerse } from '@/lib/sourceComparison';
 
@@ -513,6 +514,10 @@ export default async function VersePage({
       )}
       </div>
 
+      <SelectionActions
+        citation={`Shaykh Ibrāhīm Niasse on Q ${surah}:${ayah}, Manṭiq al-Fayḍa, ed. Amadu Kunateh. niassetafsir.org/verse/${surah}/${ayah}`}
+        reportRef={`Q ${surah}:${ayah}`}
+      />
       {/* The catchword: as at the foot of a manuscript leaf, the first words
           of the next āya, which open it. */}
       {(() => {

@@ -1,15 +1,11 @@
 import Link from 'next/link';
 import SearchForm from '@/components/SearchForm';
 import { SURAH_LIST } from '@/lib/verseRanges';
-import { showcaseCards, SHOWCASE_VERSE, beyondIndex, studentIndex } from '@/lib/homeShowcase';
-import topicsData from '@/data/topics.json';
+import { beyondIndex, studentIndex } from '@/lib/homeShowcase';
 import OpenAt from '@/components/OpenAt';
 import Rose from '@/components/Rose';
 
-const FAINT = 'var(--body-faint, rgba(232,232,224,0.45))';
-const SUB = 'var(--body-sub, rgba(232,232,224,0.70))';
 const TEXT = 'var(--body-text, rgba(232,232,224,0.90))';
-const GOLD = 'var(--gold, #C9A84C)';
 
 /**
  * Homepage.
@@ -29,10 +25,8 @@ const GOLD = 'var(--gold, #C9A84C)';
  */
 
 export default async function HomePage() {
-  const cards = await showcaseCards();
   const beyond = beyondIndex();
   const { works: students, verses: studentVerses } = studentIndex();
-  const topics = (topicsData as { topics: { slug: string; title: string; termAr: string }[] }).topics;
 
   return (
     <main className="pb-20" dir="ltr">
@@ -47,15 +41,12 @@ export default async function HomePage() {
           literature, and the site should not settle that in a subtitle. */}
       {/* The cover: a manuscript satchel (jild) in tooled leather, after the
           bags West African scholars carried their loose folios in. */}
-      <section className="folio-satchel">
-        <div className="folio-band folio-band-ochre" aria-hidden />
-        <div className="folio-satchel-inner">
-          <h1 className="folio-satchel-title" dir="rtl">منطق الفيضة</h1>
-          <p className="folio-satchel-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
-          <p className="folio-satchel-en">Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān</p>
-          <div className="folio-band folio-band-ochre folio-band-short" aria-hidden />
-        </div>
-        <span className="folio-satchel-knot" aria-hidden />
+      {/* The title on the paper, in the Kano hand, over one tooled band. */}
+      <section className="folio-title">
+        <h1 className="folio-title-ar" dir="rtl">منطق الفيضة</h1>
+        <p className="folio-title-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
+        <p className="folio-title-en">Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān</p>
+        <div className="folio-band folio-band-short" aria-hidden />
       </section>
 
       <section className="folio-home max-w-3xl mx-auto px-5 pt-6 pb-9 text-center">
@@ -101,51 +92,7 @@ export default async function HomePage() {
           ))}
         </ol>
 
-        <h2 className="folio-rubric"><span className="folio-rubric-en">What he says about</span><span className="folio-rubric-ar" dir="rtl">مواضيع</span></h2>
-        <ul className="folio-topics">
-          {topics.map(t => (
-            <li key={t.slug}>
-              <Link href={`/topics/${t.slug}`}>
-                <span className="folio-topics-ar" dir="rtl" lang="ar">{t.termAr}</span>
-                <span className="folio-topics-en">{t.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
-
-      {/* ---- One verse, three works ----
-          What a search returns, shown rather than described: Āyat al-Kursī
-          as he expounds it, recites it and versifies it. Read from the corpus
-          at build time (src/lib/homeShowcase.ts). */}
-      {cards.length > 0 && (
-        <section className="max-w-3xl mx-auto px-5 pb-12">
-          <h2 className="folio-rubric"><span className="folio-rubric-en">One verse, across his works · {SHOWCASE_VERSE.name}, Q {SHOWCASE_VERSE.surah}:{SHOWCASE_VERSE.ayah}</span><span className="folio-rubric-ar" dir="rtl">آية في آثاره</span></h2>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {cards.map(c => (
-              <li key={c.title}>
-                <Link href={c.href}
-                  className="folio-note flex flex-col h-full">
-                  <span className="folio-note-kind">{c.kind}</span>
-                  <span className="font-english text-[14px] font-semibold leading-snug" style={{ color: TEXT }}>{c.title}</span>
-                  <span className="font-english text-[12px] mb-3" style={{ color: FAINT }}>{c.where}</span>
-                  <span className="font-arabic text-[16px] leading-[1.95] mb-2" dir="rtl" lang="ar" style={{ color: TEXT }}>{c.ar}</span>
-                  {c.en && (
-                    <span className="font-english text-[13px] leading-relaxed mt-auto" style={{ color: SUB }}>{c.en}</span>
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="text-center mt-4">
-            <Link href={`/verse/${SHOWCASE_VERSE.surah}/${SHOWCASE_VERSE.ayah}`}
-              className="font-english text-sm font-medium py-2 inline-block transition-opacity hover:opacity-75"
-              style={{ color: GOLD }}>
-              Everything he says on {SHOWCASE_VERSE.name} →
-            </Link>
-          </p>
-        </section>
-      )}
 
     </main>
   );

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import SearchForm from '@/components/SearchForm';
 import { SURAH_LIST } from '@/lib/verseRanges';
+import SearchTabs from '@/components/SearchTabs';
 import { siteSearch, MARK_OPEN, MARK_CLOSE, type Section, type PassageHit } from '@/lib/siteSearch';
 import { meaningSearch, type MeaningResults } from '@/lib/meaningSearch';
 import AskPanel from '@/components/AskPanel';
@@ -165,17 +166,7 @@ export default async function SearchPage({
         </div>
       )}
 
-      {jump.length > 0 && (
-        <nav aria-label="Results" className="flex flex-wrap justify-center gap-2 mt-6 mb-2">
-          {jump.map(j => (
-            <a key={j.id} href={`#${j.id}`}
-              className="font-english text-sm rounded-full border px-3.5 py-1.5 transition-colors hover:border-gold/60"
-              style={{ borderColor: LINE, color: SUB }}>
-              {j.label} <span className="tabular-nums" style={{ color: FAINT }}>{j.n}</span>
-            </a>
-          ))}
-        </nav>
-      )}
+      {jump.length > 0 && <SearchTabs tabs={jump} key={`${q}-${show ?? ''}`} initial={show === 'verses' ? 'verses' : show === 'students' ? 'students' : show ? 'says' : 'all'} />}
 
       {/* ---- Ask the Tafsīr: the answer in his words, fetched after load ---- */}
       {m && m.available && !m.error && <AskPanel q={q} key={q} />}

@@ -12,7 +12,7 @@ import TextSizeControl from '@/components/TextSizeControl';
 import OpeningInvocation from '@/components/OpeningInvocation';
 import LessonNav from '@/components/LessonNav';
 import LessonAnnotationLayer from '@/components/LessonAnnotationLayer';
-import SelectionClip from '@/components/SelectionClip';
+import SelectionActions from '@/components/SelectionActions';
 import LessonCitations from '@/components/LessonCitations';
 import { hasApparatus } from '@/lib/apparatus';
 import Link from 'next/link';
@@ -40,6 +40,14 @@ export async function generateStaticParams() {
 // shows the verses of this lesson. Sending the whole file put all of
 // al-Baqara's Jalālayn (270 KB) into every al-Baqara lesson page. Keep the
 // [s:v] blocks inside the lesson's range.
+/** The lesson's pages in its printed volume: from its own opening page to the next lesson's, when the next lesson is in the same volume. */
+function printedPages(id: number): string | undefined {
+  const R = lessonRangesData as unknown as Record<string, { volume?: number | null; page?: number | null }>;
+  const a = R[String(id)], b = R[String(id + 1)];
+  if (!a?.page) return undefined;
+  return b?.page && b.volume === a.volume && b.page > a.page ? `${a.page}–${b.page}` : `${a.page}ff.`;
+}
+
 const LESSON_RANGES = lessonRangesData as unknown as Record<string, { start: [number, number]; end: [number, number] }>;
 function sliceToLesson(text: string, lessonId: number): string {
   const r = LESSON_RANGES[String(lessonId)];
@@ -344,7 +352,8 @@ export default async function LessonPage({ params }: { params: { id: string } })
   return (
     <>
       <BookLayout
-        lesson={{ id: lesson.id, verseRange: lesson.verseRange, sura: lesson.sura, volume: lesson.volume, hasEnglish: lesson.hasEnglish }}
+        lesson={{ id: lesson.id, verseRange: lesson.verseRange, sura: lesson.sura, volume: lesson.volume, hasEnglish: lesson.hasEnglish,
+          arabicTitle: lesson.arabicTitle || undefined, pages: printedPages(lesson.id), hasAudio: !!(lesson.arabicAudioUrl || lesson.arabicPlaylistId) }}
         volumes={volumesFromLessons(lessonIndex) as any}
         jumpVerses={jumpVerses}
         topContent={topContent}
@@ -354,6 +363,11 @@ export default async function LessonPage({ params }: { params: { id: string } })
       >
         {mainContent}
       </BookLayout>
+      <SelectionActions
+        citation={`Shaykh Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī (Tunis: Majmaʿ al-Yamāma, 2022), Lesson ${lesson.id}, ${lesson.verseRange || ''}. niassetafsir.org/lesson/${lesson.id}`}
+        reportRef={`Lesson ${lesson.id}${lesson.verseRange ? `, ${lesson.verseRange}` : ''}`}
+        lesson={{ id: lesson.id, title: lesson.englishTitle || '', verseRange: lesson.verseRange || '' }}
+      />
       <LessonAnnotationLayer lessonId={lesson.id} lessonTitle={lesson.englishTitle || ""} verseRange={lesson.verseRange || ""} />
     </>
   );

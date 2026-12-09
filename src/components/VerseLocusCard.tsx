@@ -127,6 +127,10 @@ export default function VerseLocusCard({
                 Read in context →
               </Link>
             )}
+            {!hideCitation && (
+              <a href={`/get-involved?about=error&ref=${encodeURIComponent(`${shortTitle(work)}${where ? `, ${where}` : ''} (Q ${link.surah}:${link.ayahStart})`)}`}
+                className="folio-report">Report an error</a>
+            )}
           </>
         ) : (
           <p className="font-english text-[13.5px] leading-relaxed"

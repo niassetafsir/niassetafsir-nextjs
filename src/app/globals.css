@@ -2355,3 +2355,92 @@ html[data-theme="dark"] button[role="tab"][aria-selected="true"] { background: v
 html[data-theme] .folio-ask button[type="submit"][style*="--gold"] { background: none !important; color: var(--f-red) !important; border: 0 !important; }
 html .rounded-full:not([class*="w-"]):not([class*="h-"]) { border-radius: 2px !important; }
 html[data-theme="light"] button[role="tab"][aria-selected="true"] { background: var(--f-ink) !important; color: var(--f-paper) !important; }
+
+/* Home title on the paper (AK, 9 Dec 2026: the satchel box was too heavy) */
+.folio-title { text-align: center; padding: 30px 20px 6px; max-width: 760px; margin: 0 auto; }
+html .folio-title .folio-title-ar { font-family: 'Alkalami', serif; font-weight: 400; font-size: 64px; line-height: 1.25; color: var(--f-red) !important; }
+html .folio-title .folio-title-sub { font-family: 'Scheherazade New', serif; font-size: 21px; color: var(--f-ink) !important; margin-top: 2px; }
+html .folio-title .folio-title-en { font-family: 'House Garamond', 'EB Garamond', serif; font-style: italic; font-size: 15.5px; color: var(--f-sub) !important; margin-top: 8px; }
+.folio-title .folio-band-short { width: 140px; margin: 18px auto 0; opacity: .7; }
+@media (min-width: 768px) { html .folio-title .folio-title-ar { font-size: 84px; } }
+
+/* Verse page: easy on the eyes (AK, 9 Dec 2026) */
+html .folio-lemma { color: var(--f-red) !important; }
+html main.folio-verse-page .folio-note .font-arabic { font-size: 21px !important; line-height: 2.05 !important; color: var(--f-ink) !important; }
+html main.folio-verse-page .folio-note p.font-english { font-size: 17.5px !important; line-height: 1.72 !important; color: var(--f-ink) !important; }
+html main.folio-verse-page .folio-note { border-right: 2px solid color-mix(in srgb, var(--f-red) 55%, transparent) !important; padding: 2px 16px 2px 0; margin-bottom: 30px !important; }
+html main.folio-verse-page .verse-frame p.font-english { font-size: 17px !important; line-height: 1.7 !important; color: var(--f-sub) !important; max-width: 36em; margin-left: auto; margin-right: auto; }
+html main.folio-verse-page .fold-summary { padding-top: 12px; padding-bottom: 12px; }
+html main.folio-verse-page .fold-summary .text-gold\/50 { display: none; }
+.folio-opento-text, .folio-opento-text select { font-size: 18px; }
+.verse-nav-step { flex: 0 0 44px !important; height: 44px !important; font-size: 30px !important; }
+.folio-catch-word { font-size: 28px; }
+.folio-catch-ref, .folio-catch-prev { font-size: 15px; }
+@media (min-width: 768px) {
+  html main.folio-verse-page .folio-note .font-arabic { font-size: 23px !important; }
+  html main.folio-verse-page .folio-note p.font-english { font-size: 18.5px !important; }
+}
+@media (min-width: 1200px) {
+  .folio-verse-grid { grid-template-columns: minmax(0, 700px) 340px; justify-content: center; gap: 56px; }
+  .folio-margin .folio-note { transform: none; }
+  html main.folio-verse-page .folio-margin .folio-note .font-arabic { font-size: 18px !important; line-height: 2 !important; }
+  html main.folio-verse-page .folio-margin .folio-note p.font-english { font-size: 15.5px !important; }
+}
+@media (max-width: 767px) {
+  .folio-opento-text, .folio-opento-text select { font-size: 16px; }
+  .folio-opento-text select[aria-label="Sūra"] { max-width: 38vw; }
+}
+html main.folio-verse-page p.font-english .folio-lemma { color: color-mix(in srgb, var(--f-red) 70%, var(--f-ink)) !important; }
+.folio-fihris-row { grid-template-columns: auto 1fr; }
+.folio-fihris-count { grid-column: 2; padding-top: 0; margin-top: -4px; }
+
+/* After usul.ai's proportions (AK, 9 Dec 2026): the text stands alone */
+html main.folio-verse-page { padding-left: 20px !important; padding-right: 20px !important; }
+@media (min-width: 768px) { html main.folio-verse-page .folio-note .font-arabic { font-size: 24px !important; line-height: 2 !important; } }
+html main.folio-verse-page .folio-verse-main .folio-note { border-right: 0 !important; padding-right: 0 !important; }
+html main.folio-verse-page .folio-margin .folio-note { border-right: 1px solid var(--f-rule) !important; padding-right: 14px !important; }
+html nav[translate="yes"]::before { height: 5px; background-size: 10px 5px; }
+html nav[translate="yes"] { padding-top: 5px; border-bottom: 1px solid var(--f-rule) !important; }
+.folio-rubric-en { font-size: 13px; color: var(--f-faint); }
+html main.folio-verse-page section { border-color: var(--f-rule) !important; margin-bottom: 32px !important; }
+html main.folio-verse-page .fold-summary { background: var(--f-paper) !important; border: 0 !important; box-shadow: none !important; }
+html main.folio-verse-page .fold-summary .text-gold\/80 { color: var(--f-faint) !important; font-size: 13px; }
+html main.folio-verse-page .verse-nav { border-bottom: 1px solid var(--f-rule); }
+.folio-catch { border-top: 1px solid var(--f-rule); }
+@media (max-width: 767px) {
+  .folio-opento-text, .folio-opento-text select { font-size: 15.5px; }
+  .folio-opento-text select[aria-label="Sūra"] { max-width: 32vw; }
+  .verse-nav-step { flex: 0 0 36px !important; }
+}
+
+/* ── After usul.ai (AK, 9 Dec 2026) ── */
+/* Selection bar */
+.sel-bar { position: fixed; z-index: 99995; transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
+  background: var(--f-ink); color: var(--f-paper); border-radius: 6px; padding: 4px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
+.sel-bar button, .sel-bar a { font-family: 'House Garamond', 'EB Garamond', Georgia, serif; font-size: 15px; color: var(--f-paper) !important;
+  background: none; border: 0; padding: 7px 11px; border-radius: 4px; cursor: pointer; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.sel-bar button:hover, .sel-bar a:hover { background: rgba(255,255,255,.12); }
+html[data-theme] .sel-bar button { color: var(--f-paper) !important; }
+.sel-done { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 15px; padding: 7px 12px; }
+/* Lesson catalogue header */
+html .lesson-reading-page.book-page .bp-head-meta { text-align: left; }
+.bp-titles { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+html .lesson-reading-page.book-page .bp-head-meta h1 { font-size: 30px; letter-spacing: .02em; text-transform: none; margin: 0; }
+html .lesson-reading-page.book-page .bp-head-meta .bp-sub { margin: 2px 0 0; }
+.bp-title-ar { font-family: 'Alkalami', 'Scheherazade New', serif; font-size: 30px; line-height: 1.2; color: var(--bp-red); margin: 0; }
+.bp-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 20px; margin: 16px 0 6px; padding: 12px 0; border-top: 1px solid var(--bp-rule); border-bottom: 1px solid var(--bp-rule); }
+.bp-facts dt { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 12.5px; color: var(--bp-sub); }
+.bp-facts dd { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 15px; color: var(--bp-ink); margin: 0; }
+/* Page pill */
+.br-pill { display: inline-flex; align-items: center; gap: 6px; }
+.br-pill button { width: 30px; height: 30px; border: 1px solid var(--bp-rule) !important; border-radius: 4px !important; background: transparent; color: var(--bp-red) !important; font-size: 18px; line-height: 1; cursor: pointer; }
+.br-pill button:disabled { opacity: .35; cursor: default; }
+/* Search tabs and matches */
+.search-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 22px 0 6px; border-bottom: 1px solid var(--f-rule); }
+.search-tabs button { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 15.5px; background: none !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+  padding: 8px 12px; margin-bottom: -1px; color: var(--f-sub) !important; cursor: pointer; border-radius: 0 !important; }
+.search-tabs button[aria-selected="true"] { color: var(--f-ink) !important; border-bottom-color: var(--f-red) !important; background: none !important; }
+.search-tab-n { font-size: 13px; color: var(--f-faint); }
+html mark.search-mark { background: none !important; color: var(--f-red) !important; font-weight: 600; }
+/* Report link on a passage */
+.folio-report { display: inline-block; margin: 12px 0 0 16px; font-family: 'House Garamond', 'EB Garamond', serif; font-size: 13px; color: var(--f-faint) !important; text-decoration: underline; text-underline-offset: 2px; }

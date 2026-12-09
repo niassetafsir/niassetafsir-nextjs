@@ -58,6 +58,9 @@ const field =
 export default function GetInvolvedPage() {
   const [topic, setTopic] = useState<Topic>('feedback');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  // A "Report an error" link on a passage carries where it is and what was selected.
+  const [ref, setRef] = useState('');
+  const [quote, setQuote] = useState('');
 
   // ?about= comes from the four redirects. Client-only: the server has no query
   // string during static generation, and reading it in render would be a
@@ -65,6 +68,9 @@ export default function GetInvolvedPage() {
   useEffect(() => {
     const a = new URLSearchParams(window.location.search).get('about');
     if (a && TOPICS.some(t => t.id === a)) setTopic(a as Topic);
+    const q = new URLSearchParams(window.location.search);
+    setRef(q.get('ref') ?? '');
+    setQuote(q.get('quote') ?? '');
   }, []);
 
   const t = TOPICS.find(x => x.id === topic)!;
@@ -147,7 +153,7 @@ export default function GetInvolvedPage() {
         {topic === 'error' && (
           <div>
             <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-lesson">Lesson or page, if you know it</label>
-            <input id="gi-lesson" name="lesson" type="text" placeholder="e.g. Lesson 3, p. 45" className={field} />
+            <input id="gi-lesson" name="lesson" type="text" placeholder="e.g. Lesson 3, p. 45" className={field} defaultValue={ref} key={`ref-${ref}`} />
           </div>
         )}
 
@@ -174,7 +180,8 @@ export default function GetInvolvedPage() {
         <div>
           <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-message">{t.messageLabel}</label>
           <textarea id="gi-message" name="message" required rows={6}
-            placeholder={t.messagePlaceholder} className={field + ' resize-none'} />
+            placeholder={t.messagePlaceholder} className={field + ' resize-none'}
+            defaultValue={quote ? `“${quote}”\n\n` : ''} key={`q-${quote}`} />
         </div>
 
         <button type="submit" disabled={status === 'loading'}

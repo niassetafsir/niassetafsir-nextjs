@@ -89,6 +89,7 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
           if (navigator.share) { try { await navigator.share({ url: u }); return; } catch { /* fall through */ } }
           copy(u, 'Link copied');
         }}>Share link</button>
+        <a role="menuitem" href={`/get-involved?about=error&ref=${encodeURIComponent(`Lesson ${lessonId}, ¶${n + 1}`)}`}>Report an error</a>
         {done && <span className="br-menu-done" aria-live="polite">{done}</span>}
       </div>
     </details>
@@ -234,7 +235,13 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
       <div className="br-progress" aria-hidden="true"><div style={{ width: `${progress}%` }} /></div>
 
       <div className="br-bar" dir="ltr">
-        <span>{whole ? 'Whole lesson' : `Page ${page + 1} of ${pages.length}`}</span>
+        {whole || pages.length < 2 ? <span>{whole ? 'Whole lesson' : 'Page 1 of 1'}</span> : (
+          <span className="br-pill" role="group" aria-label={`Page ${page + 1} of ${pages.length}`}>
+            <button type="button" onClick={() => go(page - 1)} disabled={page === 0} aria-label="Previous page">‹</button>
+            <span>Page {page + 1} of {pages.length}</span>
+            <button type="button" onClick={() => go(page + 1)} disabled={page === pages.length - 1} aria-label="Next page">›</button>
+          </span>
+        )}
         <span className="br-bar-actions">
           <ReadAloud pageKey={`${page}-${whole}`} nextPage={nextPageRef.current} lang={translated ? 'en' : 'ar'} />
           {translated && hasArabic && (
