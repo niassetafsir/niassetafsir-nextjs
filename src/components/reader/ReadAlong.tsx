@@ -53,6 +53,11 @@ function wrap(div: HTMLElement, d: Data) {
   });
 }
 
+// Root letters to the Buckwalter form the Arabic Almanac (ejtaal.net) searches by;
+// hamza files under alif there, as in Hans Wehr.
+const BW: Record<string, string> = { 'ء': 'A', 'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A', 'ب': 'b', 'ت': 't', 'ث': 'v', 'ج': 'j', 'ح': 'H', 'خ': 'x', 'د': 'd', 'ذ': '*', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': '$', 'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'E', 'غ': 'g', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'y', 'ؤ': 'w', 'ئ': 'y' };
+const rootBW = (r: string) => r.split(/\s+/).filter(Boolean).map(c => BW[c] || '').join('');
+
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
   const [data, setData] = useState<Data | null>(null);
   const [card, setCard] = useState<{ word: string; v: [string, string, string, string] | null; t: number | null } | null>(null);
@@ -153,9 +158,12 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
             ▶ Hear from this word
           </button>
         )}
+        {rootBW(root) && (
+          <a href={`http://ejtaal.net/aa/#bwq=${encodeURIComponent(rootBW(root))}`} target="_blank" rel="noopener noreferrer">Hans Wehr · Lane ↗</a>
+        )}
         <button type="button" onClick={close}>Close</button>
       </div>
-      <small>Meanings come from an automatic Arabic analyser and can miss the sense in context.</small>
+      <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context. “Hans Wehr · Lane” opens the root in both dictionaries (Arabic Almanac, ejtaal.net).</small>
     </div>
   );
 }
