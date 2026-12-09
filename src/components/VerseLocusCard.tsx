@@ -38,7 +38,8 @@ export default function VerseLocusCard({
   const { link, locus, witness, work } = entry;
   const inSession = link.derivation === 'session-range';
   const lessonId = locus.address.lesson;
-  const lessonHref = lessonId !== undefined ? `/lesson/${lessonId}` : null;
+  // Into the lesson at this āya, never its first page.
+  const lessonHref = lessonId !== undefined ? (excerpt?.href ?? `/lesson/${lessonId}?verse=${link.surah}:${link.ayahStart}`) : null;
   const ar = excerpt?.ar ?? locus.textAr ?? null;
   const en = excerpt?.en ?? locus.textEn ?? null;
   const hasBody = Boolean(ar || en);

@@ -21,6 +21,7 @@ import {
 import VerseLocusCard, { shortTitle, type LocusExcerpt } from '@/components/VerseLocusCard';
 import { fatwaVerseExcerpt } from '@/lib/fatwaVerseExcerpts';
 import VerseNavigator from '@/components/VerseNavigator';
+import { openAtVerse } from '@/lib/verseInParagraph';
 import Fold from '@/components/Fold';
 import SourceComparison from '@/components/SourceComparison';
 import { comparisonsForVerse } from '@/lib/sourceComparison';
@@ -254,9 +255,20 @@ export default async function VersePage({
     }
 
     const paras = commentaryParagraphs(body);
-    const opened = startAtSentence(paras[para], paras[para - 1]);
-    if (!opened) continue;
-    const raw = endAtSentence(opened, paras[para + 1]);
+    const whole = startAtSentence(paras[para], paras[para - 1]);
+    if (!whole) continue;
+    // Open the excerpt where he reaches this āya, when it lies deeper in the
+    // paragraph than the excerpt would otherwise reach.
+    const at = openAtVerse(whole, text?.ar, SNIPPET_CHARS * 0.5);
+    // A one-line paragraph is not a reading; carry on into the next ones
+    // (at most two) so the excerpt says something without a click.
+    let opened = at.text;
+    let next = para + 1;
+    while (opened.length < 450 && next < paras.length && next <= para + 2) {
+      opened = `${opened.trimEnd()}\n${paras[next]}`;
+      next++;
+    }
+    const raw = endAtSentence(opened, paras[next]);
     const truncated = raw.length > SNIPPET_CHARS;
     // English, for a translated lesson, where the Arabic shown is the whole
     // paragraph the alignment pairs (not cut at either end, at most a clause
@@ -264,7 +276,7 @@ export default async function VersePage({
     // per page, so one translation never sits under two different excerpts.
     let en: string | undefined;
     const al = lesson.hasEnglish ? BILINGUAL_ALIGNMENT[lessonId] : undefined;
-    if (al && !truncated && opened === paras[para] && raw.length - opened.length < 160) {
+    if (al && !truncated && next === para + 1 && opened === paras[para] && raw.length - opened.length < 160) {
       const block = al.blocks.find(b => b.arabicIndices.length === 1 && b.arabicIndices[0] === para);
       const key = `${lessonId}:${block?.englishIndices.join(',')}`;
       if (block && block.englishIndices.length && !usedEnglish.has(key)) {
@@ -275,7 +287,7 @@ export default async function VersePage({
       }
     }
     excerpts.set(e.locus.id, {
-      ar: fixQuranOcr(truncated ? trimToWord(raw, SNIPPET_CHARS) : raw),
+      ar: (at.cut ? '… ' : '') + fixQuranOcr(raw.length > SNIPPET_CHARS ? trimToWord(raw, SNIPPET_CHARS) : raw),
       ...(en ? { en } : {}),
       href: `/lesson/${lessonId}#ar-para-${para}`,
       truncated,

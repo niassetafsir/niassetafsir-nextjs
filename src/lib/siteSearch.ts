@@ -22,6 +22,7 @@ import { normalizeArabic, searchArabic, MARK_OPEN, MARK_CLOSE } from '@/lib/arab
 import { getAllLessons } from '@/lib/lessons';
 import { publicEnglish } from '@/lib/publicEnglish';
 import { isShownLink } from '@/lib/scholarlyActs';
+import { BILINGUAL_ALIGNMENT } from '@/lib/bilingualAlignment';
 
 export { MARK_OPEN, MARK_CLOSE };
 
@@ -164,7 +165,7 @@ export interface PassageHit {
   href: string;
 }
 
-export interface EnPara { lessonId: number; title: string; range: string; text: string; norm: string }
+export interface EnPara { lessonId: number; title: string; range: string; text: string; norm: string; href: string }
 
 let EN_INDEX: Promise<EnPara[]> | null = null;
 export function englishIndex(): Promise<EnPara[]> {
@@ -174,14 +175,22 @@ export function englishIndex(): Promise<EnPara[]> {
       for (const l of lessons) {
         if (!l.englishText) continue;
         const paras = l.englishText.match(/<p[^>]*>[\s\S]*?<\/p>/g) ?? [l.englishText];
+        // Where the passage is in the lesson: the English paragraph's place
+        // among the en-para paragraphs, carried to its Arabic paragraph by the
+        // translator's alignment, so a result opens at the passage.
+        const al = BILINGUAL_ALIGNMENT[l.id];
+        let enIdx = -1;
         for (const p of paras) {
+          if (/\bclass="[^"]*\ben-para\b/.test(p)) enIdx++;
+          const block = al?.blocks.find(b => b.englishIndices.includes(enIdx) && b.arabicIndices.length);
+          const href = block ? `/lesson/${l.id}?para=${block.arabicIndices[0]}` : `/lesson/${l.id}`;
           const text = p.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
             .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&rsquo;/g, '’')
             .replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
           if (text.length < 30) continue;
           out.push({
             lessonId: l.id, title: l.englishTitle ?? '', range: l.verseRange ?? '',
-            text, norm: ' ' + foldEn(text) + ' ',
+            text, norm: ' ' + foldEn(text) + ' ', href,
           });
         }
       }
@@ -317,7 +326,7 @@ export async function siteSearch(raw: string, expand?: Section, page = 1): Promi
       where: p.title || p.range,
       snippet: excerpt(p.text, words, false),
       arabic: false,
-      href: `/lesson/${p.lessonId}`,
+      href: p.href,
     }));
   }
 

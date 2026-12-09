@@ -202,7 +202,7 @@ export async function meaningSearch(raw: string, limit = 12): Promise<MeaningRes
       where: x.title || x.range,
       snippet: excerpt(x.text, words, false, 320),
       arabic: false,
-      href: `/lesson/${x.lessonId}`,
+      href: x.href,
     }));
 
   // His other works, and his students' commentaries, ranked apart.

@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { lessonLinkForVerse } from '@/lib/lessonForVerse';
 
 const IA_ITEM = 'Baye-tafsir';
 const IA_BASE = `https://archive.org/download/${IA_ITEM}`;
@@ -113,7 +114,7 @@ export default function ListenPage() {
                   </span>
                 </div>
                 <span className="flex items-center gap-3">
-                  <Link href={`/surah/${item.num}`} className="font-english text-[11px] text-gold/80 hover:text-gold underline">
+                  <Link href={lessonLinkForVerse(item.num, 1)} className="font-english text-[11px] text-gold/80 hover:text-gold underline">
                     Read the text
                   </Link>
                   <span className="font-arabic text-sm" dir="rtl"

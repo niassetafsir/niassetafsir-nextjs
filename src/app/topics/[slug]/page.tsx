@@ -49,7 +49,7 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
               </h3>
               <span className="block font-english text-[12px] mt-0.5" style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
                 Vol. {p.volume}, p. {p.page} ·{' '}
-                <Link href={`/lesson/${p.lesson}`} className="hover:text-gold underline-offset-2 hover:underline">Lesson {p.lesson}</Link> ·{' '}
+                <Link href={`/lesson/${p.lesson}?verse=${p.verse[0]}:${p.verse[1]}`} className="hover:text-gold underline-offset-2 hover:underline">Lesson {p.lesson}</Link> ·{' '}
                 <Link href={`/verse/${p.verse[0]}/${p.verse[1]}`} className="hover:text-gold underline-offset-2 hover:underline">Q {p.verse[0]}:{p.verse[1]}</Link>
               </span>
             </span>}>

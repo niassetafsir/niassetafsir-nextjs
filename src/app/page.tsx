@@ -34,13 +34,6 @@ export default async function HomePage() {
   const beyond = beyondIndex();
   const { works: students, verses: studentVerses } = studentIndex();
   const topics = (topicsData as { topics: { slug: string; title: string; termAr: string }[] }).topics;
-  // Tappable examples under the search box: one of each kind of query it takes.
-  const examples = [
-    { label: 'Q 2:255', q: '2:255' },
-    { label: 'the heart', q: 'heart' },
-    { label: 'What is the spirit?', q: 'What is the spirit?' },
-    { label: 'المعرفة', q: 'المعرفة', ar: true },
-  ];
 
   return (
     <main className="pb-20" dir="ltr">
@@ -81,15 +74,6 @@ export default async function HomePage() {
           <VersePicker surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mt-3">
-          {examples.map(e => (
-            <Link key={e.q} href={`/search?q=${encodeURIComponent(e.q)}`}
-              className={`${e.ar ? 'font-arabic text-[20px] leading-[1.1]' : 'font-english text-[13px]'} rounded-full border px-3 py-1 transition-colors hover:border-gold/60`}
-              style={{ borderColor: LINE, color: SUB }} dir={e.ar ? 'rtl' : undefined}>
-              {e.label}
-            </Link>
-          ))}
-        </div>
 
         <p className="font-english text-[12px] mt-6 mb-2" style={{ color: FAINT }}>Topics</p>
         <div className="flex flex-wrap justify-center gap-2 mb-10">

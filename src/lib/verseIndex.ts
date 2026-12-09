@@ -42,6 +42,7 @@
 // silently drift out from under them.
 
 import autoIndexRaw from '@/data/verseIndexAuto.json';
+import locatedRaw from '@/data/verseIndexLocated.json';
 
 export interface VerseIndexEntry {
   /** e.g. "2:26" */
@@ -106,6 +107,23 @@ export const VERSE_INDEX: Record<number, VerseIndexEntry[]> = Object.fromEntries
     ([lesson, entries]) => [lesson, entries.filter(e => !APPARATUS_PARAS.has(`${lesson}:${e.paraIndex}`))]
   )
 );
+// Verses inside a session's span that the matcher could not place (9 Dec
+// 2026): short āyāt below its three-word floor, verses whose words the Shaykh
+// splits with glosses, and OCR-damaged quotations. Each was located in its own
+// lesson by matching the āya's words in order, OCR-tolerant, between the
+// paragraphs of the verses before and after it, and the doubtful ones were
+// read against the text. Marked editorial: the project placed them, the
+// printing does not bracket them as such. Added after the apparatus filter,
+// because each was checked against the paragraph it names.
+{
+  const LOCATED = locatedRaw as unknown as Record<string, VerseIndexEntry[]>;
+  for (const [lesson, rows] of Object.entries(LOCATED)) {
+    const id = Number(lesson);
+    const held = new Set((VERSE_INDEX[id] || []).map(e => e.verse));
+    const add = rows.filter(e => !held.has(e.verse));
+    if (add.length) VERSE_INDEX[id] = [...(VERSE_INDEX[id] || []), ...add].sort((x, y) => x.paraIndex - y.paraIndex);
+  }
+}
 {
   const held = new Set((VERSE_INDEX[1] || []).map(e => e.verse));
   const add = FATIHA_LESSON_1.filter(e => !held.has(e.verse));

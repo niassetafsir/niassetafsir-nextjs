@@ -68,7 +68,7 @@ export default async function SurahPage({ params }: { params: { id: string } }) 
       <ul className="space-y-2.5">
         {rows.map(r => (
           <li key={r.id}>
-            <Link href={r.from > 1 ? `/lesson/${r.id}?verse=${surahId}:${r.from}` : `/lesson/${r.id}`}
+            <Link href={`/lesson/${r.id}?verse=${surahId}:${r.from}`}
               className="block rounded-xl border px-4 py-3 hover:border-gold/50 transition-colors"
               style={{ borderColor: 'rgba(201,168,76,0.22)' }}>
               <span className="font-english text-[15px] font-semibold" style={{ color: 'var(--body-text, rgba(255,255,255,0.9))' }}>

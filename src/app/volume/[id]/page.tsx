@@ -112,7 +112,7 @@ export default async function VolumePage({ params }: { params: { id: string } })
             ← Volume {prev.roman}
           </Link>
         ) : <span />}
-        <Link href="/"
+        <Link href="/read"
           className="font-english text-sm text-white/50 hover:text-gold border border-gold/20 hover:border-gold/50 px-4 py-2 rounded-lg transition-all">
           ↩ Contents
         </Link>
