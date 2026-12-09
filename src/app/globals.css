@@ -2448,3 +2448,18 @@ html mark.search-mark { background: none !important; color: var(--f-red) !import
 .folio-opento-text { display: inline-block; min-height: 44px; line-height: 44px; }
 .search-tabs button[aria-selected="true"] .search-tab-n { color: inherit !important; }
 .search-tab-n { color: var(--f-sub) !important; }
+
+/* Read-along (ReadAlong.tsx): sentence being heard, word being heard, word card */
+.ra-w[data-t], .ra-w[data-v] { cursor: pointer; border-radius: 3px; }
+.ra-s { background: rgba(138,109,31,.16); box-shadow: 0 0 0 2px rgba(138,109,31,.16); }
+.ra-on { color: #8a6d1f; box-shadow: inset 0 -2px 0 #8a6d1f; }
+.ra-pick { outline: 2px solid #8a6d1f; outline-offset: 1px; }
+.ra-card { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); background: var(--f-paper, #fbf8f0); color: inherit; border: 1px solid #8a6d1f; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px 16px; z-index: 60; }
+.ra-card-ar { font-family: var(--font-arabic, Amiri, serif); font-size: 30px; line-height: 1.3; text-align: right; color: #8a6d1f; }
+.ra-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0; font-size: 15px; }
+.ra-card dt { opacity: .65; } .ra-card dd { margin: 0; }
+.ra-card-gl { font-size: 17px; }
+.ra-card-lem { font-family: var(--font-arabic, Amiri, serif); font-size: 19px; text-align: left; }
+.ra-card-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ra-card-row button { color: #8a6d1f; background: none; border: 1px solid rgba(138,109,31,.4); border-radius: 22px; min-height: 44px; padding: 0 14px; cursor: pointer; font-size: 15px; }
+.ra-card small { display: block; opacity: .65; font-size: 13px; margin-top: 6px; }

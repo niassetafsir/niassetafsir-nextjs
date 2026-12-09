@@ -295,6 +295,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
             blocks={readerBlocks}
             translated={translated}
             verseParas={verseParas}
+            readAlong={fs.existsSync(path.join(process.cwd(), 'public', 'readalong', `${lesson.id}.json`))}
             prevId={lesson.prevId}
             nextId={lesson.nextId}
             draftNotice={translated}

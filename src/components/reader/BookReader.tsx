@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ReadAloud from './ReadAloud';
+import ReadAlong from './ReadAlong';
 import Link from 'next/link';
 
 /**
@@ -38,6 +39,8 @@ interface Props {
   nextId?: number | null;
   /** Shown above the text on every page of a translated lesson. */
   draftNotice?: boolean;
+  /** The lesson has word timings and glosses in public/readalong/<id>.json. */
+  readAlong?: boolean;
 }
 
 const WORDS_PER_PAGE = 1400;
@@ -96,7 +99,7 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
-export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice }: Props) {
+export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, readAlong }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
   const pageOfBlock = useMemo(() => {
     const m = new Map<number, number>();
@@ -295,17 +298,19 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
                   {b.ar.length > 0 && (
                     <details className="br-ar-fold" open={arOpen || undefined} key={arOpen ? 'o' : 'c'}>
                       <summary dir="ltr">Arabic of this passage</summary>
-                      {b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar" dangerouslySetInnerHTML={{ __html: h }} />)}
+                      {b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: h }} />)}
                     </details>
                   )}
                 </>
               ) : (
-                b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar br-ar-main" dangerouslySetInnerHTML={{ __html: h }} />)
+                b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar br-ar-main" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: h }} />)
               )}
             </div>
           </article>
         );
       })}
+
+      {readAlong && <ReadAlong lessonId={lessonId} onListen={() => setArOpen(true)} />}
 
       <nav className="br-pager" aria-label="Pages" dir="ltr">
         {whole || page === 0 ? (

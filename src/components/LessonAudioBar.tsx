@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useMemo, type CSSProperties } from 'react';
+import { useState, useRef, useMemo, useEffect, type CSSProperties } from 'react';
 
 // Sūrah number → audio URL (from audio_index.json)
 const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
@@ -50,6 +50,15 @@ export default function LessonAudioBar({ lessonId, starts }: LessonAudioBarProps
   const [dur, setDur] = useState(0);
   const [heard, setHeard] = useState<number | null>(null);
   const lastPara = useRef<number | null>(null);
+  const raf = useRef(0);
+  // The read-along (reader/ReadAlong.tsx) asks to play from a word, or to pause.
+  useEffect(() => {
+    const onSeek = (e: Event) => { const el = audioRef.current; if (!el) return; el.currentTime = (e as CustomEvent<number>).detail; el.play().catch(() => {}); };
+    const onPause = () => audioRef.current?.pause();
+    window.addEventListener('lesson-audio-seek', onSeek);
+    window.addEventListener('lesson-audio-pause', onPause);
+    return () => { window.removeEventListener('lesson-audio-seek', onSeek); window.removeEventListener('lesson-audio-pause', onPause); cancelAnimationFrame(raf.current); };
+  }, []);
 
   const timeline = useMemo(() => Object.entries(starts || {})
     .map(([n, t]) => [Number(n), t] as [number, number]).sort((a, b) => a[1] - b[1]), [starts]);
@@ -67,7 +76,9 @@ export default function LessonAudioBar({ lessonId, starts }: LessonAudioBarProps
 
   const onTime = () => {
     const el = audioRef.current; if (!el) return;
-    setCur(el.currentTime);
+    const now = el.currentTime;
+    setCur(c => (Math.floor(c) === Math.floor(now) ? c : now));
+    window.dispatchEvent(new CustomEvent('lesson-audio-time', { detail: now }));
     if (!timeline.length) return;
     let n: number | null = null;
     for (const [p, t] of timeline) { if (t <= el.currentTime) n = p; else break; }
@@ -118,7 +129,8 @@ export default function LessonAudioBar({ lessonId, starts }: LessonAudioBarProps
       )}
       <audio ref={audioRef} src={audio.url} preload="none"
         onTimeUpdate={onTime} onLoadedMetadata={e => setDur(e.currentTarget.duration || 0)}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+        onPlay={() => { setPlaying(true); cancelAnimationFrame(raf.current); const loop = () => { onTime(); raf.current = requestAnimationFrame(loop); }; loop(); }}
+        onPause={() => { setPlaying(false); cancelAnimationFrame(raf.current); }} onEnded={() => { setPlaying(false); cancelAnimationFrame(raf.current); }} />
     </div>
   );
 }
