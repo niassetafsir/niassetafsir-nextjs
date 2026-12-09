@@ -52,7 +52,7 @@ export default async function HomePage() {
           whole collection is indexed on. No birth year: the documents give
           mid-Rajab 1320 (October 1902) against the 1900 of most secondary
           literature, and the site should not settle that in a subtitle. */}
-      <section className="max-w-3xl mx-auto px-5 pt-8 sm:pt-12 pb-9 text-center">
+      <section className="home-cover max-w-3xl mx-auto px-5 pt-8 sm:pt-12 pb-9 md:pb-0 text-center">
         <h1 className="font-wordmark text-gold text-5xl sm:text-6xl mb-2" dir="rtl">
           منطق الفيضة
         </h1>
@@ -60,7 +60,10 @@ export default async function HomePage() {
         <p className="font-english text-sm italic mb-5" style={{ color: FAINT }}>
           Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
         </p>
+      </section>
 
+      {/* On phones the cover carries the title only; the welcome and the search sit on the paper. */}
+      <section className="max-w-3xl mx-auto px-5 pt-6 md:pt-0 pb-9 text-center">
         <p className="font-english text-[15px] sm:text-lg leading-relaxed mb-5" style={{ color: TEXT }}>
           Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in his 1964 Ramaḍān
           sessions covering the entire Qurʾān, as well as in sermons, letters, treatises, and responses
