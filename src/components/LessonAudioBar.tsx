@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useMemo, type CSSProperties } from 'react';
 
 // Sūrah number → audio URL (from audio_index.json)
 const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
@@ -33,83 +33,92 @@ const LESSON_SURA: Record<number, number> = {
 
 interface LessonAudioBarProps {
   lessonId: number;
+  /** Seconds into the recording where each paragraph (by paraIndex) begins. */
+  starts?: Record<string, number>;
 }
 
-export default function LessonAudioBar({ lessonId }: LessonAudioBarProps) {
-  const [expanded, setExpanded] = useState(false);
+const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+// The recording, always on the bar above the lesson. Where a lesson has
+// paragraph timings (src/data/audioTimings.json) the bar also tells the reader
+// which passage is being heard, turns the page with it, and can start from the
+// passage on screen. BookReader listens for 'lesson-audio-para'.
+export default function LessonAudioBar({ lessonId, starts }: LessonAudioBarProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // "Listen from here" buttons on the passages dispatch this event with a
-  // start time in seconds (src/data/audioTimings.json).
-  const pendingSeek = useRef<number | null>(null);
-  useEffect(() => {
-    const onSeek = (e: Event) => {
-      const t = (e as CustomEvent<number>).detail;
-      const el = audioRef.current;
-      if (el) { el.currentTime = t; el.play().catch(() => {}); }
-      else { pendingSeek.current = t; setExpanded(true); }
-    };
-    window.addEventListener('lesson-audio-seek', onSeek);
-    return () => window.removeEventListener('lesson-audio-seek', onSeek);
-  }, []);
-  useEffect(() => {
-    const el = audioRef.current;
-    if (expanded && el && pendingSeek.current !== null) {
-      el.currentTime = pendingSeek.current; pendingSeek.current = null;
-      el.play().catch(() => {});
-    }
-  }, [expanded]);
+  const [playing, setPlaying] = useState(false);
+  const [cur, setCur] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [heard, setHeard] = useState<number | null>(null);
+  const lastPara = useRef<number | null>(null);
+
+  const timeline = useMemo(() => Object.entries(starts || {})
+    .map(([n, t]) => [Number(n), t] as [number, number]).sort((a, b) => a[1] - b[1]), [starts]);
 
   const suraNum = LESSON_SURA[lessonId];
   const audio = suraNum ? AUDIO_MAP[suraNum] : null;
-
   if (!audio) {
     // No recording for this lesson: no row. A bar that only says so is
     // a line of chrome above the text with nothing to press.
     return null;
   }
 
-  return (
-    <div style={{borderBottom: '1px solid rgba(13,31,10,0.1)'}}>
-      {/* Toggle row */}
-      <button
-        dir="ltr"
-        onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between px-4 py-2 transition-all font-english text-xs"
-        style={{
-          color: expanded ? '#8a6d1f' : 'rgba(13,31,10,0.5)',
-          background: expanded ? 'rgba(138,109,31,0.06)' : 'transparent',
-          textAlign: 'left',
-        }}
-      >
-        <span className="flex items-center gap-2">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-          </svg>
-          {expanded ? `Listening · Sūrat ${audio.sura}` : 'Listen while reading'}
-        </span>
-        <span style={{fontSize:'10px'}}>{expanded ? '▲ Close' : '▾ Open'}</span>
-      </button>
+  const announce = (n: number, jump = false) =>
+    window.dispatchEvent(new CustomEvent('lesson-audio-para', { detail: { n, jump } }));
 
-      {/* Expanded player */}
-      {expanded && (
-        <div className="px-4 pb-3 pt-1">
-          <p className="font-english text-[10px] mb-1.5"
-            style={{color:'rgba(13,31,10,0.5)'}}>
-            Shaykh Ibrāhīm Niasse · Arabic Tafsīr · Sūrat {audio.sura}
-          </p>
-          <audio
-            ref={audioRef}
-            controls
-            preload="none"
-            className="w-full"
-            style={{accentColor:'#8a6d1f', height:'36px'}}
-          >
-            <source src={audio.url} type="audio/mpeg" />
-          </audio>
-        </div>
+  const onTime = () => {
+    const el = audioRef.current; if (!el) return;
+    setCur(el.currentTime);
+    if (!timeline.length) return;
+    let n: number | null = null;
+    for (const [p, t] of timeline) { if (t <= el.currentTime) n = p; else break; }
+    if (n !== null && n !== lastPara.current) { lastPara.current = n; setHeard(n); announce(n); }
+  };
+
+  const toggle = () => {
+    const el = audioRef.current; if (!el) return;
+    if (el.paused) el.play().catch(() => {}); else el.pause();
+  };
+
+  // Start at the passage at the top of the screen, or the nearest timed one before it.
+  const fromHere = () => {
+    const el = audioRef.current; if (!el || !timeline.length) return;
+    let n: number | null = null;
+    for (const a of Array.from(document.querySelectorAll<HTMLElement>('[id^="ar-para-"]'))) {
+      const box = (a.closest('article') || a).getBoundingClientRect();
+      if (box.bottom > 90) { n = Number(a.id.slice(8)); break; }
+    }
+    let t = timeline[0][1];
+    if (n !== null) for (const [p, s] of [...timeline].sort((x, y) => x[0] - y[0])) { if (p <= n) t = s; else break; }
+    el.currentTime = t;
+    lastPara.current = null;
+    el.play().catch(() => {});
+  };
+
+  const btn: CSSProperties = { color: '#8a6d1f', background: 'none', border: 0, padding: '8px 6px', cursor: 'pointer', whiteSpace: 'nowrap' };
+
+  return (
+    <div dir="ltr" className="flex items-center gap-1 px-2 font-english text-xs"
+      style={{ borderBottom: '1px solid rgba(13,31,10,0.1)', minWidth: 0 }}>
+      <button type="button" onClick={toggle} style={{ ...btn, fontSize: 14 }}
+        aria-label={playing ? 'Pause the recording' : 'Play the recording'}
+        title={`Shaykh Ibrāhīm Niasse · Arabic tafsīr · Sūrat ${audio.sura}`}>
+        {playing ? '❚❚' : '▶'}
+      </button>
+      <span style={{ color: 'rgba(13,31,10,0.6)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+        {fmt(cur)}{dur ? ` / ${fmt(dur)}` : ''}
+      </span>
+      <input type="range" min={0} max={dur || 1} step={1} value={Math.min(cur, dur || 1)}
+        onChange={e => { const el = audioRef.current; if (el) { el.currentTime = Number(e.target.value); setCur(el.currentTime); } }}
+        aria-label="Position in the recording" style={{ flex: 1, minWidth: 40, accentColor: '#8a6d1f' }} />
+      {timeline.length > 0 && (
+        <button type="button" onClick={fromHere} style={btn} title="Play from the passage on screen">From here</button>
       )}
+      {heard !== null && (
+        <button type="button" onClick={() => announce(heard, true)} style={btn} title="Go to the passage being read">¶ {heard + 1}</button>
+      )}
+      <audio ref={audioRef} src={audio.url} preload="none"
+        onTimeUpdate={onTime} onLoadedMetadata={e => setDur(e.currentTarget.duration || 0)}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
     </div>
   );
 }

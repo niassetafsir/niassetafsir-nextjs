@@ -270,7 +270,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
   const topContent = (
     <div className="bp-topbar" dir="ltr">
       <span className="lg:hidden"><MobileLessonDrawer lessonId={lesson.id} lessons={lessonIndex} /></span>
-      <div style={{ flex: 1, minWidth: 0 }}><LessonAudioBar lessonId={lesson.id} /></div>
+      <div style={{ flex: 1, minWidth: 0 }}><LessonAudioBar lessonId={lesson.id} starts={(audioTimings as Record<string, { starts: Record<string, number> }>)[String(lesson.id)]?.starts} /></div>
       <TextSizeControl />
     </div>
   );
@@ -295,7 +295,6 @@ export default async function LessonPage({ params }: { params: { id: string } })
             blocks={readerBlocks}
             translated={translated}
             verseParas={verseParas}
-            audioStarts={(audioTimings as Record<string, { starts: Record<string, number> }>)[String(lesson.id)]?.starts}
             prevId={lesson.prevId}
             nextId={lesson.nextId}
             draftNotice={translated}

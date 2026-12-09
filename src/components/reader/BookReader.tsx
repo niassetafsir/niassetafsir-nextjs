@@ -38,8 +38,6 @@ interface Props {
   nextId?: number | null;
   /** Shown above the text on every page of a translated lesson. */
   draftNotice?: boolean;
-  /** Seconds into the lesson recording where each paragraph (by paraIndex) begins. */
-  audioStarts?: Record<string, number>;
 }
 
 const WORDS_PER_PAGE = 1400;
@@ -98,7 +96,7 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
-export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, audioStarts }: Props) {
+export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
   const pageOfBlock = useMemo(() => {
     const m = new Map<number, number>();
@@ -162,6 +160,27 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     window.history.replaceState(null, '', u.toString());
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
+
+  // The recording on the bar above the lesson (LessonAudioBar) announces the
+  // passage being heard: mark it, and turn the page when the reading moves on.
+  const [hearing, setHearing] = useState<number | null>(null);
+  const pageNow = useRef(0);
+  useEffect(() => { pageNow.current = page; }, [page]);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const { n, jump } = (e as CustomEvent<{ n: number; jump?: boolean }>).detail;
+      const bi = blockOfPara.get(n);
+      if (bi === undefined) return;
+      setHearing(bi);
+      const p = pageOfBlock.get(bi) as number;
+      if (jump || (!whole && pageNow.current !== p)) {
+        if (!whole) setPage(p);
+        setTarget(bi);
+      }
+    };
+    window.addEventListener('lesson-audio-para', on);
+    return () => window.removeEventListener('lesson-audio-para', on);
+  }, [blockOfPara, pageOfBlock, whole]);
 
   // "Search this lesson", sent from the side panel. Each Enter goes to the next
   // passage that contains the words, on whatever page it is.
@@ -262,21 +281,11 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
         const n = b.arIdx[0] ?? bi;
         const enText = b.en.map(plain).join('\n\n');
         return (
-          <article key={bi} id={`blk-${bi}`} className={`br-passage${target === bi ? ' br-target' : ''}`}>
+          <article key={bi} id={`blk-${bi}`} className={`br-passage${target === bi ? ' br-target' : ''}`}
+            style={hearing === bi ? { boxShadow: 'inset 3px 0 0 #8a6d1f' } : undefined}>
             <div className="br-side" dir="ltr">
               <span className="br-num">¶ {n + 1}</span>
               <PassageMenu lessonId={lessonId} n={n} text={enText || b.ar.map(plain).join('\n\n')} />
-              {audioStarts?.[String(n)] !== undefined && (() => {
-                const t = audioStarts[String(n)];
-                return (
-                  <button type="button" className="br-listen" title="Listen from here"
-                    aria-label={`Listen from ${Math.floor(t / 60)} minutes ${Math.floor(t % 60)} seconds`}
-                    onClick={() => window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: t }))}
-                    style={{ display: 'block', marginTop: 6, fontSize: 11, color: '#8a6d1f', background: 'none', border: 0, padding: '6px 0', cursor: 'pointer' }}>
-                    ▶ {Math.floor(t / 60)}:{String(Math.floor(t % 60)).padStart(2, '0')}
-                  </button>
-                );
-              })()}
             </div>
             <div className="br-text">
               {b.arIdx.map(a => <span key={a} id={`ar-para-${a}`} className="br-anchor" />)}
