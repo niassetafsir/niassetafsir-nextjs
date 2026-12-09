@@ -2141,3 +2141,217 @@ span.verse-nav-step { border-color: transparent; }
 .verse-frame { border: 1px solid var(--gold, #C9A84C); outline: 1px solid var(--gold, #C9A84C); outline-offset: 3px;
   margin: 4px 4px 0; padding: 18px 16px 14px; background: rgba(138,109,31,0.04); }
 .verse-frame-num { color: var(--gold, #C9A84C); font-size: 0.85em; white-space: nowrap; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE FOLIO (AK, 9 Dec 2026)
+   The site set as a West African tafsīr manuscript: the āya as matn, his
+   words as sharḥ, his other works as ḥawāshī in the margin; red and black
+   ink; rubrics in Alkalami, the Kano hand; the cover a leather satchel
+   (jild) and the bands the tooling on it; the next āya reached by its
+   catchword, as a copyist points to the next leaf. Dark mode is the leather.
+   ══════════════════════════════════════════════════════════════════════ */
+@font-face { font-family: 'Alkalami'; src: url('/type/Alkalami-Regular.woff2') format('woff2'); font-display: swap; }
+
+html[data-theme="light"] {
+  --f-paper: #EFE3C6; --f-paper2: #E7D7B4; --f-ink: #1B1510; --f-sub: #4A3F33; --f-faint: #6B5E4B;
+  --f-red: #A3301F; --f-ochre: #B8862F; --f-rule: rgba(27,21,16,0.28);
+  --f-leather: #4A2618; --f-leather-ink: #EADBB8; --f-leather-title: #E9C987;
+  --bg: var(--f-paper); --gold: var(--f-red); --gold-light: #7A2416; --text: var(--f-ink);
+  --body-text: var(--f-ink); --body-sub: var(--f-sub); --body-faint: var(--f-faint);
+  --border-color: var(--f-rule); --sticky-bg: rgba(239,227,198,0.97);
+  --persistent-nav-bg: var(--f-paper); --persistent-nav-border: var(--f-ink); --persistent-nav-text: var(--f-sub);
+  --panel-header-bg: rgba(239,227,198,0.97); --overlay-bg: #F4EAD2; --input-bg: transparent;
+  --tree-accent: var(--f-red); --on-gold: var(--f-paper);
+}
+html[data-theme="dark"], html:not([data-theme]) {
+  --f-paper: #24130C; --f-paper2: #2E1A10; --f-ink: #EFE0C0; --f-sub: #CDB894; --f-faint: #A8936F;
+  --f-red: #E58A6C; --f-ochre: #D9A84E; --f-rule: rgba(239,224,192,0.22);
+  --f-leather: #170B06; --f-leather-ink: #EADBB8; --f-leather-title: #E9C987;
+  --bg: var(--f-paper); --gold: var(--f-ochre); --gold-light: #E9C987;
+  --body-text: var(--f-ink); --body-sub: var(--f-sub); --body-faint: var(--f-faint);
+  --border-color: var(--f-rule); --sticky-bg: rgba(36,19,12,0.97);
+  --persistent-nav-bg: var(--f-paper); --persistent-nav-border: var(--f-ink); --persistent-nav-text: var(--f-sub);
+  --panel-header-bg: rgba(36,19,12,0.97); --overlay-bg: #2E1A10; --input-bg: transparent;
+  --tree-accent: var(--f-ochre); --on-gold: #24130C;
+}
+html body, html main, html .bg-bg, html .container { background: var(--f-paper) !important; }
+html[data-theme="light"] body { color: var(--f-ink); }
+
+/* Ink and rubric */
+html[data-theme="light"] .text-gold, html[data-theme="light"] .font-arabic.text-gold,
+html[data-theme="light"] .font-english.text-gold { color: var(--f-red) !important; }
+html .folio-lemma { color: var(--f-red); }
+html[data-theme="light"] .quranic-verse, html[data-theme="light"] .verse-ref:not(.lesson-reading-page *) { color: var(--f-red) !important; }
+
+/* No rounded boxes: a hairline rule, as on a ruled page */
+html .rounded-xl, html .rounded-2xl, html .rounded-lg, html .rounded-md { border-radius: 0 !important; }
+html .rounded-xl.border, html .rounded-2xl.border, html .rounded-lg.border {
+  border-color: var(--f-rule) !important; background: transparent !important; box-shadow: none !important;
+}
+/* Small spaced capitals become small capitals in red */
+html main .uppercase[class*="tracking-"]:not(.lesson-reading-page *) {
+  text-transform: none !important; font-variant: small-caps; letter-spacing: 0.05em !important;
+  font-size: 15px !important; color: var(--f-red) !important; font-weight: 600;
+}
+
+/* The band: red and black triangles with a dot, after tooled satchel leather */
+.folio-band {
+  height: 12px; width: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12 L6 0 L12 12Z' fill='%231B1510'/%3E%3Cpath d='M12 0 L18 12 L24 0Z' fill='%23A3301F'/%3E%3Ccircle cx='12' cy='3' r='1.4' fill='%231B1510'/%3E%3Ccircle cx='0' cy='3' r='1.4' fill='%23A3301F'/%3E%3C/svg%3E") repeat-x;
+}
+.folio-band-ochre {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12 L6 0 L12 12Z' fill='%23B8862F'/%3E%3Cpath d='M12 0 L18 12 L24 0Z' fill='none' stroke='%23B8862F' stroke-width='1'/%3E%3Ccircle cx='12' cy='3' r='1.4' fill='%23B8862F'/%3E%3C/svg%3E") repeat-x;
+}
+.folio-band-short { width: 60%; margin: 16px auto 0; }
+
+/* Running head: the band above, a double rule below */
+html nav[translate="yes"] {
+  background: var(--f-paper) !important; border-top: 0 !important;
+  border-bottom: 3px double var(--f-ink) !important; box-shadow: none !important;
+}
+html nav[translate="yes"]::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 10 L5 0 L10 10Z' fill='%231B1510'/%3E%3Cpath d='M10 0 L15 10 L20 0Z' fill='%23A3301F'/%3E%3C/svg%3E") repeat-x;
+}
+html nav[translate="yes"] { padding-top: 10px; }
+html[data-theme="light"] nav[translate="yes"] .font-wordmark { color: var(--f-ink) !important; }
+
+/* Bottom bar: words only, a red dot under the one you are on */
+html nav[aria-label="Sections"] { border-top: 1px solid var(--f-ink) !important; background: var(--f-paper) !important; backdrop-filter: none !important; }
+html nav[aria-label="Sections"] [aria-hidden] { display: none; }
+html nav[aria-label="Sections"] > a, html nav[aria-label="Sections"] > button { min-height: 50px; position: relative; }
+html nav[aria-label="Sections"] .font-english { font-family: 'House Garamond', 'EB Garamond', Georgia, serif !important; font-size: 14px !important; letter-spacing: 0 !important; color: var(--f-sub) !important; }
+html nav[aria-label="Sections"] [aria-current="page"] .font-english { color: var(--f-ink) !important; }
+html nav[aria-label="Sections"] [aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--f-red); transform: translateX(-50%);
+}
+
+/* Rubrics */
+.folio-rubric { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 30px 0 8px; text-align: left; }
+.folio-rubric-inline { margin: 0; flex: 1; }
+.folio-rubric-ar { font-family: 'Alkalami', 'Scheherazade New', serif; font-size: 25px; line-height: 1.1; color: var(--f-red); font-weight: 400; }
+.folio-rubric-en { font-family: 'House Garamond', 'EB Garamond', Georgia, serif; font-size: 14px; color: var(--f-sub); font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* Rosette */
+.folio-rose { display: inline-flex; position: relative; vertical-align: middle; color: var(--f-red); margin: 0 3px; flex: none; }
+.folio-rose-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 2px;
+  font-family: 'Scheherazade New', serif; font-size: 13px; color: var(--f-ink); }
+
+/* Home: the satchel */
+.folio-satchel { position: relative; background: var(--f-leather); color: var(--f-leather-ink); padding: 0 0 46px; max-width: 760px; margin: 0 auto;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 46px), 50% 100%, 0 calc(100% - 46px)); }
+.folio-satchel-inner { margin: 12px; border: 1px solid var(--f-ochre); outline: 1px solid var(--f-ochre); outline-offset: 4px; padding: 30px 16px 26px; text-align: center; }
+.folio-satchel-title { font-family: 'Alkalami', serif; font-size: 58px; line-height: 1.3; color: var(--f-leather-title); font-weight: 400; }
+.folio-satchel-sub { font-family: 'Scheherazade New', serif; font-size: 21px; color: #D7B46A; margin-top: 2px; }
+.folio-satchel-en { font-family: 'House Garamond', 'EB Garamond', serif; font-style: italic; font-size: 15.5px; margin-top: 10px; color: #E6D3A8; }
+.folio-satchel-knot { position: absolute; left: 50%; bottom: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--f-ochre); transform: translateX(-50%); }
+@media (min-width: 768px) { .folio-satchel-title { font-size: 76px; } }
+
+.folio-home > p:first-child { font-family: 'House Garamond', 'EB Garamond', serif; }
+/* Open the book at … */
+.open-at, .folio-opento-text { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 17px; color: var(--f-sub); }
+.open-at { margin: 6px 0 4px; }
+.open-at select, .folio-opento-text select {
+  font: inherit; color: var(--f-ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--f-red); border-radius: 0;
+  padding: 0 14px 0 2px; -webkit-appearance: none; appearance: none; max-width: 52vw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0 L4 5 L8 0Z' fill='%23A3301F'/%3E%3C/svg%3E") right 2px center no-repeat;
+}
+.open-at button { font: inherit; color: var(--f-red); background: none; border: 0; cursor: pointer; }
+/* Ask: a ruled line */
+.folio-ask { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; border-bottom: 1.5px solid var(--f-ink); }
+.folio-ask-label { font-family: 'Alkalami', serif; color: var(--f-red); font-size: 24px; line-height: 1; padding-bottom: 4px; }
+.folio-ask form { flex-direction: row !important; gap: 0 !important; }
+.folio-ask form > div { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.folio-ask form > div > span[aria-hidden] { display: none; }
+.folio-ask input { font-family: 'House Garamond', 'EB Garamond', serif !important; font-style: italic; font-size: 17px !important; }
+.folio-ask button[type="submit"] { background: none !important; border: 0 !important; color: var(--f-red) !important; padding: 0 2px !important; font-family: 'House Garamond', 'EB Garamond', serif; font-weight: 400 !important; }
+/* Contents */
+.folio-fihris { list-style: none; text-align: left; }
+.folio-fihris-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--f-rule); }
+.folio-fihris-text { display: flex; flex-direction: column; }
+.folio-fihris-ar { font-family: 'Scheherazade New', serif; font-size: 21px; line-height: 1.4; text-align: right; color: var(--f-ink); }
+.folio-fihris-en { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 16.5px; font-weight: 600; color: var(--f-ink); }
+.folio-fihris-body { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 14.5px; line-height: 1.5; color: var(--f-sub); }
+.folio-fihris-count { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 13px; color: var(--f-red); white-space: nowrap; padding-top: 6px; }
+.folio-fihris-row .folio-rose { margin-top: 4px; }
+/* Topics: Arabic words parted by red points */
+.folio-topics { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; margin-bottom: 8px; }
+.folio-topics li { position: relative; padding: 0 14px; }
+.folio-topics li + li::before { content: ""; position: absolute; left: -3px; top: 38%; width: 5px; height: 5px; border-radius: 50%; background: var(--f-red); }
+.folio-topics a { display: flex; flex-direction: column; align-items: center; }
+.folio-topics-ar { font-family: 'Scheherazade New', serif; font-size: 25px; line-height: 1.5; color: var(--f-ink); }
+.folio-topics-en { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 13px; color: var(--f-sub); margin-top: -4px; }
+
+/* Notes: a red double rule down the right edge, as a gloss in the margin */
+.folio-note { border: 0 !important; border-right: 3px double var(--f-red) !important; border-radius: 0 !important; background: transparent !important; padding: 2px 14px 2px 0; }
+.folio-note > div { padding-left: 0 !important; padding-right: 0 !important; }
+.folio-note-kind { font-family: 'House Garamond', 'EB Garamond', serif; font-variant: small-caps; font-size: 14px; letter-spacing: 0.04em; color: var(--f-red); }
+
+/* Verse page */
+.verse-nav { border-bottom: 1px solid var(--f-rule); padding-bottom: 12px; }
+.verse-nav-step { border: 0 !important; color: var(--f-red) !important; font-size: 28px; flex: 0 0 30px; height: 30px; }
+.folio-opento-text { flex: 1; text-align: center; }
+.folio-verse-head { text-align: center; margin: 14px 0 6px; }
+.folio-surah-ar { font-family: 'Alkalami', serif; font-size: 36px; line-height: 1.25; color: var(--f-red); }
+.folio-surah-en { font-family: 'House Garamond', 'EB Garamond', serif; font-variant: small-caps; letter-spacing: 0.05em; font-size: 14.5px; color: var(--f-sub); }
+.folio-verse-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+html .verse-frame { border: 0 !important; outline: 0 !important; background: transparent !important; margin: 8px 0 0; padding: 6px 4px 0; }
+html .verse-frame .font-arabic { font-size: 28px !important; line-height: 2.05 !important; color: var(--f-ink) !important; }
+html .verse-frame p.font-english { text-align: center; font-size: 15px !important; }
+.folio-catch { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 34px; padding-top: 10px; border-top: 3px double var(--f-ink); }
+.folio-catch-prev { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 13.5px; color: var(--f-sub); }
+.folio-catch-next { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.folio-catch-word { font-family: 'Scheherazade New', serif; font-size: 24px; line-height: 1.5; color: var(--f-ink); border-bottom: 1px solid var(--f-red); }
+.folio-catch-ref { font-family: 'House Garamond', 'EB Garamond', serif; font-size: 12.5px; color: var(--f-sub); }
+html .fold { border-color: var(--f-rule) !important; }
+
+/* The lesson reader in the same inks */
+html .lesson-reading-page.book-page {
+  --bp-paper: #EFE3C6; --bp-panel: #E7D7B4; --bp-ink: #1B1510; --bp-sub: #4A3F33;
+  --bp-olive: #A3301F; --bp-accent: #A3301F; --bp-gold: #B8862F; --bp-red: #A3301F; --bp-rule: rgba(27,21,16,0.22); --bp-btn-ink: #EFE3C6;
+}
+html[data-theme='dark'] .lesson-reading-page.book-page {
+  --bp-paper: #24130C; --bp-panel: #2E1A10; --bp-ink: #EFE0C0; --bp-sub: #CDB894;
+  --bp-olive: #E58A6C; --bp-accent: #D9A84E; --bp-gold: #D9A84E; --bp-red: #E58A6C; --bp-rule: rgba(239,224,192,0.2); --bp-btn-ink: #24130C;
+}
+html .folio-satchel .folio-satchel-title { color: var(--f-leather-title) !important; }
+html .folio-satchel .folio-satchel-sub { color: #D7B46A !important; }
+html .folio-satchel .folio-satchel-en { color: #E6D3A8 !important; }
+html[data-theme="light"] .bg-gold, html[data-theme="light"] button[type="submit"][style*="--gold"] { background: var(--f-red) !important; border-color: var(--f-red) !important; color: var(--f-paper) !important; }
+html .folio-ask button[type="submit"] { background: none !important; color: var(--f-red) !important; }
+
+/* Softer inks (AK, 9 Dec 2026): paler paper, a quieter red, a brown satchel. */
+html[data-theme="light"] {
+  --f-paper: #F5EFE2; --f-paper2: #EDE4D0; --f-ink: #221C16; --f-sub: #554A3E; --f-faint: #75695A;
+  --f-red: #8C3A2B; --f-ochre: #B08A4A; --f-rule: rgba(34,28,22,0.22);
+  --f-leather: #5A3A2A; --f-leather-title: #E8CF9E;
+  --sticky-bg: rgba(245,239,226,0.97); --panel-header-bg: rgba(245,239,226,0.97); --overlay-bg: #F8F3E9;
+}
+html[data-theme="dark"], html:not([data-theme]) {
+  --f-paper: #241A14; --f-paper2: #2E2219; --f-red: #D9907A; --f-ochre: #CFA860; --f-leather: #1A120D;
+}
+html .lesson-reading-page.book-page { --bp-paper: #F5EFE2; --bp-panel: #EDE4D0; --bp-ink: #221C16; --bp-sub: #554A3E; --bp-olive: #8C3A2B; --bp-accent: #8C3A2B; --bp-red: #8C3A2B; --bp-gold: #B08A4A; --bp-btn-ink: #F5EFE2; }
+html[data-theme='dark'] .lesson-reading-page.book-page { --bp-paper: #241A14; --bp-panel: #2E2219; --bp-olive: #D9907A; --bp-accent: #CFA860; --bp-red: #D9907A; --bp-gold: #CFA860; --bp-btn-ink: #241A14; }
+.folio-band, html nav[translate="yes"]::before { opacity: .75; }
+.folio-band-ochre { opacity: .9; }
+html .folio-surah-ar { color: var(--f-red) !important; }
+html .folio-rubric-ar { color: var(--f-red) !important; }
+
+/* The glossed folio on a wide screen */
+.folio-margin { display: none; }
+@media (min-width: 1200px) {
+  main.folio-verse-page { max-width: 1120px !important; }
+  .folio-verse-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; align-items: start; }
+  .folio-margin { display: block; padding-top: 360px; }
+  .folio-margin .folio-note { transform: rotate(-0.8deg); margin-bottom: 22px; }
+  .folio-margin .folio-note .font-arabic { font-size: 16px !important; line-height: 1.95 !important; }
+  .folio-margin .folio-note .font-english { font-size: 13.5px !important; }
+  .folio-margin .folio-rubric { margin-top: 0; }
+  .folio-verse-main .folio-other, .folio-verse-main .folio-other-note { display: none !important; }
+}
+/* Square tabs in the dark as in the light */
+html[data-theme="dark"] [role="tab"], html[data-theme="dark"] .lesson-reading-page button[class*="rounded-full"] { border-radius: 0 !important; }
+html[data-theme="dark"] button[role="tab"][aria-selected="true"] { background: var(--f-ink) !important; color: var(--f-paper) !important; }
+html[data-theme] .folio-ask button[type="submit"][style*="--gold"] { background: none !important; color: var(--f-red) !important; border: 0 !important; }
+html .rounded-full:not([class*="w-"]):not([class*="h-"]) { border-radius: 2px !important; }
+html[data-theme="light"] button[role="tab"][aria-selected="true"] { background: var(--f-ink) !important; color: var(--f-paper) !important; }

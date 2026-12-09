@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { type VerseEntry } from '@/lib/corpus';
 
 // One passage on a verse page, kept plain for a student or researcher: his
@@ -74,8 +75,7 @@ export default function VerseLocusCard({
   const titleHref = work.id === 'fi-riyad' ? (lessonHref ?? '/read') : (work.relation === 'student' ? `/students/${work.id}` : `/beyond/${work.id}`);
 
   return (
-    <article className="rounded-xl border mb-3.5 overflow-hidden" dir="ltr"
-      style={{ borderColor: 'rgba(201,168,76,0.22)' }}>
+    <article className={`folio-note mb-3.5${work.id !== 'fi-riyad' ? ' folio-other-note' : ''}`} dir="ltr">
       {(locus.question || speaker) && (
         <div className="px-4 pt-3.5 pb-2.5 border-b" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
           {locus.question && (
@@ -104,7 +104,7 @@ export default function VerseLocusCard({
             {ar && (
               <p className="font-arabic text-[17px] leading-[2.05] mb-3 text-right" dir="rtl" translate="no"
                 style={{ color: 'var(--body-text, rgba(255,255,255,0.88))', textAlign: 'right', whiteSpace: 'pre-line' }}>
-                {ar}
+                {rubricate(ar)}
                 {excerpt?.truncated && <span style={{ opacity: 0.5 }}> …</span>}
               </p>
             )}
@@ -117,7 +117,7 @@ export default function VerseLocusCard({
             {en && (
               <p className="font-english text-[15px] leading-relaxed"
                 style={{ color: 'var(--body-faint, rgba(255,255,255,0.68))' }}>
-                {en}
+                {rubricate(en)}
                 {excerpt?.truncated && <span style={{ opacity: 0.5 }}> …</span>}
               </p>
             )}
@@ -151,4 +151,21 @@ export default function VerseLocusCard({
       </p>}
     </article>
   );
+}
+
+/**
+ * The Qurʾān inside a passage in red, as a copyist rubricates the lemmata:
+ * whatever the edition brackets in ( ), { }, « » or ⟨ ⟩ quotation marks.
+ */
+function rubricate(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /[({«][^(){}«»]{2,}?[)}»]/g;
+  let last = 0;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(<span key={m.index} className="folio-lemma">{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
 }

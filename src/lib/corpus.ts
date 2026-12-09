@@ -642,6 +642,19 @@ export const ACT_HEADING: Record<ExegeticalAct, string> = {
   lemma: 'Quoted as a heading',
 };
 
+/** The same headings as rubrics, in the red of the manuscript page. */
+export const ACT_HEADING_AR: Record<ExegeticalAct, string> = {
+  tafsir: 'قال الشيخ',
+  gloss: 'شرح لفظ',
+  prooftext: 'استشهاد',
+  juristic: 'حكم',
+  application: 'تنزيل',
+  allusion: 'إشارة',
+  poetic: 'في شعره',
+  formula: 'صيغة',
+  lemma: 'عنوان',
+};
+
 export const ACT_BLURB: Record<ExegeticalAct, string> = {
   tafsir:
     'Sustained interpretation of the verse as a verse — lemma, gloss, expansion.',

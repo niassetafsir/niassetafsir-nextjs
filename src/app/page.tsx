@@ -3,14 +3,13 @@ import SearchForm from '@/components/SearchForm';
 import { SURAH_LIST } from '@/lib/verseRanges';
 import { showcaseCards, SHOWCASE_VERSE, beyondIndex, studentIndex } from '@/lib/homeShowcase';
 import topicsData from '@/data/topics.json';
-import VerseMarker from '@/components/VerseMarker';
-import VersePicker from '@/components/VersePicker';
+import OpenAt from '@/components/OpenAt';
+import Rose from '@/components/Rose';
 
 const FAINT = 'var(--body-faint, rgba(232,232,224,0.45))';
 const SUB = 'var(--body-sub, rgba(232,232,224,0.70))';
 const TEXT = 'var(--body-text, rgba(232,232,224,0.90))';
 const GOLD = 'var(--gold, #C9A84C)';
-const LINE = 'rgba(138,109,31,0.22)';
 
 /**
  * Homepage.
@@ -46,18 +45,20 @@ export default async function HomePage() {
           whole collection is indexed on. No birth year: the documents give
           mid-Rajab 1320 (October 1902) against the 1900 of most secondary
           literature, and the site should not settle that in a subtitle. */}
-      <section className="home-cover max-w-3xl mx-auto px-5 pt-8 sm:pt-12 pb-9 md:pb-0 text-center">
-        <h1 className="font-wordmark text-gold text-5xl sm:text-6xl mb-2" dir="rtl">
-          منطق الفيضة
-        </h1>
-        <p className="font-arabic text-gold/70 text-lg mb-1" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
-        <p className="font-english text-sm italic mb-5" style={{ color: FAINT }}>
-          Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
-        </p>
+      {/* The cover: a manuscript satchel (jild) in tooled leather, after the
+          bags West African scholars carried their loose folios in. */}
+      <section className="folio-satchel">
+        <div className="folio-band folio-band-ochre" aria-hidden />
+        <div className="folio-satchel-inner">
+          <h1 className="folio-satchel-title" dir="rtl">منطق الفيضة</h1>
+          <p className="folio-satchel-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
+          <p className="folio-satchel-en">Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān</p>
+          <div className="folio-band folio-band-ochre folio-band-short" aria-hidden />
+        </div>
+        <span className="folio-satchel-knot" aria-hidden />
       </section>
 
-      {/* On phones the cover carries the title only; the welcome and the search sit on the paper. */}
-      <section className="max-w-3xl mx-auto px-5 pt-6 md:pt-0 pb-9 text-center">
+      <section className="folio-home max-w-3xl mx-auto px-5 pt-6 pb-9 text-center">
         <p className="font-english text-[15px] sm:text-lg leading-relaxed mb-5" style={{ color: TEXT }}>
           Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in his 1964 Ramaḍān
           sessions covering the entire Qurʾān, as well as in sermons, letters, treatises, and responses
@@ -66,32 +67,16 @@ export default async function HomePage() {
           and his students interpreted a given verse across different works and decades.
         </p>
 
-        {/* Search first: most visitors come with a verse or a question. */}
-        <SearchForm ayahCounts={SURAH_LIST.map(s => s.ayahCount)} />
+        {/* Straight to a verse: sūra, then āya, as one line of prose. */}
+        <OpenAt surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
 
-        {/* Straight to a verse: sūra, then āya. */}
-        <div className="mt-3 text-left">
-          <VersePicker surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
+        <div className="folio-ask">
+          <span className="folio-ask-label" dir="rtl" aria-hidden>سَل</span>
+          <SearchForm ayahCounts={SURAH_LIST.map(s => s.ayahCount)} />
         </div>
 
-
-        <p className="font-english text-[12px] mt-6 mb-2" style={{ color: FAINT }}>Topics</p>
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {topics.map(t => (
-            <Link key={t.slug} href={`/topics/${t.slug}`}
-              className="rounded-full border px-3 py-1 transition-colors hover:border-gold/60 inline-flex items-baseline gap-1.5"
-              style={{ borderColor: LINE, background: 'rgba(138,109,31,0.05)' }}>
-              <span className="font-english text-[13px]" style={{ color: TEXT }}>{t.title}</span>
-              <span className="font-arabic text-[19px] leading-none" dir="rtl" style={{ color: GOLD }}>{t.termAr}</span>
-            </Link>
-          ))}
-        </div>
-
-        <p className="font-english text-center text-[10.5px] uppercase tracking-[0.13em] font-semibold mb-3"
-          style={{ color: FAINT }}>
-          Three paths through the Qurʾān
-        </p>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-left">
+        <h2 className="folio-rubric"><span className="folio-rubric-en">Contents</span><span className="folio-rubric-ar" dir="rtl">الفهرس</span></h2>
+        <ol className="folio-fihris">
           {[
             { href: '/read', ar: 'فِي رِيَاضِ التَّفْسِير', en: 'Fī Riyāḍ al-Tafsīr',
               body: 'The 56 recorded lessons in which Shaykh Ibrāhīm explained the whole Qurʾān during Ramaḍān 1964. Read the Arabic text lesson by lesson, with English translations and recordings where available.', count: '56 lessons' },
@@ -101,18 +86,28 @@ export default async function HomePage() {
             { href: '/students', ar: 'تَفَاسِيرُ تَلَامِذَتِه', en: 'Commentaries of His Students',
               body: 'Qurʾānic interpretations by scholars of the Fayḍa who learned from Shaykh Ibrāhīm. Read their explanations alongside his own wherever they address the same verses.',
               count: `${studentVerses} verses in ${students.length} ${students.length === 1 ? 'work' : 'works'}` },
-          ].map(p => (
+          ].map((p, i) => (
             <li key={p.href}>
-              <Link href={p.href}
-                className="flex flex-col h-full rounded-xl border px-4 py-3.5 transition-colors hover:border-gold/60"
-                style={{ borderColor: LINE, background: 'rgba(138,109,31,0.05)' }}>
-                <span className="font-arabic text-gold text-lg leading-relaxed text-right" dir="rtl" lang="ar">{p.ar}</span>
-                <span className="font-english text-[15px] font-semibold mb-1" style={{ color: TEXT }}>{p.en}</span>
-                <span className="font-english text-[13px] leading-relaxed" style={{ color: SUB }}>{p.body}</span>
-                <span className="flex items-baseline justify-between mt-auto pt-3">
-                  <span className="font-english text-[12px]" style={{ color: FAINT }}>{p.count}</span>
-                  <span className="font-english text-[13px] font-medium" style={{ color: GOLD }}>Enter →</span>
+              <Link href={p.href} className="folio-fihris-row">
+                <Rose n={i + 1} size={30} />
+                <span className="folio-fihris-text">
+                  <span className="folio-fihris-ar" dir="rtl" lang="ar">{p.ar}</span>
+                  <span className="folio-fihris-en">{p.en}</span>
+                  <span className="folio-fihris-body">{p.body}</span>
                 </span>
+                <span className="folio-fihris-count">{p.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        <h2 className="folio-rubric"><span className="folio-rubric-en">What he says about</span><span className="folio-rubric-ar" dir="rtl">مواضيع</span></h2>
+        <ul className="folio-topics">
+          {topics.map(t => (
+            <li key={t.slug}>
+              <Link href={`/topics/${t.slug}`}>
+                <span className="folio-topics-ar" dir="rtl" lang="ar">{t.termAr}</span>
+                <span className="folio-topics-en">{t.title}</span>
               </Link>
             </li>
           ))}
@@ -125,26 +120,13 @@ export default async function HomePage() {
           at build time (src/lib/homeShowcase.ts). */}
       {cards.length > 0 && (
         <section className="max-w-3xl mx-auto px-5 pb-12">
-          <VerseMarker className="mb-8" />
-          <p className="font-english text-center text-[10.5px] uppercase tracking-[0.13em] font-semibold mb-1"
-            style={{ color: FAINT }}>
-            One verse, across his works
-          </p>
-          <p className="font-english text-center text-[13px] mb-1" style={{ color: SUB }}>
-            Follow a single verse through his lessons and other writings, and compare his explanations
-            across different contexts.
-          </p>
-          <p className="font-english text-center text-sm mb-5" style={{ color: SUB }}>
-            {SHOWCASE_VERSE.name} · Q. {SHOWCASE_VERSE.surah}:{SHOWCASE_VERSE.ayah}
-          </p>
+          <h2 className="folio-rubric"><span className="folio-rubric-en">One verse, across his works · {SHOWCASE_VERSE.name}, Q {SHOWCASE_VERSE.surah}:{SHOWCASE_VERSE.ayah}</span><span className="folio-rubric-ar" dir="rtl">آية في آثاره</span></h2>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {cards.map(c => (
               <li key={c.title}>
                 <Link href={c.href}
-                  className="flex flex-col h-full rounded-xl border px-4 py-4 transition-colors hover:border-gold/50"
-                  style={{ borderColor: LINE, background: 'rgba(138,109,31,0.04)' }}>
-                  <span className="font-english text-[10.5px] uppercase tracking-[0.12em] font-semibold mb-1"
-                    style={{ color: GOLD }}>{c.kind}</span>
+                  className="folio-note flex flex-col h-full">
+                  <span className="folio-note-kind">{c.kind}</span>
                   <span className="font-english text-[14px] font-semibold leading-snug" style={{ color: TEXT }}>{c.title}</span>
                   <span className="font-english text-[12px] mb-3" style={{ color: FAINT }}>{c.where}</span>
                   <span className="font-arabic text-[16px] leading-[1.95] mb-2" dir="rtl" lang="ar" style={{ color: TEXT }}>{c.ar}</span>

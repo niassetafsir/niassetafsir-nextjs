@@ -24,14 +24,18 @@ export default function VerseNavigator({ surahs, surah, ayah }: {
       {prev ? (
         <Link href={`/verse/${prev[0]}/${prev[1]}`} className="verse-nav-step" aria-label={`Previous verse, ${prev[0]}:${prev[1]}`}>‹</Link>
       ) : <span className="verse-nav-step" aria-hidden />}
-      <select aria-label="Sūra" value={surah}
-        onChange={e => router.push(`/verse/${e.target.value}/1`)}>
-        {surahs.map(s => <option key={s.id} value={s.id}>{s.id}. {s.name}</option>)}
-      </select>
-      <select aria-label="Āya" value={ayah} className="verse-nav-ayah"
-        onChange={e => router.push(`/verse/${surah}/${e.target.value}`)}>
-        {Array.from({ length: max }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
-      </select>
+      <span className="folio-opento-text">
+        Open to{' '}
+        <select aria-label="Sūra" value={surah}
+          onChange={e => router.push(`/verse/${e.target.value}/1`)}>
+          {surahs.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+        , verse{' '}
+        <select aria-label="Āya" value={ayah}
+          onChange={e => router.push(`/verse/${surah}/${e.target.value}`)}>
+          {Array.from({ length: max }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
+        </select>
+      </span>
       {next ? (
         <Link href={`/verse/${next[0]}/${next[1]}`} className="verse-nav-step" aria-label={`Next verse, ${next[0]}:${next[1]}`}>›</Link>
       ) : <span className="verse-nav-step" aria-hidden />}

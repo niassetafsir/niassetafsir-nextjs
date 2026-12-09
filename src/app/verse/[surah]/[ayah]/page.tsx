@@ -10,6 +10,7 @@ import verseText from '@/data/verse_text.json';
 import verseTranslation from '@/data/verseTranslation.json';
 import {
   ACT_HEADING,
+  ACT_HEADING_AR,
   crossCorpusVerses,
   getVerseEntries,
   groupByAct,
@@ -23,6 +24,7 @@ import { fatwaVerseExcerpt } from '@/lib/fatwaVerseExcerpts';
 import VerseNavigator from '@/components/VerseNavigator';
 import { openAtVerse } from '@/lib/verseInParagraph';
 import Fold from '@/components/Fold';
+import Rose from '@/components/Rose';
 import SourceComparison from '@/components/SourceComparison';
 import { comparisonsForVerse } from '@/lib/sourceComparison';
 
@@ -310,29 +312,36 @@ export default async function VersePage({
   // empty box, so counting them said "9 of 9 text available" over six snippets
   // and three blanks. Mirror VerseLocusCard's own test instead.
 
+  // The margin: every passage that is not Fī Riyāḍ, his other works first,
+  // then his students', then what he copied. Shown only on a wide screen,
+  // where the same passages are hidden from the text block.
+  const seenMargin = new Set<string>();
+  const marginEntries = [
+    ...groups.flatMap(g => g.entries).filter(e => e.work.id !== 'fi-riyad'),
+    ...schoolGroups.flatMap(g => g.entries),
+    ...copied,
+  ].filter(e => { const k = e.locus.id; if (seenMargin.has(k)) return false; seenMargin.add(k); return true; });
+
   return (
-    <main className="max-w-3xl mx-auto px-4 pb-32 pt-4" dir="ltr">
+    <main className="folio-verse-page max-w-3xl mx-auto px-4 pb-32 pt-4" dir="ltr">
 
       <VerseNavigator
         surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))}
         surah={surah} ayah={ayah}
       />
 
-      {/* ── the verse ───────────────────────────────────────── */}
-      <div className="pb-6 mb-6 border-b" style={{ borderColor: 'rgba(255,255,255,0.10)' }}>
-        <div className="font-english text-[11px] tracking-[0.12em] uppercase mb-3"
-          style={{ color: 'var(--body-faint, rgba(255,255,255,0.4))' }}>
-          <Link href={`/surah/${surah}`} className="hover:text-gold">
-            Sūrat {meta.nameEn}
-          </Link>
-          {' · '}
-          <span className="text-gold font-semibold">{surah} : {ayah}</span>
-        </div>
+      {/* On a wide screen the page is a glossed folio: his tafsīr in the
+          text block, his other works and his students' in the margin. */}
+      <div className="folio-verse-grid"><div className="folio-verse-main">
 
-        <h1 className="font-english text-[20px] font-semibold leading-snug mb-3.5"
-          style={{ color: 'var(--body-text, rgba(255,255,255,0.92))' }}>
-          Shaykh Ibrāhīm Niasse on Q {surah}:{ayah}
-        </h1>
+      {/* ── the verse ───────────────────────────────────────── */}
+      <div className="folio-verse-head">
+        <p className="folio-surah-ar" dir="rtl" lang="ar">سورة {meta.nameAr}</p>
+        <p className="folio-surah-en">
+          <Link href={`/surah/${surah}`}>Sūrat {meta.nameEn}</Link> · Q {surah}:{ayah}
+        </p>
+        <h1 className="folio-verse-h1">Shaykh Ibrāhīm Niasse on Q {surah}:{ayah}</h1>
+
 
         {/* The āya stands as plain text. A lexicon panel used to sit on its
             words; its dictionaries named no printed edition, and the page
@@ -341,7 +350,7 @@ export default async function VersePage({
         {text?.ar && (
           <p className="font-arabic text-[26px] leading-[2] mb-3" dir="rtl" translate="no"
             style={{ color: 'var(--body-text, rgba(255,255,255,0.92))', textAlign: 'center' }}>
-            {text.ar} <span className="verse-frame-num">﴿{ayah.toLocaleString('ar-EG')}﴾</span>
+            {text.ar} <Rose n={ayah} size={36} />
           </p>
         )}
         {/* The English is never unattributed. AK's renderings carry
@@ -392,8 +401,9 @@ export default async function VersePage({
       {chrono.length > 1 && (
         <section className="mb-3 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
           <Fold summary={<>
-            <h2 className="font-english text-[11px] tracking-[0.12em] uppercase text-gold/70">
-              Across his works, by date
+            <h2 className="folio-rubric folio-rubric-inline">
+              <span className="folio-rubric-en">Across his works, by date</span>
+              <span className="folio-rubric-ar" dir="rtl">في سائر آثاره</span>
             </h2>
             <span className="ml-auto font-english text-[11px] text-gold/50">{chrono.length}</span>
           </>}>
@@ -412,10 +422,11 @@ export default async function VersePage({
       {/* Each kind of passage folds; the first stands open and opening
           another shuts it, so a heavily treated verse stays a short page. */}
       {groups.map((group, gi) => (
-        <section key={group.act} className="mb-3 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
+        <section key={group.act} className={`mb-3 border-b${group.entries.every(e => e.work.id !== 'fi-riyad') ? ' folio-other' : ''}`} style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
           <Fold defaultOpen={gi === 0} group="verse-section" summary={<>
-            <h2 className="font-english text-[11px] tracking-[0.12em] uppercase text-gold/70">
-              {ACT_HEADING[group.act]}
+            <h2 className="folio-rubric folio-rubric-inline">
+              <span className="folio-rubric-en">{ACT_HEADING[group.act]}</span>
+              <span className="folio-rubric-ar" dir="rtl">{ACT_HEADING_AR[group.act]}</span>
             </h2>
             <span className="ml-auto font-english text-[11px] text-gold/50">{group.entries.length}</span>
           </>}>
@@ -446,10 +457,11 @@ export default async function VersePage({
       {comparisons.length > 0 && <SourceComparison entries={comparisons} />}
 
       {schoolGroups.length > 0 && (
-        <section className="mt-8 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
+        <section className="folio-other mt-8 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
           <Fold group="verse-section" summary={<>
-            <h2 className="font-english text-[11px] tracking-[0.12em] uppercase text-gold/70">
-              Commentaries of his students
+            <h2 className="folio-rubric folio-rubric-inline">
+              <span className="folio-rubric-en">Commentaries of his students</span>
+              <span className="folio-rubric-ar" dir="rtl">قال تلامذته</span>
             </h2>
             <span className="ml-auto font-english text-[11px] text-gold/50">
               {schoolGroups.reduce((n, g) => n + g.entries.length, 0)}
@@ -468,9 +480,10 @@ export default async function VersePage({
       )}
 
       {copied.length > 0 && (
-        <section className="mt-14 pt-8 border-t" style={{ borderColor: 'rgba(201,168,76,0.25)' }}>
-          <h2 className="font-english text-[11px] tracking-[0.12em] uppercase text-gold/60 mb-1.5">
-            Commentaries he copied
+        <section className="folio-other mt-14 pt-8 border-t" style={{ borderColor: 'rgba(201,168,76,0.25)' }}>
+          <h2 className="folio-rubric">
+            <span className="folio-rubric-en">Commentaries he copied</span>
+            <span className="folio-rubric-ar" dir="rtl">نقول</span>
           </h2>
           <p className="font-english text-[13px] italic mb-5"
             style={{ color: 'var(--body-sub, rgba(255,255,255,0.78))' }}>
@@ -488,7 +501,36 @@ export default async function VersePage({
       )}
 
 
-      <NeighbourNav surah={surah} ayah={ayah} max={meta.ayahCount} />
+      </div>
+      {marginEntries.length > 0 && (
+        <aside className="folio-margin" aria-label="In his other works and his students'">
+          <h2 className="folio-rubric"><span className="folio-rubric-en">In his other works</span><span className="folio-rubric-ar" dir="rtl">حواشٍ</span></h2>
+          {marginEntries.map(entry => {
+            const ex = excerpts.get(entry.locus.id);
+            return <VerseLocusCard key={`m-${entry.locus.id}-${entry.link.acts.join('+')}`} entry={entry} excerpt={ex} />;
+          })}
+        </aside>
+      )}
+      </div>
+
+      {/* The catchword: as at the foot of a manuscript leaf, the first words
+          of the next āya, which open it. */}
+      {(() => {
+        const prev = ayah > 1 ? [surah, ayah - 1] : surah > 1 ? [surah - 1, SURAH_LIST[surah - 2].ayahCount] : null;
+        const next = ayah < meta.ayahCount ? [surah, ayah + 1] : surah < 114 ? [surah + 1, 1] : null;
+        const nextWords = next ? (VERSES[`${next[0]}:${next[1]}`]?.ar ?? '').replace(/[۞]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).join(' ') : '';
+        return (
+          <nav className="folio-catch" aria-label="Neighbouring verses">
+            {prev ? <Link href={`/verse/${prev[0]}/${prev[1]}`} className="folio-catch-prev">← {prev[0]}:{prev[1]}</Link> : <span />}
+            {next ? (
+              <Link href={`/verse/${next[0]}/${next[1]}`} className="folio-catch-next">
+                <span className="folio-catch-word" dir="rtl" lang="ar">{nextWords}</span>
+                <span className="folio-catch-ref">next · {next[0]}:{next[1]}</span>
+              </Link>
+            ) : <span />}
+          </nav>
+        );
+      })()}
 
     </main>
   );

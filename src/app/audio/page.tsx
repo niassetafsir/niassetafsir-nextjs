@@ -71,8 +71,8 @@ export default function ListenPage() {
       </div>
 
       {/* Tab toggle */}
-      <div className="flex rounded-xl overflow-hidden border border-white/10 mb-6">
-        <button
+      <div className="flex rounded-xl overflow-hidden border border-white/10 mb-6" role="tablist">
+        <button role="tab" aria-selected={tab === 'arabic'}
           onClick={() => setTab('arabic')}
           className="flex-1 py-3 font-english text-sm font-semibold transition-all"
           style={{
@@ -81,7 +81,7 @@ export default function ListenPage() {
           }}>
           Arabic Tafsīr
         </button>
-        <button
+        <button role="tab" aria-selected={tab === 'wolof'}
           onClick={() => setTab('wolof')}
           className="flex-1 py-3 font-english text-sm font-semibold transition-all"
           style={{
