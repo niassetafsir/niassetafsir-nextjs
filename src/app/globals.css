@@ -2128,3 +2128,16 @@ html[data-theme="light"] button[role="tab"][aria-selected="true"] { color: #F3EA
 @media (max-width: 767px) {
   [data-theme="light"] button[type="submit"][style*="--gold"] { color: var(--on-gold, #F3EAD3) !important; }
 }
+
+/* Verse page, after altafsir.com: a navigator at the head and the āya framed. */
+.verse-nav { display: flex; align-items: center; gap: 6px; margin: 0 0 18px; }
+.verse-nav select { font-family: var(--font-english, Georgia, serif); font-size: 14px; padding: 7px 8px; min-width: 0; flex: 1 1 auto;
+  border: 1px solid var(--border-color, rgba(201,168,76,0.3)); border-radius: 2px;
+  background: var(--tree-input-bg, rgba(255,255,255,0.06)); color: var(--tree-input-text, rgba(232,232,224,0.92)); }
+.verse-nav select.verse-nav-ayah { flex: 0 0 4.6rem; }
+.verse-nav-step { flex: 0 0 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 24px; line-height: 1; border: 1px solid var(--border-color, rgba(201,168,76,0.3)); border-radius: 2px; color: var(--gold, #C9A84C) !important; }
+span.verse-nav-step { border-color: transparent; }
+.verse-frame { border: 1px solid var(--gold, #C9A84C); outline: 1px solid var(--gold, #C9A84C); outline-offset: 3px;
+  margin: 4px 4px 0; padding: 18px 16px 14px; background: rgba(138,109,31,0.04); }
+.verse-frame-num { color: var(--gold, #C9A84C); font-size: 0.85em; white-space: nowrap; }

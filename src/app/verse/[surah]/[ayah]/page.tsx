@@ -20,7 +20,7 @@ import {
 } from '@/lib/corpus';
 import VerseLocusCard, { shortTitle, type LocusExcerpt } from '@/components/VerseLocusCard';
 import { fatwaVerseExcerpt } from '@/lib/fatwaVerseExcerpts';
-import VersePicker from '@/components/VersePicker';
+import VerseNavigator from '@/components/VerseNavigator';
 import Fold from '@/components/Fold';
 import SourceComparison from '@/components/SourceComparison';
 import { comparisonsForVerse } from '@/lib/sourceComparison';
@@ -299,7 +299,12 @@ export default async function VersePage({
   // and three blanks. Mirror VerseLocusCard's own test instead.
 
   return (
-    <main className="max-w-3xl mx-auto px-4 pb-32 pt-6" dir="ltr">
+    <main className="max-w-3xl mx-auto px-4 pb-32 pt-4" dir="ltr">
+
+      <VerseNavigator
+        surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))}
+        surah={surah} ayah={ayah}
+      />
 
       {/* ── the verse ───────────────────────────────────────── */}
       <div className="pb-6 mb-6 border-b" style={{ borderColor: 'rgba(255,255,255,0.10)' }}>
@@ -320,10 +325,11 @@ export default async function VersePage({
         {/* The āya stands as plain text. A lexicon panel used to sit on its
             words; its dictionaries named no printed edition, and the page
             leads with what Shaykh Ibrāhīm says, not with a word study. */}
+        <div className="verse-frame">
         {text?.ar && (
-          <p className="font-arabic text-[26px] leading-[2] mb-3 text-right" dir="rtl" translate="no"
-            style={{ color: 'var(--body-text, rgba(255,255,255,0.92))', textAlign: 'right' }}>
-            {text.ar}
+          <p className="font-arabic text-[26px] leading-[2] mb-3" dir="rtl" translate="no"
+            style={{ color: 'var(--body-text, rgba(255,255,255,0.92))', textAlign: 'center' }}>
+            {text.ar} <span className="verse-frame-num">﴿{ayah.toLocaleString('ar-EG')}﴾</span>
           </p>
         )}
         {/* The English is never unattributed. AK's renderings carry
@@ -358,7 +364,7 @@ export default async function VersePage({
             </p>
           )
         )}
-
+        </div>
 
       </div>
 
@@ -472,13 +478,6 @@ export default async function VersePage({
 
       <NeighbourNav surah={surah} ayah={ayah} max={meta.ayahCount} />
 
-      <div className="mt-6">
-        <VersePicker
-          surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))}
-          initialSurah={surah}
-          initialAyah={ayah}
-        />
-      </div>
     </main>
   );
 }
