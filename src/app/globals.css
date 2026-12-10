@@ -223,11 +223,11 @@ body {
 }
 @media (max-width: 767px) {
 [data-theme="light"] {
-  --on-gold: #F3EAD3;
+  --on-gold: #EBDDBE;
   --panel-title-en: rgba(22,22,22,0.85);
   --panel-header-text: rgba(22,22,22,0.85);
-  --panel-header-bg: rgba(243,234,211,0.97);
-  --bg: #F3EAD3;
+  --panel-header-bg: rgba(235,221,190,0.97);
+  --bg: #EBDDBE;
   --gold: #6B2424;
   --gold-light: #4A1A1A;
   --text: #161616;
@@ -248,9 +248,9 @@ body {
   --tree-input-bg: rgba(255,255,255,0.92);
   --tree-input-border: rgba(13,31,10,0.15);
   --tree-input-text: #0D1F0A;
-  --persistent-nav-bg: #EADFC4;
+  --persistent-nav-bg: #E1D0AA;
   --persistent-nav-border: rgba(107,36,36,0.25);
-  --panel-header-bg: rgba(243,234,211,0.97);
+  --panel-header-bg: rgba(235,221,190,0.97);
   --panel-body-bg: rgba(240,228,196,0.95);
   --overlay-bg: #F7F0DE;
   --persistent-nav-text: rgba(22,22,22,0.5);
@@ -270,7 +270,7 @@ body {
 @media (max-width: 767px) {
 
 [data-theme="light"] body {
-  background: #F3EAD3;
+  background: #EBDDBE;
   color: #161616;
 }
 }
@@ -282,7 +282,7 @@ body {
 @media (max-width: 767px) {
 [data-theme="light"] .bg-bg,
 [data-theme="light"] main {
-  background: #F3EAD3;
+  background: #EBDDBE;
 }
 }
 [data-theme="light"] .text-gold,
@@ -416,7 +416,7 @@ body {
 }
 @media (max-width: 767px) {
 [data-theme="light"] .rounded-xl.border {
-  background: #F3EAD3;
+  background: #EBDDBE;
   box-shadow: 0 1px 4px rgba(92,61,14,0.08);
 }
 }
@@ -633,7 +633,7 @@ body {
 @media (max-width: 767px) {
 [data-theme="light"] main,
 [data-theme="light"] .container {
-  background: #F3EAD3;
+  background: #EBDDBE;
 }
 }
 /* ── Light mode: larger, jet-black body text ──────────── */
@@ -648,7 +648,7 @@ body {
   font-size: 18px;
   line-height: 1.85;
   color: #161616;
-  background: #F3EAD3;
+  background: #EBDDBE;
 }
 }
 [data-theme="light"] .font-english {
@@ -1103,7 +1103,7 @@ html:not([data-theme='dark']) .lesson-reading-page .cite-status[data-cite]:hover
 @media (max-width: 767px) {
 [data-theme="light"] [style*="background:'#1a"] ,
 [data-theme="light"] [style*="background: #1a"] {
-  background: #EADFC4 !important;
+  background: #E1D0AA !important;
 }
 }
 /* Input/search boxes in light mode */
@@ -1188,7 +1188,7 @@ html:not([data-theme='dark']) .lesson-reading-page .cite-status[data-cite]:hover
 @media (max-width: 767px) {
 [data-theme="light"] [style*="background: \"rgba(13,20,10"],
 [data-theme="light"] [style*="background:\"rgba(13,20,10"] {
-  background: rgba(243,234,211,0.97) !important;
+  background: rgba(235,221,190,0.97) !important;
 }
 }
 /* Force PersistentNav bg in light mode */
@@ -1199,7 +1199,7 @@ html:not([data-theme='dark']) .lesson-reading-page .cite-status[data-cite]:hover
 @media (max-width: 767px) {
 [data-theme="light"] nav[style*="persistent-nav-bg"],
 [data-theme="light"] div[style*="persistent-nav-bg"] {
-  background: #EADFC4 !important;
+  background: #E1D0AA !important;
 }
 }
 /* Aggressive PersistentNav light mode override */
@@ -1212,7 +1212,7 @@ html:not([data-theme='dark']) .lesson-reading-page .cite-status[data-cite]:hover
 [data-theme="light"] nav.sticky,
 [data-theme="light"] nav[style*="fixed"],
 [data-theme="light"] [class*="fixed"][class*="bottom"] {
-  background: #EADFC4 !important;
+  background: #E1D0AA !important;
 }
 }
 [data-theme="light"] [style*="var(--persistent-nav-bg"] {
@@ -1220,7 +1220,7 @@ html:not([data-theme='dark']) .lesson-reading-page .cite-status[data-cite]:hover
 }
 @media (max-width: 767px) {
 [data-theme="light"] [style*="var(--persistent-nav-bg"] {
-  background: #EADFC4 !important;
+  background: #E1D0AA !important;
 }
 }
 /* ══════════════════════════════════════════════════════════
@@ -1890,7 +1890,7 @@ html .lesson-reading-page.book-page .br-speaking {
 ::highlight(br-word) { background-color: #E2C26A; color: #1E1E1A; }
 /* ── House style of the printed books (Manṭiq al-Fayḍa) ─────────────
    The light theme follows the al-Ḥikam al-quṭbiyya volumes: cream paper
-   (#F3EAD3), ink text (#161616), maroon for lemmata and numbers (#6B2424),
+   (#EBDDBE), ink text (#161616), maroon for lemmata and numbers (#6B2424),
    and the indigo cloth of the cover (#1F2E52) with its gold for the
    chrome. English is set in EB Garamond (SIL Open Font License), as in
    the books; Arabic stays in Scheherazade New. */
@@ -1908,7 +1908,7 @@ html .lesson-reading-page.book-page .br-speaking {
 
 [data-theme="light"] {
   --font-english: 'House Garamond', 'Fayda Mark', 'Fayda Text', Georgia, serif;
-  --persistent-nav-bg: #F3EAD3;
+  --persistent-nav-bg: #EBDDBE;
   --persistent-nav-border: #161616;
   --persistent-nav-text: rgba(22,22,22,0.7);
 }
@@ -1920,7 +1920,7 @@ html .lesson-reading-page.book-page .br-speaking {
 /* Running head: paper, not chrome, with one ink rule under it. */
 @media (max-width: 767px) {
 [data-theme="light"] nav[translate="yes"] {
-  background: #F3EAD3 !important;
+  background: #EBDDBE !important;
   border-top: 0 !important;
   border-bottom: 0.8px solid #161616 !important;
   backdrop-filter: none !important;
@@ -2064,7 +2064,7 @@ html .lesson-reading-page.book-page .br-speaking {
 }
 @media (max-width: 767px) {
 [data-theme="light"] [role="tab"][aria-selected="true"] {
-  background: #161616 !important; color: #F3EAD3 !important; border-color: #161616 !important;
+  background: #161616 !important; color: #EBDDBE !important; border-color: #161616 !important;
 }
 }
 @media (max-width: 767px) {
@@ -2091,7 +2091,7 @@ html .lesson-reading-page.book-page .br-speaking {
 [data-theme="light"] .home-cover form input::placeholder { color: #8f7f55; }
 }
 @media (max-width: 767px) {
-html[data-theme="light"] button[role="tab"][aria-selected="true"] { color: #F3EAD3 !important; background: #161616 !important; }
+html[data-theme="light"] button[role="tab"][aria-selected="true"] { color: #EBDDBE !important; background: #161616 !important; }
 }
 /* ── Lighter version: the books' palette and controls, without the
    decoration that does not suit a scrolling screen. ── */
@@ -2126,7 +2126,7 @@ html[data-theme="light"] button[role="tab"][aria-selected="true"] { color: #F3EA
 }
 /* Submit buttons on the maroon fill take paper-coloured text on phones. */
 @media (max-width: 767px) {
-  [data-theme="light"] button[type="submit"][style*="--gold"] { color: var(--on-gold, #F3EAD3) !important; }
+  [data-theme="light"] button[type="submit"][style*="--gold"] { color: var(--on-gold, #EBDDBE) !important; }
 }
 
 /* Verse page, after altafsir.com: a navigator at the head and the āya framed. */
@@ -2320,17 +2320,18 @@ html .folio-satchel .folio-satchel-en { color: #E6D3A8 !important; }
 html[data-theme="light"] .bg-gold, html[data-theme="light"] button[type="submit"][style*="--gold"] { background: var(--f-red) !important; border-color: var(--f-red) !important; color: var(--f-paper) !important; }
 html .folio-ask button[type="submit"] { background: none !important; color: var(--f-red) !important; }
 
-/* Softer inks (AK, 9 Dec 2026): paler paper, a quieter red, a brown satchel. */
+/* Softer inks (AK, 9 Dec 2026): a quieter red, a brown satchel. Paper (AK,
+   10 Dec 2026): the parchment of West African manuscript folios. */
 html[data-theme="light"] {
-  --f-paper: #F5EFE2; --f-paper2: #EDE4D0; --f-ink: #221C16; --f-sub: #554A3E; --f-faint: #75695A;
+  --f-paper: #EBDDBE; --f-paper2: #E1D0AA; --f-ink: #221C16; --f-sub: #4F4438; --f-faint: #605344;
   --f-red: #8C3A2B; --f-ochre: #B08A4A; --f-rule: rgba(34,28,22,0.22);
   --f-leather: #5A3A2A; --f-leather-title: #E8CF9E;
-  --sticky-bg: rgba(245,239,226,0.97); --panel-header-bg: rgba(245,239,226,0.97); --overlay-bg: #F8F3E9;
+  --sticky-bg: rgba(235,221,190,0.97); --panel-header-bg: rgba(235,221,190,0.97); --overlay-bg: #EFE4CA;
 }
 html[data-theme="dark"], html:not([data-theme]) {
   --f-paper: #241A14; --f-paper2: #2E2219; --f-red: #D9907A; --f-ochre: #CFA860; --f-leather: #1A120D;
 }
-html .lesson-reading-page.book-page { --bp-paper: #F5EFE2; --bp-panel: #EDE4D0; --bp-ink: #221C16; --bp-sub: #554A3E; --bp-olive: #8C3A2B; --bp-accent: #8C3A2B; --bp-red: #8C3A2B; --bp-gold: #B08A4A; --bp-btn-ink: #F5EFE2; }
+html .lesson-reading-page.book-page { --bp-paper: #EBDDBE; --bp-panel: #E1D0AA; --bp-ink: #221C16; --bp-sub: #4F4438; --bp-olive: #8C3A2B; --bp-accent: #8C3A2B; --bp-red: #8C3A2B; --bp-gold: #B08A4A; --bp-btn-ink: #EBDDBE; }
 html[data-theme='dark'] .lesson-reading-page.book-page { --bp-paper: #241A14; --bp-panel: #2E2219; --bp-olive: #D9907A; --bp-accent: #CFA860; --bp-red: #D9907A; --bp-gold: #CFA860; --bp-btn-ink: #241A14; }
 .folio-band, html nav[translate="yes"]::before { opacity: .75; }
 .folio-band-ochre { opacity: .9; }

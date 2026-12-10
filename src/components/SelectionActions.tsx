@@ -58,7 +58,7 @@ export default function SelectionActions({ citation, reportRef, lesson }: {
   }, [read]);
 
   if (!box) return null;
-  const ink = 'var(--f-paper, #F5EFE2)';
+  const ink = 'var(--f-paper, #EBDDBE)';
   const flash = (s: string) => { setDone(s); setTimeout(() => setBox(null), 1300); };
   const copy = async (s: string, label: string) => {
     try { await navigator.clipboard.writeText(s); flash(label); } catch { flash('Could not copy'); }
