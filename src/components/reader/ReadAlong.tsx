@@ -56,7 +56,7 @@ function wrap(div: HTMLElement, d: Data) {
 // Root letters to the Buckwalter form the Arabic Almanac (ejtaal.net) searches by;
 // hamza files under alif there, as in Hans Wehr.
 const BW: Record<string, string> = { 'ء': 'A', 'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A', 'ب': 'b', 'ت': 't', 'ث': 'v', 'ج': 'j', 'ح': 'H', 'خ': 'x', 'د': 'd', 'ذ': '*', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': '$', 'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'E', 'غ': 'g', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'y', 'ؤ': 'w', 'ئ': 'y' };
-const rootBW = (r: string) => r.split(/\s+/).filter(Boolean).map(c => BW[c] || '').join('');
+const rootBW = (r: string) => Array.from(r.replace(/\s+/g, '')).map(c => BW[c] || '').join('');
 
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
   const [data, setData] = useState<Data | null>(null);
