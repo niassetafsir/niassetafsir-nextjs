@@ -41,6 +41,8 @@ interface Props {
   draftNotice?: boolean;
   /** The lesson has word timings and glosses in public/readalong/<id>.json. */
   readAlong?: boolean;
+  /** Seconds into the recording where each paragraph (by paraIndex) begins. */
+  audioStarts?: Record<string, number>;
 }
 
 const WORDS_PER_PAGE = 1400;
@@ -99,7 +101,7 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
-export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, readAlong }: Props) {
+export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, readAlong, audioStarts }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
   const pageOfBlock = useMemo(() => {
     const m = new Map<number, number>();
@@ -287,7 +289,16 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
           <article key={bi} id={`blk-${bi}`} className={`br-passage${target === bi ? ' br-target' : ''}`}
             style={hearing === bi ? { boxShadow: 'inset 3px 0 0 #8a6d1f' } : undefined}>
             <div className="br-side" dir="ltr">
-              <span className="br-num">¶ {n + 1}</span>
+              <span className="br-num">¶ {n + 1}{audioStarts?.[String(n)] !== undefined && (() => {
+                const t = audioStarts[String(n)];
+                return (
+                  <button type="button" className="br-time" title="Play the recording from this passage"
+                    aria-label={`Play from ${Math.floor(t / 60)} minutes ${Math.floor(t % 60)} seconds`}
+                    onClick={() => window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: t }))}>
+                    {' · '}{Math.floor(t / 60)}:{String(Math.floor(t % 60)).padStart(2, '0')}
+                  </button>
+                );
+              })()}</span>
               <PassageMenu lessonId={lessonId} n={n} text={enText || b.ar.map(plain).join('\n\n')} />
             </div>
             <div className="br-text">
