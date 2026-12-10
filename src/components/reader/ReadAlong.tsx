@@ -74,7 +74,8 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
   // Wrap every Arabic passage on screen, now and whenever the reader re-renders.
   useEffect(() => {
     if (!data) return;
-    const run = () => document.querySelectorAll<HTMLElement>('.br-ar[data-para]:not([data-ra])').forEach(el => wrap(el, data));
+    // The reader can re-set a passage's HTML (folds re-opening, page turns); re-mark any that lost its words.
+    const run = () => document.querySelectorAll<HTMLElement>('.br-ar[data-para]').forEach(el => { if (!el.querySelector('.ra-w')) wrap(el, data); });
     run();
     const mo = new MutationObserver(run);
     mo.observe(document.body, { childList: true, subtree: true });
