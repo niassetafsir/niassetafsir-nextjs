@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getEditionFacts } from '@/lib/coverage';
+import Fold from '@/components/Fold';
 
 /**
  * How the text was made and how to read it: digitisation, the footnote
@@ -50,7 +51,7 @@ export default async function EditorialConventionsPage() {
           compilers, translators and editors.
         </p>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">The Arabic Text</h2>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">The Arabic Text</span>}>
         <p className="mb-3">
           The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> follows the revised ten-volume edition compiled
           by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī from the original 1964 recordings (Tunis: Majmaʿ
@@ -63,7 +64,8 @@ export default async function EditorialConventionsPage() {
           Ibrāhīm&apos;s other works follow the editions identified in their individual references.
         </p>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">Attribution</h2>
+        </Fold>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Attribution</span>}>
         <p className="mb-3">
           The commentary in <em>Fī Riyāḍ al-Tafsīr</em> belongs to Shaykh Ibrāhīm. Footnotes within the
           lessons belong to the compiler and are identified by their numbered markers 
@@ -75,7 +77,8 @@ export default async function EditorialConventionsPage() {
           teaching, the passage is identified as a report of his words.
         </p>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">Translation and Summary</h2>
+        </Fold>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Translation and Summary</span>}>
         <p className="mb-3">
           The English translation of <em>Fī Riyāḍ al-Tafsīr</em> is by Amadu Kunateh
           {translatedCount > 0 && translatedFirst !== null && translatedLast !== null && (
@@ -101,7 +104,8 @@ export default async function EditorialConventionsPage() {
           <li><em>Maʿrifa</em>: &ldquo;recognition&rdquo;; <em>al-ʿārif</em>: &ldquo;the recognizer.&rdquo;</li>
         </ul>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">Transliteration</h2>
+        </Fold>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Transliteration</span>}>
         <p className="mb-3">
           Transliteration follows the system and word list of the <em>International Journal of Middle East
           Studies</em> (IJMES). The Arabic text keeps the spelling and orthography of the printed edition.
@@ -109,7 +113,8 @@ export default async function EditorialConventionsPage() {
           blessing on him.
         </p>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">Qurʾānic References</h2>
+        </Fold>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Qurʾānic References</span>}>
         <p className="mb-3">
           Qurʾānic references appear in the form Q sūra:āya; for example, Q 2:255 is Sūrat al-Baqara,
           verse 255. Within the Arabic commentary, small numbers identify the verses being quoted. On verse
@@ -118,13 +123,15 @@ export default async function EditorialConventionsPage() {
           with the translation of Shaykh Ibrāhīm&apos;s commentary.
         </p>
 
-        <h2 className="font-english text-gold text-lg font-semibold mt-9 mb-3 pb-2 border-b border-gold/20">Bibliographical References</h2>
+        </Fold>
+        <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Bibliographical References</span>}>
         <p className="mb-3">
           References to <em>Fī Riyāḍ al-Tafsīr</em> give the date, lesson, volume and page of the revised
           ten-volume edition. References to other works give the title, date, edition and page wherever
           this information is available.
         </p>
 
+        </Fold>
       </div>
 
       <div className="mt-12 pt-6 border-t border-gold/15 text-center">

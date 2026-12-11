@@ -1,3 +1,4 @@
+import Fold from '@/components/Fold';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import SearchForm from '@/components/SearchForm';
@@ -353,21 +354,19 @@ export default async function SearchPage({
 
           {r.tafsirTotal > 0 && (
             <div id="tafsir" className="scroll-mt-24 mb-8">
-              <h3 className="font-english text-[13px] uppercase tracking-[0.1em] font-semibold mb-2" style={{ color: SUB }}>
-                In Fī Riyāḍ al-Tafsīr <span className="normal-case tracking-normal font-normal tabular-nums" style={{ color: FAINT }}>· {r.tafsirTotal}</span>
-              </h3>
+              <Fold defaultOpen summary={<span className="font-english text-[13px] uppercase tracking-[0.1em] font-semibold" style={{ color: SUB }}>In Fī Riyāḍ al-Tafsīr <span className="normal-case tracking-normal font-normal tabular-nums" style={{ color: FAINT }}>· {r.tafsirTotal}</span></span>}>
               <ul className="space-y-2">{r.tafsir.map((p, i) => <Passage key={i} p={p} />)}</ul>
               <More q={q} section="tafsir" shown={r.tafsir.length} total={r.tafsirTotal} noun="passages in the tafsīr" open={show === "tafsir"} page={page} />
+            </Fold>
             </div>
           )}
 
           {r.worksTotal > 0 && (
             <div id="works" className="scroll-mt-24">
-              <h3 className="font-english text-[13px] uppercase tracking-[0.1em] font-semibold mb-2" style={{ color: SUB }}>
-                Beyond Fī Riyāḍ al-Tafsīr <span className="normal-case tracking-normal font-normal tabular-nums" style={{ color: FAINT }}>· {r.worksTotal}</span>
-              </h3>
+              <Fold defaultOpen={show === "works" || r.tafsirTotal === 0} summary={<span className="font-english text-[13px] uppercase tracking-[0.1em] font-semibold" style={{ color: SUB }}>Beyond Fī Riyāḍ al-Tafsīr <span className="normal-case tracking-normal font-normal tabular-nums" style={{ color: FAINT }}>· {r.worksTotal}</span></span>}>
               <ul className="space-y-2">{r.works.map((p, i) => <Passage key={i} p={p} />)}</ul>
               <More q={q} section="works" shown={r.works.length} total={r.worksTotal} noun="passages beyond Fī Riyāḍ al-Tafsīr" open={show === "works"} page={page} />
+            </Fold>
             </div>
           )}
 

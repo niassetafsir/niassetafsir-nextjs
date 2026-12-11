@@ -519,10 +519,12 @@ export default async function VersePage({
       {marginEntries.length > 0 && (
         <aside className="folio-margin" aria-label="In his other works and his students'">
           <h2 className="folio-rubric"><span className="folio-rubric-en">In his other works</span><span className="folio-rubric-ar" dir="rtl">حواشٍ</span></h2>
+          <Fold defaultOpen={marginEntries.length <= 2} summary={<span className="font-english text-[13px]" style={{ color: 'var(--body-sub, rgba(232,232,224,0.70))' }}>{marginEntries.length} passage{marginEntries.length === 1 ? '' : 's'}</span>}>
           {marginEntries.map(entry => {
             const ex = excerpts.get(entry.locus.id);
             return <VerseLocusCard key={`m-${entry.locus.id}-${entry.link.acts.join('+')}`} entry={entry} excerpt={ex} />;
           })}
+          </Fold>
         </aside>
       )}
       </div>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getEditionFacts } from '@/lib/coverage';
 import type { Metadata } from 'next';
 import VerseMarker from '@/components/VerseMarker';
+import Fold from '@/components/Fold';
 
 /**
  * What this edition is, what it rests on, who made it, and how to cite it.
@@ -48,10 +49,7 @@ export default async function AboutPage() {
 
       <div className="space-y-8 font-english text-white/70 leading-relaxed text-sm">
 
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            What This Site Is
-          </h2>
+        <Fold group="about" defaultOpen summary={<span className="font-english text-gold text-base font-semibold">What This Site Is</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> brings together the Qurʾānic explanations of Shaykh Ibrāhīm Niasse
             (d. 1975) and scholars of the Fayḍa in one searchable collection. It is a collection of
@@ -88,11 +86,8 @@ export default async function AboutPage() {
             )}{' '}The <Link href="/translators-note" className="text-gold/70 hover:text-gold transition-colors">Editorial Conventions</Link> explain the sources,
             translation choices and editorial distinctions used throughout the site.
           </p>
-        </div>
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            Why the Qurʾān?
-          </h2>
+        </Fold>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Why the Qurʾān?</span>}>
           <p className="leading-6">
             In West African Muslim societies, explaining the Qurʾān occupied the highest level of scholarly
             learning. Public explanation of the Qurʾān also played a central role in the emergence of the
@@ -112,11 +107,8 @@ export default async function AboutPage() {
             this intellectual and spiritual life, including in the teaching of women scholars (Hill 2018,
             2019).
           </p>
-        </div>
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            Questions and the Qurʾān
-          </h2>
+        </Fold>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Questions and the Qurʾān</span>}>
           <p className="leading-6">
             Shaykh Ibrāhīm&rsquo;s engagement with the Qurʾān extended throughout his life and across many
             kinds of writing. He returned to individual verses in response to questions, criticisms,
@@ -154,12 +146,9 @@ export default async function AboutPage() {
             <li>Wright, Zachary Valentine. <em>Living Knowledge in West African Islam: The Sufi Community of Ibrāhīm Niasse</em>. Leiden: Brill, 2015.</li>
             <li>Wright, Zachary Valentine. &ldquo;The Qurʾān and Knowledge of God in West Africa: The Sufi Tafsīr of Shaykh Ibrāhīm Niasse.&rdquo; <em>Islamic Africa</em> 15, no. 1 (2024): 69–97.</li>
           </ul>
-        </div>
+        </Fold>
 
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            Who Made It
-          </h2>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Who Made It</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> was established by <strong className="text-white/85">Amadu Kunateh</strong>,
             a PhD candidate in the Committee on the Study of Religion at Harvard University. He oversees the
@@ -185,12 +174,9 @@ export default async function AboutPage() {
             <strong className="text-white/70">Dayyib Bashir Sheikh Dahir</strong>: Arabic textual verification and proofreading.<br />
             <strong className="text-white/70">Kabir Aliyu Sheikh Dahir</strong>: Arabic textual verification and proofreading.
           </p>
-        </div>
+        </Fold>
 
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            How to Cite
-          </h2>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">How to Cite</span>}>
           <div className="p-4 border border-gold/20 rounded-xl bg-gold/4">
             <p className="font-english text-white/80 text-sm leading-7">
               Ibrāhīm Niasse, <em>Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm</em>, comp. Muḥammad b.
@@ -207,19 +193,16 @@ export default async function AboutPage() {
             page. Any passage you save on this site carries its own citation; see{' '}
             <Link href="/saved" className="text-gold/70 hover:text-gold transition-colors">Saved</Link>.
           </p>
-        </div>
+        </Fold>
 
-        <div>
-          <h2 className="font-english text-gold text-base font-semibold mb-3 pb-2 border-b border-gold/15">
-            Copyright
-          </h2>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Copyright</span>}>
           <p className="leading-6">
             Arabic edition © Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī. English translation and digital
             edition © Amadu Kunateh. All rights reserved. Short passages may be quoted for scholarly
             purposes with full citation. Reproducing substantial portions of the translation, or any
             redistribution or commercial use, requires written permission.
           </p>
-        </div>
+        </Fold>
 
       </div>
 
