@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ReadAloud from './ReadAloud';
 import ReadAlong from './ReadAlong';
+import LessonPlayer from './LessonPlayer';
+import { AUDIO_MAP, LESSON_SURA } from '../LessonAudioBar';
 import Link from 'next/link';
 
 /**
@@ -187,6 +189,18 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     return () => window.removeEventListener('lesson-audio-para', on);
   }, [blockOfPara, pageOfBlock, whole]);
 
+  // The player at the bottom (LessonPlayer) opens the page of the passage it is reading.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const bi = (e as CustomEvent<number>).detail;
+      if (typeof bi !== 'number' || bi < 0 || bi >= blocks.length) return;
+      if (!whole) setPage(pageOfBlock.get(bi) as number);
+      setTarget(bi);
+    };
+    window.addEventListener('lesson-reader-goto', on);
+    return () => window.removeEventListener('lesson-reader-goto', on);
+  }, [blocks.length, pageOfBlock, whole]);
+
   // "Search this lesson", sent from the side panel. Each Enter goes to the next
   // passage that contains the words, on whatever page it is.
   useEffect(() => {
@@ -269,7 +283,7 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
           </span>
         )}
         <span className="br-bar-actions">
-          <ReadAloud pageKey={`${page}-${whole}`} nextPage={nextPageRef.current} lang={translated ? 'en' : 'ar'} />
+          {!(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && <ReadAloud pageKey={`${page}-${whole}`} nextPage={nextPageRef.current} lang={translated ? 'en' : 'ar'} />}
           {translated && hasArabic && (
             <button type="button" onClick={toggleAr}>{arOpen ? 'Fold the Arabic' : 'Open all Arabic'}</button>
           )}
@@ -322,6 +336,10 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
       })}
 
       {readAlong && <ReadAlong lessonId={lessonId} onListen={() => setArOpen(true)} />}
+
+      {(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && (
+        <LessonPlayer lessonId={lessonId} blocks={blocks.map(b => ({ arIdx: b.arIdx, hasEn: b.en.length > 0 }))} starts={audioStarts} translated={translated} />
+      )}
 
       <nav className="br-pager" aria-label="Pages" dir="ltr">
         {whole || page === 0 ? (

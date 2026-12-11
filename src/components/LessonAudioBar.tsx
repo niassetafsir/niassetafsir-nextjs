@@ -2,7 +2,7 @@
 import { useState, useRef, useMemo, useEffect, type CSSProperties } from 'react';
 
 // Sūrah number → audio URL (from audio_index.json)
-const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
+export const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
   1:  { sura: 'Al-Fātiḥa',  url: 'https://utfs.io/f/THPX9CeGNWHPACdXBreV93UpyHCMSiXGWm2Re56A7EPDQaYq' },
   2:  { sura: 'Al-Baqara',  url: 'https://utfs.io/f/THPX9CeGNWHP8XTnZi1DwNtXcWkpMe1QlGT5bv4SIjuLdP0J' },
   3:  { sura: 'Āl ʿImrān',  url: 'https://utfs.io/f/THPX9CeGNWHPrXb9dfIQxpZ8KhVH5LnENzy2ObW1lfseMI0J' },
@@ -24,7 +24,7 @@ const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
 };
 
 // Lesson → primary sūrah number
-const LESSON_SURA: Record<number, number> = {
+export const LESSON_SURA: Record<number, number> = {
   1:1, 2:2, 3:2, 4:2, 5:2, 6:2, 7:2, 8:3, 9:3, 10:3,
   11:4, 12:4, 13:4, 14:5, 15:5, 16:6, 17:6, 18:7, 19:7,
   20:7, 21:8, 22:9, 23:9, 24:10, 25:11, 26:11, 27:12,

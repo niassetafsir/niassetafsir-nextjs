@@ -28,7 +28,7 @@ type Props = {
 const RATES = [0.8, 1, 1.2, 1.5];
 const RATE_KEY = 'reader-listen-rate';
 
-function pickVoice(lang: 'en' | 'ar'): SpeechSynthesisVoice | null {
+export function pickVoice(lang: 'en' | 'ar'): SpeechSynthesisVoice | null {
   const all = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));
   if (!all.length) return null;
   const prefer = lang === 'en'
@@ -47,11 +47,11 @@ function pickVoice(lang: 'en' | 'ar'): SpeechSynthesisVoice | null {
 
 type Ch = { c: string; a: number; b: number }; // a..b = span in the page text
 type Part = { text: string; map: Ch[] };       // one sentence, as spoken
-type Item = { el: HTMLElement; nodes: { node: Text; start: number }[]; parts: Part[] };
+export type Item = { el: HTMLElement; nodes: { node: Text; start: number }[]; parts: Part[] };
 
 const SKIP = 'sup, .fn-superscript, .en-footnotes, a[data-fn]';
 
-function textNodes(el: HTMLElement) {
+export function textNodes(el: HTMLElement) {
   const nodes: { node: Text; start: number }[] = [];
   let raw = '';
   const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
@@ -79,7 +79,7 @@ function replaceAll(chs: Ch[], re: RegExp, rep: (m: RegExpExecArray) => string):
   return out;
 }
 
-function prepare(raw: string, lang: 'en' | 'ar'): Ch[] {
+export function prepare(raw: string, lang: 'en' | 'ar'): Ch[] {
   let chs: Ch[] = [];
   // Footnote numbers like [1] stay on the page but are not read out.
   const skip = new Set<number>();
@@ -111,7 +111,7 @@ function prepare(raw: string, lang: 'en' | 'ar'): Ch[] {
   return out;
 }
 
-function sentences(chs: Ch[]): Part[] {
+export function sentences(chs: Ch[]): Part[] {
   const str = chs.map(x => x.c).join('');
   const parts: Part[] = [];
   const push = (a: number, b: number) => {
@@ -135,7 +135,7 @@ function sentences(chs: Ch[]): Part[] {
   return parts;
 }
 
-function rangeFor(item: Item, a: number, b: number): Range | null {
+export function rangeFor(item: Item, a: number, b: number): Range | null {
   const at = (i: number) => {
     let k = item.nodes.length - 1;
     while (k > 0 && item.nodes[k].start > i) k--;
@@ -157,7 +157,7 @@ function highlights(): HL | null {
   const c = (globalThis as unknown as { CSS?: { highlights?: HL } }).CSS;
   return c?.highlights && typeof (globalThis as unknown as { Highlight?: unknown }).Highlight === 'function' ? c.highlights : null;
 }
-function mark(name: string, r: Range | null) {
+export function mark(name: string, r: Range | null) {
   const h = highlights(); if (!h) return;
   if (!r) { h.delete(name); return; }
   const H = (globalThis as unknown as { Highlight: new (r: Range) => unknown }).Highlight;

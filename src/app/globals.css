@@ -2470,3 +2470,24 @@ html mark.search-mark { background: none !important; color: var(--f-red) !import
 .br-time { color: #8a6d1f; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; white-space: nowrap; }
 .br-time:hover { text-decoration: underline; }
 .br-time:focus-visible { outline: 2px solid #8a6d1f; outline-offset: 2px; }
+
+/* LessonPlayer: one player at the bottom — Arabic only / English / Both */
+.lp-spacer { height: 116px; }
+.lp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--f-paper, #fbf8f0); border-top: 1px solid rgba(138,109,31,.35); box-shadow: 0 -6px 18px rgba(0,0,0,.08); padding: 8px 12px max(8px, env(safe-area-inset-bottom)); font-size: 14px; }
+.lp-modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+.lp-modes button { border: 1px solid rgba(138,109,31,.45); background: none; color: #8a6d1f; border-radius: 18px; padding: 6px 12px; min-height: 36px; cursor: pointer; font: inherit; }
+.lp-modes button.on { background: #8a6d1f; color: #fff; border-color: #8a6d1f; }
+.lp-row { display: flex; align-items: center; gap: 8px; max-width: 900px; margin: 0 auto; }
+.lp-row button, .lp-row select { border: 1px solid rgba(138,109,31,.45); background: none; color: #8a6d1f; border-radius: 22px; min-height: 44px; padding: 0 12px; cursor: pointer; font: inherit; white-space: nowrap; }
+.lp-row .lp-play { min-width: 44px; font-size: 16px; background: #8a6d1f; color: #fff; }
+.lp-time { font-variant-numeric: tabular-nums; opacity: .7; white-space: nowrap; }
+.lp-row input[type=range] { flex: 1; min-width: 60px; accent-color: #8a6d1f; }
+.lp-grow { flex: 1; }
+.lp-bar button:focus-visible, .lp-bar select:focus-visible { outline: 2px solid #8a6d1f; outline-offset: 2px; }
+@media (max-width: 600px) { .lp-row { gap: 6px; } .lp-row button, .lp-row select { padding: 0 9px; } .lp-modes button { padding: 5px 9px; font-size: 13px; } }
+.lp-spacer-min { height: 72px; }
+.lp-bar[hidden] { display: none; }
+.lp-close { position: absolute; top: 6px; right: 10px; border: 0; background: none; color: #8a6d1f; font-size: 20px; min-width: 44px; min-height: 36px; cursor: pointer; }
+.lp-pill { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 4px; background: var(--f-paper, #fbf8f0); border: 1px solid rgba(138,109,31,.45); border-radius: 28px; padding: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); font-size: 14px; }
+.lp-pill .lp-play { min-width: 44px; min-height: 44px; border-radius: 22px; border: 0; background: #8a6d1f; color: #fff; font-size: 16px; cursor: pointer; }
+.lp-pill-label { border: 0; background: none; color: #8a6d1f; min-height: 44px; padding: 0 10px; cursor: pointer; font: inherit; white-space: nowrap; }

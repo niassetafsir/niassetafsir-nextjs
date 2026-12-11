@@ -7,7 +7,6 @@ import { BILINGUAL_ALIGNMENT } from '@/lib/bilingualAlignment';
 import { VERSE_INDEX } from '@/lib/verseIndex';
 import BilingualText from '@/components/BilingualText';
 import MobileLessonDrawer from '@/components/MobileLessonDrawer';
-import LessonAudioBar from '@/components/LessonAudioBar';
 import TextSizeControl from '@/components/TextSizeControl';
 import OpeningInvocation from '@/components/OpeningInvocation';
 import LessonNav from '@/components/LessonNav';
@@ -270,7 +269,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
   const topContent = (
     <div className="bp-topbar" dir="ltr">
       <span className="lg:hidden"><MobileLessonDrawer lessonId={lesson.id} lessons={lessonIndex} /></span>
-      <div style={{ flex: 1, minWidth: 0 }}><LessonAudioBar lessonId={lesson.id} starts={(audioTimings as Record<string, { starts: Record<string, number> }>)[String(lesson.id)]?.starts} /></div>
+      <div style={{ flex: 1, minWidth: 0 }} />
       <TextSizeControl />
     </div>
   );
