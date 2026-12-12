@@ -209,7 +209,19 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
 
   const play = () => {
     const m = modeRef.current;
-    if (m === 'ar') { setPlaying(true); audio.current?.play().catch(() => {}); return; }
+    if (m === 'ar') {
+      // A recording shared by several lessons: the first press starts at this
+      // lesson's passage on screen, not at the top of the file.
+      const el = audio.current;
+      const first = timeline.length ? timeline[0][1] : 0;
+      if (el && el.currentTime < first - 1) {
+        let bi = blockOnScreen();
+        while (bi < blocks.length && blockStart(bi) === null) bi++;
+        if (bi >= blocks.length) { el.currentTime = first; setPlaying(true); el.play().catch(() => {}); return; }
+        start(bi); return;
+      }
+      setPlaying(true); el?.play().catch(() => {}); return;
+    }
     // English and Both resume at the passage they stopped in (or the one on screen).
     const st = step.current;
     if (!st) { start(blockOnScreen()); return; }
