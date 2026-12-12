@@ -46,7 +46,6 @@ export default async function HomePage() {
         <h1 className="folio-title-ar" dir="rtl">منطق الفيضة</h1>
         <p className="folio-title-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
         <p className="folio-title-en">Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān</p>
-        <div className="folio-band folio-band-short" aria-hidden />
       </section>
 
       <section className="folio-home max-w-3xl mx-auto px-5 pt-6 pb-9 text-center">

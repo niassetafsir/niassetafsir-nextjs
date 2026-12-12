@@ -2531,3 +2531,34 @@ html body .open-at select, html body .folio-opento-text select {
   border-radius: 0; min-height: 40px; padding: 0 16px 0 2px; field-sizing: content; font-size: inherit;
   background-position: right 2px center !important;
 }
+
+/* Clean (AK, 12 Dec 2026): no patterned bands; one fine rule under the
+   running head; the introduction set flush left on phones; the sūra and
+   verse menus wide enough to read and tap. */
+html nav[translate="yes"]::before { content: none !important; display: none !important; }
+.folio-band { display: none !important; }
+html nav[translate="yes"] { border-bottom: 1px solid var(--f-rule) !important; }
+@media (max-width: 767px) {
+  .folio-home > p { text-align: left; }
+}
+html body .open-at select[aria-label="Sūra"], html body .folio-opento-text select[aria-label="Sūra"] { min-width: 9.5em; max-width: 62vw; }
+html body .open-at select[aria-label="Āya"], html body .folio-opento-text select[aria-label="Āya"] { min-width: 3.4em; }
+html body .open-at select, html body .folio-opento-text select { min-height: 44px; padding-right: 20px; }
+/* The verse chooser on phones: two clear boxes, sūra and verse, side by side. */
+.open-at .oa-cap { display: none; }
+.open-at .oa-field { display: inline; }
+@media (max-width: 767px) {
+  html body .open-at { display: grid; grid-template-columns: 1fr 5.2em auto; gap: 4px 8px; align-items: end; text-align: left; }
+  .open-at .oa-lead { grid-column: 1 / -1; font-size: 15px; }
+  .open-at .oa-text { display: none; }
+  .open-at .oa-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .open-at .oa-cap { display: block; font-size: 12px; letter-spacing: .04em; color: var(--f-faint); }
+  html body .open-at select, html body .folio-opento-text select {
+    width: 100%; max-width: none !important; min-width: 0 !important; field-sizing: fixed;
+    background-color: var(--f-paper2) !important; border: 1px solid var(--f-rule) !important; border-radius: 4px;
+    padding: 0 26px 0 10px; background-position: right 9px center !important; font-size: 16px;
+  }
+  .open-at button { min-height: 44px; padding: 0 4px; }
+  .folio-opento-text .oa-text { display: none; }
+  html body .folio-opento-text { display: grid; grid-template-columns: 1fr 5.2em; gap: 8px; }
+}
