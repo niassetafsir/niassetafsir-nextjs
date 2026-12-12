@@ -2507,3 +2507,27 @@ html .lesson-reading-page .br-bar .br-view button[aria-pressed="true"] { backgro
 .surah-verse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
 .surah-verse-grid a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--f-rule, rgba(34,28,22,.22)); border-radius: 6px; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--f-ink, inherit); text-decoration: none; }
 .surah-verse-grid a:hover, .surah-verse-grid a:focus-visible { border-color: var(--f-red, #8C3A2B); color: var(--f-red, #8C3A2B); }
+
+/* Pull-downs (AK, 12 Dec 2026): one style in light and dark, the open list in
+   the page's own colours, and each menu as wide as the name it shows. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"], html:not([data-theme]) { color-scheme: dark; }
+html body select:not([multiple]) {
+  font-family: 'EB Garamond', var(--font-english, Georgia), serif; font-size: 16px;
+  color: var(--f-ink) !important; background-color: var(--f-paper2) !important;
+  border: 1px solid var(--f-rule) !important; border-radius: 4px; min-height: 42px;
+  padding: 0 30px 0 10px; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0 L5 6 L10 0Z' fill='%238C3A2B'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 10px center !important;
+}
+html[data-theme="dark"] body select:not([multiple]), html:not([data-theme]) body select:not([multiple]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0 L5 6 L10 0Z' fill='%23D9907A'/%3E%3C/svg%3E") !important;
+}
+html select option, html select optgroup { background-color: var(--f-paper); color: var(--f-ink); }
+html select:focus-visible { outline: 2px solid var(--f-red); outline-offset: 2px; }
+/* The "Open to …" line keeps its underlined, in-the-sentence menus. */
+html body .open-at select, html body .folio-opento-text select {
+  background-color: transparent !important; border: 0 !important; border-bottom: 1.5px solid var(--f-red) !important;
+  border-radius: 0; min-height: 40px; padding: 0 16px 0 2px; field-sizing: content; font-size: inherit;
+  background-position: right 2px center !important;
+}

@@ -15,12 +15,7 @@ export default function SuraJump({ suras }: { suras: { id: number; name: string;
           el.open = true;
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
-        className="font-english text-[13px] rounded-lg border px-2 py-1.5 min-w-0 flex-1 max-w-xs"
-        style={{
-          borderColor: 'var(--tree-input-border, rgba(201,168,76,0.25))',
-          background: 'var(--tree-input-bg, rgba(255,255,255,0.06))',
-          color: 'var(--tree-input-text, rgba(232,232,224,0.92))',
-        }}>
+        className="min-w-0 flex-1 max-w-xs">
         <option value="" disabled>Choose a sūra</option>
         {suras.map(s => <option key={s.id} value={s.id}>{s.id}. {s.name} ({s.count})</option>)}
       </select>
