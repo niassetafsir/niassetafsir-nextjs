@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ReadAloud from './ReadAloud';
+import { fmt as fmtTime } from './LessonPlayer';
 import ReadAlong from './ReadAlong';
 import LessonPlayer from './LessonPlayer';
 import { AUDIO_MAP, LESSON_SURA } from '../LessonAudioBar';
@@ -307,9 +308,9 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
                 const t = audioStarts[String(n)];
                 return (
                   <button type="button" className="br-time" title="Play the recording from this passage"
-                    aria-label={`Play from ${Math.floor(t / 60)} minutes ${Math.floor(t % 60)} seconds`}
+                    aria-label={`Play from ${fmtTime(t)}`}
                     onClick={() => window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: t }))}>
-                    {' · '}{Math.floor(t / 60)}:{String(Math.floor(t % 60)).padStart(2, '0')}
+                    {' · '}{fmtTime(t)}
                   </button>
                 );
               })()}</span>

@@ -25,7 +25,10 @@ const RATES = [0.8, 1, 1.2, 1.5];
 const RATE_KEY = 'reader-listen-rate';
 const MODE_KEY = 'reader-listen-mode';
 const LABEL: Record<Mode, string> = { ar: 'Arabic only', en: 'English only', both: 'Both (Arabic and English)' };
-const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+export const fmt = (t: number) => {
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(Math.floor(t % 60)).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+};
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export default function LessonPlayer({ lessonId, blocks, starts, translated }: Props) {
