@@ -2502,3 +2502,4 @@ html .lesson-reading-page .br-bar .br-view button { border: 0 !important; border
 html .lesson-reading-page .br-bar .br-view button + button { border-left: 1px solid var(--f-rule, rgba(34,28,22,.22)) !important; }
 html .lesson-reading-page .br-bar .br-view button[aria-pressed="true"] { background: var(--f-ink, #221C16) !important; color: var(--f-paper, #EBDDBE) !important; }
 .br-fn { font-size: .62em; line-height: 0; vertical-align: super; opacity: .7; padding: 0 1px; }
+.lp-modes .lp-modes-label { align-self: center; font-size: .85em; opacity: .7; margin-right: 2px; }

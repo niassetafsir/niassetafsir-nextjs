@@ -24,7 +24,7 @@ type Props = { lessonId: number; blocks: Block[]; starts?: Record<string, number
 const RATES = [0.8, 1, 1.2, 1.5];
 const RATE_KEY = 'reader-listen-rate';
 const MODE_KEY = 'reader-listen-mode';
-const LABEL: Record<Mode, string> = { ar: 'Arabic only', en: 'English only', both: 'Both (Arabic and English)' };
+const LABEL: Record<Mode, string> = { ar: 'Arabic recording', en: 'English voice', both: 'Recording, then English' };
 export const fmt = (t: number) => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(Math.floor(t % 60)).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
@@ -286,6 +286,7 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
       <div className="lp-bar" dir="ltr" role="region" aria-label="Listen to the lesson" hidden={!open}>
         <button type="button" className="lp-close" onClick={() => toggleOpen(false)} aria-label="Fold the player">⌄</button>
         <div className="lp-modes" role="radiogroup" aria-label="What to hear">
+          <span className="lp-modes-label">Listen to</span>
           {modes.map(m => (
             <button key={m} type="button" role="radio" aria-checked={mode === m} className={mode === m ? 'on' : ''} onClick={() => changeMode(m)}>{LABEL[m]}</button>
           ))}

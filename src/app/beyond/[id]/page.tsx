@@ -98,7 +98,11 @@ export default function WorkPage({ params, student = false }: { params: { id: st
       )}
 
       <h2 className="font-english text-[11px] tracking-[0.12em] uppercase text-gold/60 mb-1.5">
-        The verses · {rows.length}
+        {(() => {
+          const vs = new Set<string>();
+          for (const e of own) if (e.locus.textAr || e.locus.textEn) for (let a = e.ayahStart; a <= (e.ayahEnd ?? e.ayahStart); a++) vs.add(`${e.surah}:${a}`);
+          return <>{vs.size} {vs.size === 1 ? 'verse' : 'verses'} · {rows.length} {rows.length === 1 ? 'passage' : 'passages'}</>;
+        })()}
       </h2>
       <p className="font-english text-[12.5px] italic mb-3" style={{ color: 'var(--body-faint, rgba(255,255,255,0.4))' }}>
         In Qurʾānic order.

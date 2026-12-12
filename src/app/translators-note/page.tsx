@@ -46,7 +46,7 @@ export default async function EditorialConventionsPage() {
       <div className="font-english text-white/75 text-base leading-relaxed">
 
         <p className="mb-3">
-          This page explains the editions, translations and editorial conventions used in 
+          This page explains the editions, translations and editorial conventions used in{' '}
           <em>Manṭiq al-Fayḍa</em>. It distinguishes Shaykh Ibrāhīm&apos;s own words from the work of
           compilers, translators and editors.
         </p>

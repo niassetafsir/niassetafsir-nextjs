@@ -123,16 +123,25 @@ export default function ListenPage() {
                   </span>
                 </span>
               </div>
-              <audio
-                controls
-                preload="none"
-                className="w-full"
-                style={{accentColor:'#C9A84C', height:'36px'}}
-                onPlay={() => handlePlay(item.num)}
-                ref={el => { audioRefs.current[item.num] = el; }}
-              >
-                <source src={item.url} type="audio/mpeg" />
-              </audio>
+              {playing === item.num ? (
+                <audio
+                  controls
+                  autoPlay
+                  preload="none"
+                  className="w-full"
+                  style={{accentColor:'#C9A84C', height:'36px'}}
+                  ref={el => { audioRefs.current[item.num] = el; }}
+                >
+                  <source src={item.url} type="audio/mpeg" />
+                </audio>
+              ) : (
+                <button type="button" onClick={() => handlePlay(item.num)}
+                  className="font-english text-[13px] rounded-full border px-4"
+                  style={{minHeight: 40, borderColor: 'rgba(140,58,43,0.45)', color: 'var(--f-red, #8C3A2B)', background: 'none'}}
+                  aria-label={`Listen to Sūrat ${item.sura}`}>
+                  ▶ Listen
+                </button>
+              )}
             </div>
           ))}
 
