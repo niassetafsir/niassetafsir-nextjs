@@ -54,9 +54,9 @@ export default async function EditorialConventionsPage() {
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">The Arabic Text</span>}>
         <p className="mb-3">
           The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is a transcription of the 1964 recordings,
-          treated as the base manuscript. It is checked against the two printed editions: that of 2010,
-          and the revised ten-volume edition compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī
-          (Tunis: Majmaʿ al-Yamāma, 2022). Where the recording and the print differ, the text follows the
+          treated as the base manuscript. It is checked against the two printings compiled by Muḥammad b.
+          al-Shaykh ʿAbd Allāh al-Tijānī and published in Tunis by Majmaʿ al-Yamāma: the six-volume
+          edition of 2010 and the revised ten-volume edition of 2022. Where the recording and the print differ, the text follows the
           recording. The lessons appear in the order in which Shaykh Ibrāhīm delivered them, and volume
           and page references correspond to the 2022 edition.
         </p>

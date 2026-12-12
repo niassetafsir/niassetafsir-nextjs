@@ -78,7 +78,7 @@ export default async function AboutPage() {
           </p>
           <p className="leading-6 mt-3">
             The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is a transcription of the 1964 recordings,
-            checked against the printed editions of 2010 and 2022.
+            checked against the two Tunis printings (Majmaʿ al-Yamāma, 2010 and 2022).
             {facts.translatedCount > 0 && (
               <> The English translation currently covers Lesson{facts.translatedCount > 1 ? 's' : ''} {facts.translatedFirst}
               {facts.translatedCount > 1 ? `–${facts.translatedLast}` : ''}.</>
