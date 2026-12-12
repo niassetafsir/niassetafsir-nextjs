@@ -171,5 +171,7 @@ function rubricate(text: string): ReactNode[] {
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
-  return out;
+  // The compiler's footnote numbers ("[1]") as small marks.
+  return out.flatMap((n, i): ReactNode[] => typeof n !== 'string' ? [n]
+    : n.split(/\[(\d{1,2})\]/).map((part, j) => j % 2 ? <sup key={`fn-${i}-${j}`} className="br-fn">{part}</sup> : part));
 }

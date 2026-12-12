@@ -104,6 +104,9 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
+// The compiler's footnote numbers ("[1]") sit in the running text; set them as small marks.
+const fnMark = (h: string) => h.replace(/\[(\d{1,2})\]/g, '<sup class="br-fn">$1</sup>');
+
 export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, readAlong, audioStarts }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
   const pageOfBlock = useMemo(() => {
@@ -124,7 +127,13 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
 
   const [page, setPage] = useState(0);
   const [whole, setWhole] = useState(false);
-  const [arOpen, setArOpen] = useState(false);
+  // Reading view (AK, 12 Dec 2026): English, Arabic, or both.
+  const [view, setViewState] = useState<'en' | 'ar' | 'both'>('en');
+  const arOpen = view === 'both';
+  const setView = (v: 'en' | 'ar' | 'both') => {
+    setViewState(v);
+    try { localStorage.setItem('reader-view', v); } catch { /* ignore */ }
+  };
   const [target, setTarget] = useState<number | null>(null);
   const top = useRef<HTMLDivElement>(null);
 
@@ -132,7 +141,9 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
   useEffect(() => {
     try {
       setWhole(localStorage.getItem('reader-whole') === '1');
-      setArOpen(localStorage.getItem('reader-ar-open') === '1');
+      const v = localStorage.getItem('reader-view');
+      if (v === 'en' || v === 'ar' || v === 'both') setViewState(v);
+      else if (localStorage.getItem('reader-ar-open') === '1') setViewState('both');
     } catch { /* storage unavailable */ }
     const q = new URLSearchParams(window.location.search);
     let para: number | null = null;
@@ -261,10 +272,6 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     const v = !whole; setWhole(v);
     try { localStorage.setItem('reader-whole', v ? '1' : '0'); } catch { /* ignore */ }
   };
-  const toggleAr = () => {
-    const v = !arOpen; setArOpen(v);
-    try { localStorage.setItem('reader-ar-open', v ? '1' : '0'); } catch { /* ignore */ }
-  };
 
   const shown = whole ? blocks.map((_, i) => i) : (pages[page] || []);
   const last = whole || page === pages.length - 1;
@@ -286,7 +293,11 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
         <span className="br-bar-actions">
           {!(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && <ReadAloud pageKey={`${page}-${whole}`} nextPage={nextPageRef.current} lang={translated ? 'en' : 'ar'} />}
           {translated && hasArabic && (
-            <button type="button" onClick={toggleAr}>{arOpen ? 'Fold the Arabic' : 'Open all Arabic'}</button>
+            <span className="br-view" role="group" aria-label="Read in">
+              {([['en', 'English'], ['ar', 'Arabic'], ['both', 'Both']] as const).map(([k, label]) => (
+                <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>
+              ))}
+            </span>
           )}
           {pages.length > 1 && (
             <button type="button" onClick={toggleWhole}>{whole ? 'Read page by page' : 'Show whole lesson'}</button>
@@ -318,25 +329,25 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
             </div>
             <div className="br-text">
               {b.arIdx.map(a => <span key={a} id={`ar-para-${a}`} className="br-anchor" />)}
-              {translated && b.en.length > 0 ? (
+              {translated && b.en.length > 0 && view !== 'ar' ? (
                 <>
-                  {b.en.map((h, i) => <div key={i} dir="ltr" className="br-en" dangerouslySetInnerHTML={{ __html: h }} />)}
+                  {b.en.map((h, i) => <div key={i} dir="ltr" className="br-en" dangerouslySetInnerHTML={{ __html: fnMark(h) }} />)}
                   {b.ar.length > 0 && (
                     <details className="br-ar-fold" open={arOpen || undefined} key={arOpen ? 'o' : 'c'}>
                       <summary dir="ltr">Arabic of this passage</summary>
-                      {b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: h }} />)}
+                      {b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: fnMark(h) }} />)}
                     </details>
                   )}
                 </>
               ) : (
-                b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar br-ar-main" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: h }} />)
+                b.ar.map((h, i) => <div key={i} dir="rtl" lang="ar" translate="no" className="br-ar br-ar-main" data-para={b.arIdx[i]} dangerouslySetInnerHTML={{ __html: fnMark(h) }} />)
               )}
             </div>
           </article>
         );
       })}
 
-      {readAlong && <ReadAlong lessonId={lessonId} onListen={() => setArOpen(true)} />}
+      {readAlong && <ReadAlong lessonId={lessonId} onListen={() => { if (view === 'en') setViewState('both'); }} />}
 
       {(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && (
         <LessonPlayer lessonId={lessonId} blocks={blocks.map(b => ({ arIdx: b.arIdx, hasEn: b.en.length > 0 }))} starts={audioStarts} translated={translated} />

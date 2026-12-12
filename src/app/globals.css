@@ -2491,3 +2491,14 @@ html mark.search-mark { background: none !important; color: var(--f-red) !import
 .lp-pill { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 4px; background: var(--f-paper, #fbf8f0); border: 1px solid rgba(138,109,31,.45); border-radius: 28px; padding: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); font-size: 14px; }
 .lp-pill .lp-play { min-width: 44px; min-height: 44px; border-radius: 22px; border: 0; background: #8a6d1f; color: #fff; font-size: 16px; cursor: pointer; }
 .lp-pill-label { border: 0; background: none; color: #8a6d1f; min-height: 44px; padding: 0 10px; cursor: pointer; font: inherit; white-space: nowrap; }
+
+/* AK, 12 Dec 2026: the player sits as a slim bar across the foot of the page,
+   not a pill at the right edge; reading view English / Arabic / Both; footnote marks. */
+html .lp-pill { left: 0; right: 0; bottom: 0; justify-content: center; border-radius: 0; border: 0; border-top: 1px solid var(--f-rule, rgba(34,28,22,.22)); box-shadow: 0 -4px 14px rgba(0,0,0,.06); padding: 4px 12px max(4px, env(safe-area-inset-bottom)); gap: 10px; }
+html .lp-pill .lp-play { background: var(--f-red, #8C3A2B); color: var(--f-paper, #EBDDBE); }
+html .lp-pill-label { color: var(--f-ink, #221C16); }
+html .lesson-reading-page .br-view { display: inline-flex; border: 1px solid var(--f-rule, rgba(34,28,22,.22)); border-radius: 18px; overflow: hidden; }
+html .lesson-reading-page .br-bar .br-view button { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 0 14px !important; min-height: 38px; font-size: .95em; color: var(--f-ink, #221C16) !important; text-decoration: none !important; cursor: pointer; }
+html .lesson-reading-page .br-bar .br-view button + button { border-left: 1px solid var(--f-rule, rgba(34,28,22,.22)) !important; }
+html .lesson-reading-page .br-bar .br-view button[aria-pressed="true"] { background: var(--f-ink, #221C16) !important; color: var(--f-paper, #EBDDBE) !important; }
+.br-fn { font-size: .62em; line-height: 0; vertical-align: super; opacity: .7; padding: 0 1px; }

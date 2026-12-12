@@ -279,7 +279,7 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
         <div className="lp-pill" dir="ltr" role="region" aria-label="Listen to the lesson">
           <button type="button" className="lp-play" onClick={playing ? pause : play} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
           <button type="button" className="lp-pill-label" onClick={() => toggleOpen(true)} aria-label="Open the player">
-            {LABEL[mode]}{heard !== null && mode !== 'en' ? ` · ¶ ${heard + 1}` : ''} <span aria-hidden="true">⌃</span>
+            Listen · {mode === 'ar' ? 'Arabic' : mode === 'en' ? 'English' : 'Both'}{heard !== null && mode !== 'en' ? ` · ¶ ${heard + 1}` : ''} <span aria-hidden="true">⌃</span>
           </button>
         </div>
       )}
