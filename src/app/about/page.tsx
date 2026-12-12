@@ -77,8 +77,8 @@ export default async function AboutPage() {
             subjects through the <Link href="/topics" className="text-gold/70 hover:text-gold transition-colors">Topics</Link>.
           </p>
           <p className="leading-6 mt-3">
-            The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> follows the revised ten-volume edition compiled
-            by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī from the original recordings.
+            The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is a transcription of the 1964 recordings,
+            checked against the printed editions of 2010 and 2022.
             {facts.translatedCount > 0 && (
               <> The English translation currently covers Lesson{facts.translatedCount > 1 ? 's' : ''} {facts.translatedFirst}
               {facts.translatedCount > 1 ? `–${facts.translatedLast}` : ''}.</>

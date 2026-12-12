@@ -53,22 +53,26 @@ export default async function EditorialConventionsPage() {
 
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">The Arabic Text</span>}>
         <p className="mb-3">
-          The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> follows the revised ten-volume edition compiled
-          by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī from the original 1964 recordings (Tunis: Majmaʿ
-          al-Yamāma, 2022). The lessons appear in the order in which Shaykh Ibrāhīm delivered them.
-          Volume and page references correspond to this edition.
+          The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is a transcription of the 1964 recordings,
+          treated as the base manuscript. It is checked against the two printed editions: that of 2010,
+          and the revised ten-volume edition compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī
+          (Tunis: Majmaʿ al-Yamāma, 2022). Where the recording and the print differ, the text follows the
+          recording. The lessons appear in the order in which Shaykh Ibrāhīm delivered them, and volume
+          and page references correspond to the 2022 edition.
         </p>
         <p className="mb-3">
           The Qurʾānic text follows the riwāya of Warsh ʿan Nāfiʿ, the reading widely used in North and
-          West Africa. The Arabic commentary is reproduced as printed in the edition. Passages from Shaykh
+          West Africa. Passages from Shaykh
           Ibrāhīm&apos;s other works follow the editions identified in their individual references.
         </p>
 
         </Fold>
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Attribution</span>}>
         <p className="mb-3">
-          The commentary in <em>Fī Riyāḍ al-Tafsīr</em> belongs to Shaykh Ibrāhīm. Footnotes within the
-          lessons belong to the compiler and are marked by small raised numbers, as here<sup className="br-fn">1</sup>.
+          The commentary in <em>Fī Riyāḍ al-Tafsīr</em> belongs to Shaykh Ibrāhīm. The compiler&apos;s
+          footnotes, chiefly his sources for the hadith, stand apart from it, under Sources and notes
+          beside the lesson where they are given. The reading text carries Shaykh Ibrāhīm&apos;s words
+          alone.
         </p>
         <p className="mb-3">
           On individual verse pages, commentaries by his students appear separately beneath his own

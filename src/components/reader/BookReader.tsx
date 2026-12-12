@@ -104,8 +104,12 @@ function PassageMenu({ lessonId, n, text }: { lessonId: number; n: number; text:
   );
 }
 
-// The compiler's footnote numbers ("[1]") sit in the running text; set them as small marks.
-const fnMark = (h: string) => h.replace(/\[(\d{1,2})\]/g, '<sup class="br-fn">$1</sup>');
+// The compiler's footnotes stay out of the reading text (AK, 12 Dec 2026): his
+// notes are under Sources and notes beside the lesson. Drop the linked markers
+// and the bare "[1]" numbers alike.
+const fnMark = (h: string) => h
+  .replace(/<a\b[^>]*\bdata-fn="[^"]*"[^>]*>[\s\S]*?<\/a>/g, '')
+  .replace(/\s?\[\d{1,2}\]/g, '');
 
 export default function BookReader({ lessonId, blocks, translated, verseParas, prevId, nextId, draftNotice, readAlong, audioStarts }: Props) {
   const pages = useMemo(() => paginate(blocks, translated), [blocks, translated]);
