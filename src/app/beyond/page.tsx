@@ -67,8 +67,7 @@ export default function WorksPage() {
         style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
         Outside the 1964 lessons, Shaykh Ibrāhīm Niasse explained Qurʾānic verses in sermons, teaching
         sessions, letters and treatises. This collection gathers those explanations: each passage says
-        what a verse means or how to read it. Places where he only quotes a verse in support of a
-        point are not included.
+        what a verse means or how to read it.
       </p>
       <p className="font-english text-[14px] leading-relaxed mb-6"
         style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>

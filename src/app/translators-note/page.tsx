@@ -68,8 +68,7 @@ export default async function EditorialConventionsPage() {
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Attribution</span>}>
         <p className="mb-3">
           The commentary in <em>Fī Riyāḍ al-Tafsīr</em> belongs to Shaykh Ibrāhīm. Footnotes within the
-          lessons belong to the compiler and are identified by their numbered markers 
-          <sup className="text-gold/80 text-xs">[n]</sup>.
+          lessons belong to the compiler and are marked by small raised numbers, as here<sup className="br-fn">1</sup>.
         </p>
         <p className="mb-3">
           On individual verse pages, commentaries by his students appear separately beneath his own
@@ -99,7 +98,7 @@ export default async function EditorialConventionsPage() {
             commentary.</li>
           <li><em>ʿAbd</em>: &ldquo;slave.&rdquo;</li>
           <li><em>Al-Ḥamdu li-Llāh</em> stays in Arabic, glossed &ldquo;The Praise is for Allah.&rdquo;</li>
-          <li>Allah is never rendered &ldquo;God,&rdquo; because Shaykh Ibrāhīm holds that Allah is a
+          <li>Allah stays &ldquo;Allah&rdquo; in English, because Shaykh Ibrāhīm holds that Allah is a
             personal name.</li>
           <li><em>Maʿrifa</em>: &ldquo;recognition&rdquo;; <em>al-ʿārif</em>: &ldquo;the recognizer.&rdquo;</li>
         </ul>
@@ -119,8 +118,8 @@ export default async function EditorialConventionsPage() {
           Qurʾānic references appear in the form Q sūra:āya; for example, Q 2:255 is Sūrat al-Baqara,
           verse 255. Within the Arabic commentary, small numbers identify the verses being quoted. On verse
           pages the English of the Qurʾān is M. M. Pickthall&apos;s unless a rendering by Amadu Kunateh is
-          given, and each is named where it appears, so the translation of the Qurʾān is never confused
-          with the translation of Shaykh Ibrāhīm&apos;s commentary.
+          given. Each is named where it appears, so the translation of the Qurʾān stays distinct from the
+          translation of Shaykh Ibrāhīm&apos;s commentary.
         </p>
 
         </Fold>

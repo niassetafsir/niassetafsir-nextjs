@@ -50,11 +50,12 @@ export default async function HomePage() {
 
       <section className="folio-home max-w-3xl mx-auto px-5 pt-6 pb-9 text-center">
         <p className="font-english text-[15px] sm:text-lg leading-relaxed mb-5" style={{ color: TEXT }}>
-          Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in his 1964 Ramaḍān
-          sessions covering the entire Qurʾān, as well as in sermons, letters, treatises, and responses
-          to questions put to him. This collection brings these explanations together with the
-          commentaries of his students, organized verse by verse. Readers can follow how Shaykh Ibrāhīm
-          and his students interpreted a given verse across different works and decades.
+          Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in the Ramaḍān
+          lessons of 1964, which cover the whole Qurʾān, and in sermons, letters, treatises and answers
+          to questions. <em>Manṭiq al-Fayḍa</em> gathers these explanations, with the commentaries of his
+          students, verse by verse. Every passage here explains a verse: what it means, or how it is to
+          be read. Open any verse to follow how Shaykh Ibrāhīm and his students read it across works
+          and decades.
         </p>
 
         {/* Straight to a verse: sūra, then āya, as one line of prose. */}

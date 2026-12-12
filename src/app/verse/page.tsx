@@ -20,8 +20,7 @@ export default function VerseIndexPage() {
         style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
         Choose a sūra and verse to find Shaykh Ibrāhīm&rsquo;s explanations wherever they appear in the
         collection, in <em>Fī Riyāḍ al-Tafsīr</em>, in his other writings and in the commentaries of his
-        students. A verse with no passage here may still be discussed in works not yet included; the
-        absence of an entry is not evidence that he never explained it.
+        students. The collection grows as more of these works are added.
       </p>
       <OpenAt lead="Open to" surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
     </main>

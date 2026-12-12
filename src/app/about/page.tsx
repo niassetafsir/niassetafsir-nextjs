@@ -52,9 +52,8 @@ export default async function AboutPage() {
         <Fold group="about" defaultOpen summary={<span className="font-english text-gold text-base font-semibold">What This Site Is</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> brings together the Qurʾānic explanations of Shaykh Ibrāhīm Niasse
-            (d. 1975) and scholars of the Fayḍa in one searchable collection. It is a collection of
-            Qurʾānic commentary: a passage is included when it explains a verse, saying what the verse
-            means or how it is to be read, and not when a verse is only quoted in support of a point.
+            (d. 1975) and scholars of the Fayḍa in one searchable collection of Qurʾānic commentary. Each
+            passage explains a verse: what the verse means, or how it is to be read.
             The collection follows three paths.
           </p>
           <p className="leading-6 mt-3">
@@ -139,7 +138,7 @@ export default async function AboutPage() {
             <li>de Diego González, Antonio. <em>Ley y gnosis: Historia intelectual de la ṭarīqa Tijāniyya</em>. Granada: Editorial Universidad de Granada, 2020.</li>
             <li>Hill, Joseph. <em>Wrapping Authority: Women Islamic Leaders in a Sufi Movement in Dakar, Senegal</em>. Toronto: University of Toronto Press, 2018.</li>
             <li>Hill, Joseph. &ldquo;Women Who Are Men: Shaykha Maryam Niasse and the Qurʾān in Dakar.&rdquo; In <em>Approaches to the Qurʾān in Sub-Saharan Africa</em>, edited by Zulfikar Hirji, 369–400. Oxford: Oxford University Press, 2019.</li>
-            <li>Kunateh, Amadu. &ldquo;Identity without Being: Personhood in the Tafsīr of Shaykh Ibrāhīm Niasse.&rdquo; <em>Sophia</em> 65, no. 3 (2026): 489–510.</li>
+            <li>Kunateh, Amadu. &ldquo;Identity without Being: Personhood in the Tafsīr of Shaykh Ibrāhīm Niasse.&rdquo; <em>Sophia</em> 65, no. 3 (2026): 489–510. doi:10.1007/s11841-026-01159-0.</li>
             <li>Kunateh, Amadu. &ldquo;Leaders of Knowledge: Rethinking Islamic Erudition in Twentieth-Century West Africa through Shaykh Ibrāhīm Niasse&rsquo;s <em>Fī Riyāḍ al-Tafsīr</em>.&rdquo; PhD diss., Harvard University, forthcoming.</li>
             <li>Ogunnaike, Oludamini. &ldquo;In the Gardens with Ibrahim: An Evaluation of <em>Fī riyāḍ al-tafsīr</em> by Shaykh Ibrahim Niasse, a Contemporary, Traditional Tafsīr.&rdquo; <em>Journal of Qur&rsquo;anic Studies</em> 20, no. 1 (2018): 28–46. doi:10.3366/jqs.2018.0319.</li>
             <li>Seesemann, Rüdiger. <em>The Divine Flood: Ibrāhīm Niasse and the Roots of a Twentieth-Century Sufi Revival</em>. New York: Oxford University Press, 2011.</li>

@@ -44,7 +44,7 @@ export default function TopicsPage() {
       </h2>
       <ul className="space-y-3">
         {[
-          { href: '/term', ar: 'تعريفاته', en: 'Terms he defines', hint: 'The passages, across his works, where he defines a term rather than uses it.' },
+          { href: '/term', ar: 'تعريفاته', en: 'Terms he defines', hint: 'The passages, across his works, where he defines a term.' },
           { href: '/glossary', ar: 'المصطلحات', en: 'Technical terms in Fī Riyāḍ al-Tafsīr', hint: 'Where each term occurs in the tafsīr, counted and linked to its passages.' },
         ].map(x => (
           <li key={x.href}>
