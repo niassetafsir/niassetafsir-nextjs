@@ -290,15 +290,31 @@ export default async function VersePage({
     // paragraph the alignment pairs (not cut at either end, at most a clause
     // carried over from the next paragraph), and each English paragraph once
     // per page, so one translation never sits under two different excerpts.
+    // English, for a translated lesson (AK, 12 Dec 2026: show it under the
+    // Arabic): the English of the aligned block holding this paragraph, opened
+    // where it cites this āya, each English block once per page.
     let en: string | undefined;
+    let enCut = false;
     const al = lesson.hasEnglish ? BILINGUAL_ALIGNMENT[lessonId] : undefined;
-    if (al && !truncated && next === para + 1 && opened === paras[para] && raw.length - opened.length < 160) {
-      const block = al.blocks.find(b => b.arabicIndices.length === 1 && b.arabicIndices[0] === para);
+    if (al) {
+      const block = al.blocks.find(b => b.arabicIndices.includes(para));
       const key = `${lessonId}:${block?.englishIndices.join(',')}`;
       if (block && block.englishIndices.length && !usedEnglish.has(key)) {
         const ens = englishByLesson.get(lessonId) ?? englishParagraphs(lesson.englishText ?? undefined);
         englishByLesson.set(lessonId, ens);
-        const t = block.englishIndices.map(i => ens[i]).filter(Boolean).join(' ');
+        let t = block.englishIndices.map(i => ens[i]).filter(Boolean).join(' ');
+        const cite = t.search(new RegExp(`\\(Q\\.? ?${surah}:(\\d+[–-])?${ayah}\\b`));
+        if (cite > SNIPPET_CHARS * 0.5) {
+          // back to the first « after the previous citation: where his gloss
+          // of this āya begins, when he quotes it clause by clause
+          const prev = t.lastIndexOf('(Q.', cite - 1);
+          const q = t.indexOf('«', prev < 0 ? 0 : prev);
+          let from = q >= 0 && q <= cite ? q : cite;
+          const dot = Math.max(t.lastIndexOf('. ', from), t.lastIndexOf('? ', from), t.lastIndexOf('! ', from));
+          if (dot >= 0 && from - dot < 300) from = dot + 2;
+          t = '… ' + t.slice(from);
+        }
+        if (t.length > SNIPPET_CHARS) { t = trimToWord(t, SNIPPET_CHARS); enCut = true; }
         if (t) { en = t; usedEnglish.add(key); }
       }
     }
@@ -306,7 +322,7 @@ export default async function VersePage({
       ar: (at.cut ? '… ' : '') + fixQuranOcr(raw.length > SNIPPET_CHARS ? trimToWord(raw, SNIPPET_CHARS) : raw),
       ...(en ? { en } : {}),
       href: `/lesson/${lessonId}#ar-para-${para}`,
-      truncated,
+      truncated: truncated || enCut,
       printedRef: formatRef(lessonRef(lessonId)),
     });
   }

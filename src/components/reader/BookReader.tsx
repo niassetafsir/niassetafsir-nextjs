@@ -305,7 +305,7 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
         </span>
       </div>
 
-      {draftNotice && <p className="br-draft" dir="ltr">Draft translation</p>}
+      {draftNotice && view !== 'ar' && <p className="br-draft" dir="ltr">Draft translation</p>}
 
       {shown.map(bi => {
         const b = blocks[bi];

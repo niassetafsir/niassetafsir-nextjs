@@ -117,7 +117,7 @@ export default function VerseLocusCard({
             {en && (
               <p className="font-english text-[15px] leading-relaxed"
                 style={{ color: 'var(--body-faint, rgba(255,255,255,0.68))' }}>
-                {rubricate(en)}
+                {rubricate(en, true)}
                 {excerpt?.truncated && <span style={{ opacity: 0.5 }}> …</span>}
               </p>
             )}
@@ -161,9 +161,10 @@ export default function VerseLocusCard({
  * The Qurʾān inside a passage in red, as a copyist rubricates the lemmata:
  * whatever the edition brackets in ( ), { }, « » or ⟨ ⟩ quotation marks.
  */
-function rubricate(text: string): ReactNode[] {
+function rubricate(text: string, english = false): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /[({«][^(){}«»]{2,}?[)}»]/g;
+  // In the English only «…» is Qurʾān; its ( ) hold references and terms.
+  const re = english ? /«[^«»]{2,}?»/g : /[({«][^(){}«»]{2,}?[)}»]/g;
   let last = 0;
   for (let m = re.exec(text); m; m = re.exec(text)) {
     if (m.index > last) out.push(text.slice(last, m.index));
