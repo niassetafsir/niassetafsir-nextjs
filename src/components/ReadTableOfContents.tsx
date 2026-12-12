@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import VolumeLessonTree, { TreeVolume } from '@/components/VolumeLessonTree';
+import { surahHref } from '@/lib/surahLessons';
 
 interface SurahEntry {
   id: number;
@@ -46,7 +47,7 @@ export default function ReadTableOfContents({ volumes, suras }: ReadTableOfConte
           <div className="p-3" style={{background:'var(--panel-body-bg, rgba(13,20,10,0.5))'}}>
             <div className="grid grid-cols-3 gap-1">
               {suras.map(s => (
-                <Link key={s.id} href={`/surah/${s.id}`}
+                <Link key={s.id} href={surahHref(s.id)}
                   className="flex flex-col px-2 py-1.5 rounded-lg border transition-all text-left"
                   style={{borderColor: 'rgba(201,168,76,0.2)', background:'transparent'}}>
                   <span className="font-english text-[9px]" style={{color:'rgba(201,168,76,0.5)'}}>{s.id}</span>

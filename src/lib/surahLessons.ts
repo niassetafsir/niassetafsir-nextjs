@@ -55,3 +55,13 @@ export function getAdjacentSurahIds(surahId: number): { prev: number | null; nex
     next: surahId < 114 ? surahId + 1 : null,
   };
 }
+
+/**
+ * Where a link to a sūra should land (AK, 12 Dec 2026: no hurdle pages). A
+ * sūra read in one lesson opens that lesson at the sūra's first āya; a sūra
+ * spread over several lessons opens its page, which lists them.
+ */
+export function surahHref(surahId: number): string {
+  const ids = getLessonIdsForSurah(surahId);
+  return ids.length === 1 ? `/lesson/${ids[0]}?verse=${surahId}:1` : `/surah/${surahId}`;
+}

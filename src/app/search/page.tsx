@@ -7,6 +7,7 @@ import SearchTabs from '@/components/SearchTabs';
 import { siteSearch, MARK_OPEN, MARK_CLOSE, type Section, type PassageHit } from '@/lib/siteSearch';
 import { meaningSearch, type MeaningResults } from '@/lib/meaningSearch';
 import AskPanel from '@/components/AskPanel';
+import { surahHref } from '@/lib/surahLessons';
 
 /**
  * One results page for the whole site.
@@ -103,6 +104,9 @@ export default async function SearchPage({
   searchParams: { q?: string; show?: string; mode?: string; page?: string };
 }) {
   const q = (searchParams.q ?? '').trim();
+  // "Lesson 7", "dars 7", "الدرس 7": straight to the lesson.
+  const lessonAsk = q.match(/^(?:lesson|dars|الدرس)\s*(\d{1,2})$/i);
+  if (lessonAsk && Number(lessonAsk[1]) >= 1 && Number(lessonAsk[1]) <= 56) redirect(`/lesson/${Number(lessonAsk[1])}`);
   const show = (['verses', 'tafsir', 'works', 'students'] as const).find(s => s === searchParams.show);
   const page = Math.max(1, Number(searchParams.page) || 1);
   const r = await siteSearch(q, show, page);
@@ -261,7 +265,7 @@ export default async function SearchPage({
           <ul className="space-y-2">
             {r.surah && (
               <li>
-                <Link href={`/surah/${r.surah.surah}`}
+                <Link href={surahHref(r.surah.surah)}
                   className="flex items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-colors hover:border-gold/50"
                   style={{ borderColor: LINE, background: 'rgba(138,109,31,0.05)' }}>
                   <span className="font-english text-[15px]" style={{ color: TEXT }}>
