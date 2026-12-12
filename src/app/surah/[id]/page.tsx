@@ -82,6 +82,15 @@ export default async function SurahPage({ params }: { params: { id: string } }) 
         ))}
       </ul>
 
+      <h2 className="font-english text-[13px] mt-8 mb-3" style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
+        Go to a verse
+      </h2>
+      <nav className="surah-verse-grid" aria-label={`Verses of Sūrat ${meta.nameEn}`}>
+        {Array.from({ length: meta.ayahCount }, (_, i) => i + 1).map(a => (
+          <Link key={a} href={`/verse/${surahId}/${a}`} aria-label={`Q ${surahId}:${a}`}>{a}</Link>
+        ))}
+      </nav>
+
       <div className="flex justify-between items-center mt-10 pt-6 border-t" style={{ borderColor: 'rgba(201,168,76,0.15)' }}>
         {prevMeta ? (
           <Link href={`/surah/${prevMeta.id}`} className="font-english text-xs text-gold/70 hover:text-gold">← {prevMeta.nameEn}</Link>

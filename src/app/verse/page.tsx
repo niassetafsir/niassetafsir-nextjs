@@ -1,4 +1,4 @@
-import VersePicker from '@/components/VersePicker';
+import OpenAt from '@/components/OpenAt';
 import { SURAH_LIST } from '@/lib/verseRanges';
 
 export const metadata = {
@@ -23,9 +23,7 @@ export default function VerseIndexPage() {
         students. A verse with no passage here may still be discussed in works not yet included; the
         absence of an entry is not evidence that he never explained it.
       </p>
-      <VersePicker
-        surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))}
-      />
+      <OpenAt lead="Open to" surahs={SURAH_LIST.map(s => ({ id: s.id, name: s.nameEn, ayahCount: s.ayahCount }))} />
     </main>
   );
 }

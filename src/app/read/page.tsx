@@ -5,10 +5,11 @@ import { getLessonIdsForSurah } from '@/lib/surahLessons';
 import ReadTableOfContents from '@/components/ReadTableOfContents';
 import Link from 'next/link';
 import { getEditionFacts } from '@/lib/coverage';
+import { BOOK } from '@/lib/book';
 
 export const metadata = {
   title: 'The 56 Lessons',
-  description: 'Fī Riyāḍ al-Tafsīr: the 56 recorded lessons in which Shaykh Ibrāhīm Niasse explained the whole Qurʾān in Ramaḍān 1964, in Arabic with English for Lessons 1–17.',
+  description: `Fī Riyāḍ al-Tafsīr: the 56 recorded lessons in which Shaykh Ibrāhīm Niasse explained the whole Qurʾān in Ramaḍān 1964, in Arabic with English for Lessons 1–${BOOK.translatedThrough}.`,
 };
 
 // Full table of contents, styled after usul.ai's expandable reader outline.

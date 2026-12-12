@@ -2503,3 +2503,7 @@ html .lesson-reading-page .br-bar .br-view button + button { border-left: 1px so
 html .lesson-reading-page .br-bar .br-view button[aria-pressed="true"] { background: var(--f-ink, #221C16) !important; color: var(--f-paper, #EBDDBE) !important; }
 .br-fn { font-size: .62em; line-height: 0; vertical-align: super; opacity: .7; padding: 0 1px; }
 .lp-modes .lp-modes-label { align-self: center; font-size: .85em; opacity: .7; margin-right: 2px; }
+/* Sūra page: every verse one tap away (AK, 12 Dec 2026). */
+.surah-verse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.surah-verse-grid a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--f-rule, rgba(34,28,22,.22)); border-radius: 6px; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--f-ink, inherit); text-decoration: none; }
+.surah-verse-grid a:hover, .surah-verse-grid a:focus-visible { border-color: var(--f-red, #8C3A2B); color: var(--f-red, #8C3A2B); }
