@@ -4,7 +4,7 @@
  */
 export const BOOK = {
   /** Highest lesson with an English translation on the site. */
-  translatedThrough: 17,
+  translatedThrough: 18,
   orderUrl: null as string | null,
   seriesUrl: null as string | null,
 };
