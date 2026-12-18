@@ -11,7 +11,6 @@ import verseTranslation from '@/data/verseTranslation.json';
 import {
   ACT_HEADING,
   ACT_HEADING_AR,
-  crossCorpusVerses,
   getVerseEntries,
   groupByAct,
   splitBySpeaker,
@@ -42,9 +41,9 @@ import { comparisonsForVerse } from '@/lib/sourceComparison';
 //
 // PRERENDERING. Indexing every āya the Fī Riyāḍ matcher touches would mean
 // thousands of static pages for a route whose interest is cross-corpus, so
-// generateStaticParams covers only the āyāt with a locus outside the Fī Riyāḍ
-// transcription. Everything else renders on demand -- next.config.mjs sets no
-// `output: 'export'`, so dynamic segments work on this deployment.
+// Every āya is built ahead of time. Rendering the rest on demand made Vercel's
+// servers rebuild some 5,860 pages after each deploy as crawlers walked the
+// sitemap, which ran the Hobby plan past its CPU allowance (Dec 2026).
 
 const VERSES = verseText as unknown as Record<string, { ar: string; en: string }>;
 
@@ -134,11 +133,14 @@ function englishParagraphs(html: string | undefined): string[] {
 }
 
 export async function generateStaticParams() {
-  return crossCorpusVerses().map(v => ({
-    surah: String(v.surah),
-    ayah: String(v.ayah),
-  }));
+  return Object.keys(VERSES).map(k => {
+    const [surah, ayah] = k.split(':');
+    return { surah, ayah };
+  });
 }
+
+// A reference outside the Qurʾān is a 404, not a page built on request.
+export const dynamicParams = false;
 
 // How far the corpus beyond Fī Riyāḍ actually reaches. Counted here rather than
 // written in, because a hand-typed figure goes stale the moment a locus is added.
