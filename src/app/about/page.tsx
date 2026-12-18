@@ -127,7 +127,7 @@ export default async function AboutPage() {
             and how his explanations develop across different occasions.
           </p>
           <p className="leading-6 mt-3">
-            His tafsīr is an important source for the Fayḍa&rsquo;s teaching on Allah, the human being and the
+            His tafsīr is an important source for the Fayḍa&rsquo;s teaching on Allah, the human and the
             spiritual path, and a way into the intellectual history of the community through its engagement
             with the Qurʾān (Kunateh 2026; Kunateh, forthcoming).
           </p>

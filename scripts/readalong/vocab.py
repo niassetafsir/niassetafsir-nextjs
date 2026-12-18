@@ -22,6 +22,16 @@ def clean_gloss(g):
     parts = [p.replace(";", ", ").strip(" +") for p in g.split("+") if p.strip(" +")]
     return " + ".join(parts).strip()
 
+# House renderings (AK, Dec 2026): insān "human", bashar "fleshly one", ādamī "Ādamī".
+def house_gloss(lex, g):
+    if lex.startswith('إِنْسان'):
+        g = g.replace('human beings', 'humans').replace('human being', 'human')
+    elif lex == 'بَشَر':
+        g = g.replace('mankind', 'fleshly one(s)').replace('human beings', 'fleshly ones').replace('human being', 'fleshly one')
+    elif lex.startswith('آدَمِيّ'):
+        parts = g.split(' + '); parts[-1] = 'Ādamī'; g = ' + '.join(parts)
+    return g
+
 import sys
 data = json.load(open(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/preview/data.json'))
 vocab, vidx, out = [], {}, {}
@@ -34,7 +44,7 @@ for pi, p in enumerate(data['paras']):
         a = r.analyses[0].analysis if r.analyses else {}
         lex = a.get('lex', tok); root = (a.get('root') or '').replace('#', 'ء').replace('.', ' ')
         if root in ('NTWS', 'PUNC', 'DIGIT', 'FOREIGN'): root = ''
-        item = (lex, root.strip(), POS.get(a.get('pos', ''), a.get('pos', '')), clean_gloss(a.get('gloss', '')))
+        item = (lex, root.strip(), POS.get(a.get('pos', ''), a.get('pos', '')), house_gloss(lex, clean_gloss(a.get('gloss', ''))))
         if item not in vidx: vidx[item] = len(vocab); vocab.append(list(item))
         ids.append(vidx[item])
     out[str(pi)] = ids
