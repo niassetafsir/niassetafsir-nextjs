@@ -92,6 +92,21 @@ function jumpVersesFor(lessonId: number): { verse: string; paraIndex: number }[]
     });
 }
 
+/** One shape for every lesson: "Lesson 10 · Āl ʿImrān – Al-Nisāʾ · Q. 3:171–4:23". */
+function lessonTitle(lesson: { id: number; verseRange?: string; sura?: string }) {
+  const q = (lesson.verseRange || '').match(/Q\.\s*(\d+):\d+(?:[–-](?:(\d+):)?\d+)?/);
+  let suras = '';
+  if (q) {
+    const a = Number(q[1]); const b = q[2] ? Number(q[2]) : a;
+    const name = (n: number) => SURAH_LIST.find(x => x.id === n)?.nameEn || '';
+    suras = a === b ? name(a) : `${name(a)} – ${name(b)}`;
+  } else {
+    const parts = (lesson.sura || '').split('/').map(x => x.trim()).filter(Boolean);
+    suras = parts.length > 1 ? `${parts[0]} – ${parts[parts.length - 1]}` : parts[0] || '';
+  }
+  return [`Lesson ${lesson.id}`, suras, q ? q[0] : ''].filter(Boolean).join(' · ');
+}
+
 /**
  * Title, description and the citation_* tags Zotero, Mendeley and Google
  * Scholar read, so a lesson can be saved and cited as a chapter of the
@@ -102,7 +117,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   if (!lesson) return {};
   const pages = printedPages(lesson.id);
   const [first, last] = (pages ?? '').replace('ff.', '').split('–');
-  const title = `Lesson ${lesson.id}: ${lesson.verseRange || lesson.sura || ''}`.trim();
+  const title = lessonTitle(lesson);
   return {
     title: `${title} · Fī Riyāḍ al-Tafsīr`,
     description: lesson.lessonSummary?.slice(0, 200) ||
