@@ -11,6 +11,10 @@ import { textNodes, prepare, sentences, rangeFor, mark, pickVoice, type Item } f
  *   Both        — passage by passage: the Shaykh's Arabic for the passage,
  *                 then its English, then the next passage. Needs paragraph
  *                 timings (src/data/audioTimings.json).
+ * Two recordings: a lesson that runs on into the next sūra is heard partly in
+ * that sūra's recording. Times in the second recording are stored with
+ * NEXT_OFFSET added (audioTimings.json, public/readalong), so one number says
+ * both which recording and where in it; the player swaps the file as needed.
  * Events: sends 'lesson-audio-time' and 'lesson-audio-para' (read-along,
  * page turning); listens for 'lesson-audio-seek' (¶ times, word card) and
  * 'lesson-audio-pause' (word card); sends 'lesson-reader-goto' to open a
@@ -24,8 +28,11 @@ type Props = { lessonId: number; blocks: Block[]; starts?: Record<string, number
 const RATES = [0.8, 1, 1.2, 1.5];
 const RATE_KEY = 'reader-listen-rate';
 const MODE_KEY = 'reader-listen-mode';
+/** Times at or above this are in the next sūra's recording. */
+export const NEXT_OFFSET = 100000;
 const LABEL: Record<Mode, string> = { ar: 'Arabic recording', en: 'English voice', both: 'Recording, then English' };
-export const fmt = (t: number) => {
+export const fmt = (t0: number) => {
+  const t = t0 >= NEXT_OFFSET ? t0 - NEXT_OFFSET : t0;
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(Math.floor(t % 60)).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 };
@@ -33,6 +40,21 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export default function LessonPlayer({ lessonId, blocks, starts, translated }: Props) {
   const audioUrl = AUDIO_MAP[LESSON_SURA[lessonId]]?.url;
+  const nextUrl = Object.values(starts || {}).some(t => t >= NEXT_OFFSET) ? AUDIO_MAP[LESSON_SURA[lessonId] + 1]?.url : undefined;
+  const part = useRef<0 | 1>(0);   // 0: this sūra's recording, 1: the next sūra's
+  const base = () => (part.current ? NEXT_OFFSET : 0);
+  /** Put the recording at lesson time t, swapping files when t is in the other one. */
+  const seekTo = async (t: number) => {
+    const el = audio.current; if (!el) return;
+    const want: 0 | 1 = t >= NEXT_OFFSET && nextUrl ? 1 : 0;
+    if (want !== part.current) {
+      el.pause();
+      part.current = want;
+      el.src = (want ? nextUrl : audioUrl) as string;
+      await new Promise<void>(res => { const f = () => { el.removeEventListener('loadedmetadata', f); res(); }; el.addEventListener('loadedmetadata', f); el.load(); });
+    }
+    el.currentTime = Math.max(0, t - (want ? NEXT_OFFSET : 0));
+  };
   const [speech, setSpeech] = useState(false);
   const [mode, setMode] = useState<Mode>('ar');
   const [playing, setPlaying] = useState(false);
@@ -141,7 +163,8 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
     seg.current = { bi, end: nextStart(bi) };
     goto(bi);
     const el = audio.current; if (!el) return;
-    el.currentTime = s;
+    await seekTo(s);
+    if (token !== run.current) return;
     el.play().catch(() => {});
   };
   // Called from the clock when the Arabic stretch of a passage has been heard.
@@ -156,8 +179,8 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
   // ---- Clock ----
   const tick = () => {
     const el = audio.current; if (!el) return;
-    const now = el.currentTime;
-    setCur(c => (Math.floor(c) === Math.floor(now) ? c : now));
+    const now = el.currentTime + base();
+    setCur(c => (Math.floor(c) === Math.floor(el.currentTime) ? c : el.currentTime));
     window.dispatchEvent(new CustomEvent('lesson-audio-time', { detail: now }));
     let n: number | null = null;
     for (const [p, t] of timeline) { if (t <= now) n = p; else break; }
@@ -200,9 +223,8 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
     if (m === 'ar') {
       const s = blockStart(bi);
       const el = audio.current; if (!el) return;
-      if (s !== null) el.currentTime = s;
       lastPara.current = null;
-      el.play().catch(() => {});
+      (s !== null ? seekTo(s) : Promise.resolve()).then(() => { if (token === run.current) el.play().catch(() => {}); });
     } else if (m === 'en') englishFrom(bi, token);
     else bothFrom(bi, token);
   };
@@ -214,10 +236,10 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
       // lesson's passage on screen, not at the top of the file.
       const el = audio.current;
       const first = timeline.length ? timeline[0][1] : 0;
-      if (el && el.currentTime < first - 1) {
+      if (el && el.currentTime + base() < first - 1) {
         let bi = blockOnScreen();
         while (bi < blocks.length && blockStart(bi) === null) bi++;
-        if (bi >= blocks.length) { el.currentTime = first; setPlaying(true); el.play().catch(() => {}); return; }
+        if (bi >= blocks.length) { setPlaying(true); seekTo(first).then(() => el.play().catch(() => {})); return; }
         start(bi); return;
       }
       setPlaying(true); el?.play().catch(() => {}); return;
@@ -251,13 +273,14 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
         const bi = blockOfTime(t);
         step.current = { bi, phase: 'ar' }; seg.current = { bi, end: nextStart(bi) };
         const el = audio.current; if (!el) return;
-        el.currentTime = t; el.play().catch(() => {});
-        void token;
+        seekTo(t).then(() => { if (token === run.current) el.play().catch(() => {}); });
         return;
       }
       stopAll(); setPlaying(true);
+      const token = run.current;
       const el = audio.current; if (!el) return;
-      el.currentTime = t; lastPara.current = null; el.play().catch(() => {});
+      lastPara.current = null;
+      seekTo(t).then(() => { if (token === run.current) el.play().catch(() => {}); });
     };
     const onPause = () => pause();
     window.addEventListener('lesson-audio-seek', onSeek);
@@ -300,7 +323,7 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
                 onChange={e => {
                   const el = audio.current; if (!el) return;
                   const t = Number(e.target.value); el.currentTime = t; setCur(t);
-                  if (modeRef.current === 'both' && seg.current) { const bi = blockOfTime(t); seg.current = { bi, end: nextStart(bi) }; step.current = { bi, phase: 'ar' }; }
+                  if (modeRef.current === 'both' && seg.current) { const bi = blockOfTime(t + base()); seg.current = { bi, end: nextStart(bi) }; step.current = { bi, phase: 'ar' }; }
                 }} />
             </>
           ) : <span className="lp-grow" />}
@@ -323,8 +346,15 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
             onPause={() => { cancelAnimationFrame(raf.current); tick(); }}
             onEnded={() => {
               cancelAnimationFrame(raf.current);
-              if (modeRef.current === 'both' && step.current?.phase === 'ar') arabicDone(step.current.bi, run.current);
-              else setPlaying(false);
+              if (modeRef.current === 'both' && step.current?.phase === 'ar') { arabicDone(step.current.bi, run.current); return; }
+              // The lesson goes on in the next sūra's recording.
+              const firstNext = timeline.find(([, t]) => t >= NEXT_OFFSET);
+              if (part.current === 0 && nextUrl && firstNext && modeRef.current === 'ar') {
+                const token = run.current;
+                seekTo(firstNext[1]).then(() => { if (token === run.current) audio.current?.play().catch(() => {}); });
+                return;
+              }
+              setPlaying(false);
             }} />
         )}
       </div>
