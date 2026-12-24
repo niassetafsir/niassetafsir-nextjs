@@ -30,3 +30,13 @@ BookReader).
 ## Known limits
 - Word timing inside each ~15-s chunk is spread over voiced audio by character count: words can be ~1 s off; sentences hold.
 - Glosses are CALIMA-MSA machine glosses; the card says so and links Hans Wehr / Lane (ejtaal.net).
+
+## Checking a lesson against its recording (verify.py, refit.py)
+verify.py's check: for every timed paragraph, are the paragraph's opening words
+heard within a minute of its start time? A paragraph scoring under 0.2 (and no
+better than random places in the recording) is wrong.
+refit.py L PART AUDIO.flac TRANSCRIPT.jsonl... re-times one lesson part (0: its
+own sūra's recording, 1: the next sūra's, stored +100000 s) and keeps only
+paragraphs whose start the recording confirms (score >= 0.3), in increasing order.
+Lesson 6's stretch of the al-Baqara tape (14,425–17,225 s) is too noisy to
+confirm any paragraph: it has one start (¶0, 14,431 s) and no word highlighting.
