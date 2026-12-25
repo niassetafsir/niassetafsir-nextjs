@@ -40,3 +40,13 @@ own sūra's recording, 1: the next sūra's, stored +100000 s) and keeps only
 paragraphs whose start the recording confirms (score >= 0.3), in increasing order.
 Lesson 6's stretch of the al-Baqara tape (14,425–17,225 s) is too noisy to
 confirm any paragraph: it has one start (¶0, 14,431 s) and no word highlighting.
+
+## Lessons that run across several recordings (31–56)
+From Lesson 31 most lessons cover two or more sūras, each its own recording.
+A time t is in recording k = floor(t / 100000) after the lesson's own sūra
+(LESSON_SURA in LessonAudioBar.tsx), at t mod 100000 seconds. LessonPlayer
+loads AUDIO_MAP[LESSON_SURA[L] + k] when the reader reaches such a paragraph
+and carries on into it when a recording ends.
+For a lesson with no read-along yet: python3 newlesson.py L (glossary, no
+times), then refit.py L k AUDIO.flac TRANSCRIPT.jsonl once per recording,
+k = 0, 1, 2 … refit.py drops any time that would not rise with the paragraph.

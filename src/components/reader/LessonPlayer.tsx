@@ -28,11 +28,12 @@ type Props = { lessonId: number; blocks: Block[]; starts?: Record<string, number
 const RATES = [0.8, 1, 1.2, 1.5];
 const RATE_KEY = 'reader-listen-rate';
 const MODE_KEY = 'reader-listen-mode';
-/** Times at or above this are in the next sūra's recording. */
+/** A time t is in recording floor(t / NEXT_OFFSET) after the lesson's own:
+ * 0 its own sūra's, 1 the next sūra's, 2 the one after, and so on. */
 export const NEXT_OFFSET = 100000;
 const LABEL: Record<Mode, string> = { ar: 'Arabic recording', en: 'English voice', both: 'Recording, then English' };
 export const fmt = (t0: number) => {
-  const t = t0 >= NEXT_OFFSET ? t0 - NEXT_OFFSET : t0;
+  const t = t0 % NEXT_OFFSET;
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(Math.floor(t % 60)).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 };
@@ -40,20 +41,21 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export default function LessonPlayer({ lessonId, blocks, starts, translated }: Props) {
   const audioUrl = AUDIO_MAP[LESSON_SURA[lessonId]]?.url;
-  const nextUrl = Object.values(starts || {}).some(t => t >= NEXT_OFFSET) ? AUDIO_MAP[LESSON_SURA[lessonId] + 1]?.url : undefined;
-  const part = useRef<0 | 1>(0);   // 0: this sūra's recording, 1: the next sūra's
-  const base = () => (part.current ? NEXT_OFFSET : 0);
-  /** Put the recording at lesson time t, swapping files when t is in the other one. */
+  const urlFor = (k: number) => (k ? AUDIO_MAP[LESSON_SURA[lessonId] + k]?.url : audioUrl);
+  const part = useRef(0);   // which recording is loaded: 0 this sūra's, k the k-th after it
+  const base = () => part.current * NEXT_OFFSET;
+  /** Put the recording at lesson time t, swapping files when t is in another one. */
   const seekTo = async (t: number) => {
     const el = audio.current; if (!el) return;
-    const want: 0 | 1 = t >= NEXT_OFFSET && nextUrl ? 1 : 0;
+    let want = Math.floor(t / NEXT_OFFSET);
+    if (!urlFor(want)) want = 0;
     if (want !== part.current) {
       el.pause();
       part.current = want;
-      el.src = (want ? nextUrl : audioUrl) as string;
+      el.src = urlFor(want) as string;
       await new Promise<void>(res => { const f = () => { el.removeEventListener('loadedmetadata', f); res(); }; el.addEventListener('loadedmetadata', f); el.load(); });
     }
-    el.currentTime = Math.max(0, t - (want ? NEXT_OFFSET : 0));
+    el.currentTime = Math.max(0, t - want * NEXT_OFFSET);
   };
   const [speech, setSpeech] = useState(false);
   const [mode, setMode] = useState<Mode>('ar');
@@ -347,9 +349,9 @@ export default function LessonPlayer({ lessonId, blocks, starts, translated }: P
             onEnded={() => {
               cancelAnimationFrame(raf.current);
               if (modeRef.current === 'both' && step.current?.phase === 'ar') { arabicDone(step.current.bi, run.current); return; }
-              // The lesson goes on in the next sūra's recording.
-              const firstNext = timeline.find(([, t]) => t >= NEXT_OFFSET);
-              if (part.current === 0 && nextUrl && firstNext && modeRef.current === 'ar') {
+              // The lesson goes on in a later sūra's recording.
+              const firstNext = timeline.find(([, t]) => Math.floor(t / NEXT_OFFSET) > part.current && urlFor(Math.floor(t / NEXT_OFFSET)));
+              if (firstNext && modeRef.current === 'ar') {
                 const token = run.current;
                 seekTo(firstNext[1]).then(() => { if (token === run.current) audio.current?.play().catch(() => {}); });
                 return;
