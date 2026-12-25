@@ -31,6 +31,7 @@ import { volumesFromLessons } from '@/lib/volumes';
 import { injectFootnoteLinks, injectVerseNumbers, highlightEnVerses, stripEnFootnotes } from '@/lib/textInject';
 import { getNiasseVerseExcerpts, getNiasseUnits } from '@/lib/niasseVerseExcerpt';
 import { citePassage } from '@/lib/cite';
+import { hasRecording } from '@/lib/hasRecording';
 
 export async function generateStaticParams() {
   const lessons = await getAllLessons();
@@ -405,7 +406,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
     <>
       <BookLayout
         lesson={{ id: lesson.id, verseRange: lesson.verseRange, sura: lesson.sura, volume: lesson.volume, hasEnglish: lesson.hasEnglish,
-          arabicTitle: lesson.arabicTitle || undefined, pages: printedPages(lesson.id), hasAudio: !!(lesson.arabicAudioUrl || lesson.arabicPlaylistId) }}
+          arabicTitle: lesson.arabicTitle || undefined, pages: printedPages(lesson.id), hasAudio: hasRecording(lesson) }}
         volumes={volumesFromLessons(lessonIndex) as any}
         jumpVerses={jumpVerses}
         topContent={topContent}

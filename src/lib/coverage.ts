@@ -4,6 +4,7 @@ import { getAllLessons } from './lessons';
 import { hasApparatus } from './apparatus';
 import { isReviewed } from './review';
 import { COMPLETE_TRANSLATION_LESSONS, PARTIAL_TRANSLATIONS } from './draftTranslations';
+import { hasRecording } from '@/lib/hasRecording';
 
 /**
  * Edition coverage, counted from the data at build time.
@@ -49,7 +50,7 @@ export async function getCoverage(): Promise<Coverage> {
 
   const hasArabic = lessons.filter(l => (l.arabicBody || l.arabicText || '').length > 500);
   const translated = lessons.filter(l => l.hasEnglish && (l.englishText || '').length > 2000);
-  const withAudio = lessons.filter(l => l.arabicAudioUrl || l.arabicPlaylistId);
+  const withAudio = lessons.filter(hasRecording);
   const withWolof = lessons.filter(l => l.wolofAudioUrl || l.wolofPlaylistId);
   // This used to be `lessons.filter(l => l.jalalaynText.length > 200)`, which
   // reported "Tafsīr al-Jalālayn alongside · English · 30 of 56" on the strength

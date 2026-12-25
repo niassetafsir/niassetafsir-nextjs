@@ -1,5 +1,6 @@
 import { Lesson } from './types';
 import { getAllLessons } from './lessons';
+import { hasRecording } from '@/lib/hasRecording';
 
 // Volume → lesson-range table for the revised ten-volume compiled Arabic
 // edition (Majmaʿ al-Yamāma, Tunis 2022 in ten volumes; the 2010
@@ -77,7 +78,7 @@ export function toLessonIndex(lessons: Lesson[]): LessonIndexEntry[] {
     sura: l.sura,
     verseRange: l.verseRange,
     hasEnglish: l.hasEnglish,
-    hasAudio: Boolean(l.arabicAudioUrl || l.arabicPlaylistId),
+    hasAudio: hasRecording(l),
   }));
 }
 
