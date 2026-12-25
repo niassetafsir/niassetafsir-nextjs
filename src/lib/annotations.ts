@@ -1,3 +1,4 @@
+import { citePassage } from '@/lib/cite';
 // Annotation system — local storage, desktop research tool
 
 export type HighlightColor = 'gold' | 'blue' | 'green';
@@ -69,5 +70,5 @@ export function buildAnnotationCitation(
   lessonId: number, lessonTitle: string, verseRange: string
 ): string {
   const date = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
-  return `Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī, 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022), ${verseRange}. Digital ed., ed. Amadu Kunateh, niassetafsir.org/lesson/${lessonId}, accessed ${date}.`;
+  return citePassage({ lessonId, verseRange, accessed: date });
 }

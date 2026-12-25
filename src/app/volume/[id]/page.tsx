@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   if (!meta) return {};
   return {
     title: `Volume ${meta.roman} · Lessons ${meta.start}–${meta.end}`,
-    description: `Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, Volume ${meta.roman} of the revised ten-volume Arabic edition (${meta.rangeLabel}) · Lessons ${meta.start}–${meta.end}.`,
+    description: `Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, Volume ${meta.roman} (${meta.rangeLabel}) · Lessons ${meta.start}–${meta.end}.`,
   };
 }
 
@@ -49,7 +49,7 @@ export default async function VolumePage({ params }: { params: { id: string } })
           {volume.rangeLabel}
         </p>
         <p className="font-english text-[10px] mt-1 uppercase tracking-wide" style={{color:'var(--body-faint, rgba(255,255,255,0.35))'}}>
-          Revised 10-vol. compiled Arabic edition (Majmaʿ al-Yamāma, Tunis 2022)
+          Volumes follow the 2022 printing (Majmaʿ al-Yamāma, Tunis)
         </p>
       </div>
 

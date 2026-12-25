@@ -79,8 +79,8 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
       )}
 
       <p className="font-english text-[12.5px] mt-12 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.10)', color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
-        Source: Shaykh Ibrāhīm Niasse, <em>Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm</em>, ed. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī,
-        2nd ed., 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022).{' '}
+        Source: Shaykh Ibrāhīm Niasse, <em>Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm</em>, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī,
+        ed. Amadu Kunateh, <em>Manṭiq al-Fayḍa</em> (niassetafsir.org, 2025–). Volume and page numbers refer to the 2022 printing.{' '}
         Draft translation by Amadu Kunateh.
       </p>
     </main>

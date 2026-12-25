@@ -49,7 +49,7 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
             <dl className="bp-facts">
               {lesson.volume ? <div><dt>Volume</dt><dd>{lesson.volume}{lesson.pages ? `, pp. ${lesson.pages}` : ''}</dd></div> : null}
               <div><dt>Given</dt><dd>Ramaḍān 1383 / 1964</dd></div>
-              <div><dt>Edition</dt><dd>Tunis, Majmaʿ al-Yamāma, 2022</dd></div>
+              <div><dt>Edition</dt><dd>Edited by Amadu Kunateh</dd></div>
               <div><dt>English</dt><dd>{lesson.hasEnglish ? 'Draft translation' : 'Arabic only'}</dd></div>
               <div><dt>Recording</dt><dd>{lesson.hasAudio ? 'Arabic audio' : 'None yet'}</dd></div>
             </dl>
@@ -67,7 +67,7 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
         <aside className="bp-aside" aria-label="Contents">
           <PanelTools hasCompare={hasCompare} hasCitations={hasCitations} hasHeadnote={!!headnote} />
           <p className="bp-label" style={{ margin: '1.1rem 0 .2rem 4px' }}>Contents</p>
-          <p style={{ margin: '0 0 .5rem 4px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--bp-sub)' }}>Volumes of the Arabic edition (Tunis, 2022)</p>
+          <p style={{ margin: '0 0 .5rem 4px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--bp-sub)' }}>Volume and page numbers follow the 2022 printing</p>
           <VolumeLessonTree volumes={volumes} currentLessonId={lesson.id} density="comfortable" />
           {jumpVerses.length > 1 && (
             <details open={jumpVerses.length <= 12} style={{ marginTop: '1rem', borderTop: '1px solid var(--bp-rule)', paddingTop: '.5rem' }}>

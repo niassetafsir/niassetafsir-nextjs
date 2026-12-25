@@ -1,6 +1,7 @@
 'use client';
 import { useState, ReactNode, useEffect, useRef, useCallback } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { citePassage } from '@/lib/cite';
 // Inline citation helpers (avoids server-component import issues)
 const LESSON_VOLUME: Record<number, {vol:number;page:number|null}> = {
   1:{vol:1,page:29},
@@ -36,9 +37,8 @@ const LESSON_VOLUME: Record<number, {vol:number;page:number|null}> = {
 };
 function inlineBuildCitation(lessonId:number,titleEn:string,vrange:string):string{
   const vd=LESSON_VOLUME[lessonId];
-  const volStr=vd?(', vol. '+vd.vol+(vd.page?', p. '+vd.page:'')):'';
   const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  return 'Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī, 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022)'+volStr+', '+titleEn+' ('+vrange+'). Digital ed., ed. Amadu Kunateh. niassetafsir.org. Accessed '+date+'.';
+  return citePassage({ lessonId, title: titleEn, verseRange: vrange, print: vd ? 'vol. '+vd.vol+(vd.page ? ', p. '+vd.page : '') : undefined, accessed: date });
 }
 function inlineSaveClip(text:string,lessonId:number,titleAr:string,titleEn:string,vrange:string,citation:string){
   if(typeof window==='undefined')return;

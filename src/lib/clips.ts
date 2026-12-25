@@ -1,3 +1,4 @@
+import { citePassage } from '@/lib/cite';
 // Research Clips — scholarly passages saved with auto-citation
 
 export interface Clip {
@@ -67,14 +68,14 @@ export function buildCitation(
   if (language === 'en') {
     return `Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, trans. Amadu Kunateh (ORCID: 0009-0002-7839-6474) (niassetafsir.org, 2025)${volStr}, ${lessonTitleEn} (${verseRange}). Accessed ${date}.`;
   }
-  return `Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī, 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022)${volStr}, ${lessonTitleEn} (${verseRange}). Digital ed., ed. Amadu Kunateh, niassetafsir.org, 2025. Edition 1.0. Accessed ${date}.`;
+  return citePassage({ lessonId, title: lessonTitleEn, verseRange, print: vol || undefined, accessed: date });
 }
 
 export function buildBibliography(language: 'ar' | 'en'): string {
   if (language === 'en') {
     return 'Niasse, Ibrāhīm. Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm. Translated by Amadu Kunateh. Digital scholarly edition. niassetafsir.org, 2025.';
   }
-  return 'Niasse, Ibrāhīm. Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm. Compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī. 10 vols. Tunis: Majmaʿ al-Yamāma, 2022. Digital scholarly edition, ed. Amadu Kunateh. niassetafsir.org.';
+  return 'Niasse, Ibrāhīm. Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm. Compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī. Edited and translated by Amadu Kunateh. Manṭiq al-Fayḍa. niassetafsir.org, 2025–. doi:10.5281/zenodo.22983107.';
 }
 
 export function exportClips(): string {

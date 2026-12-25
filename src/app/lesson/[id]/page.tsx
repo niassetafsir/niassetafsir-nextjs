@@ -30,6 +30,7 @@ import audioTimings from '@/data/audioTimings.json';
 import { volumesFromLessons } from '@/lib/volumes';
 import { injectFootnoteLinks, injectVerseNumbers, highlightEnVerses, stripEnFootnotes } from '@/lib/textInject';
 import { getNiasseVerseExcerpts, getNiasseUnits } from '@/lib/niasseVerseExcerpt';
+import { citePassage } from '@/lib/cite';
 
 export async function generateStaticParams() {
   const lessons = await getAllLessons();
@@ -109,14 +110,12 @@ function lessonTitle(lesson: { id: number; verseRange?: string; sura?: string })
 
 /**
  * Title, description and the citation_* tags Zotero, Mendeley and Google
- * Scholar read, so a lesson can be saved and cited as a chapter of the
- * printed edition.
+ * Scholar read, so a lesson can be saved and cited as a chapter of this
+ * edition.
  */
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const lesson = await getLesson(Number(params.id));
   if (!lesson) return {};
-  const pages = printedPages(lesson.id);
-  const [first, last] = (pages ?? '').replace('ff.', '').split('–');
   const title = lessonTitle(lesson);
   return {
     title: `${title} · Fī Riyāḍ al-Tafsīr`,
@@ -127,15 +126,12 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
       citation_title: title,
       citation_author: 'Niasse, Ibrāhīm',
       citation_book_title: 'Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm',
-      citation_editor: 'al-Tijānī, Muḥammad b. al-Shaykh ʿAbd Allāh',
-      citation_publisher: 'Majmaʿ al-Yamāma',
-      citation_publication_date: '2022',
-      ...(lesson.volume ? { citation_volume: String(lesson.volume) } : {}),
-      ...(first ? { citation_firstpage: first } : {}),
-      ...(last ? { citation_lastpage: last } : {}),
+      citation_editor: 'Kunateh, Amadu',
+      citation_publisher: 'niassetafsir.org',
+      citation_publication_date: '2025',
       citation_language: lesson.hasEnglish ? 'ar, en' : 'ar',
       citation_public_url: `https://niassetafsir.org/lesson/${lesson.id}`,
-      'DC.contributor': 'Kunateh, Amadu (digital edition and translation)',
+      'DC.contributor': 'al-Tijānī, Muḥammad b. al-Shaykh ʿAbd Allāh (compiler)',
     },
   };
 }
@@ -420,7 +416,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
         {mainContent}
       </BookLayout>
       <SelectionActions
-        citation={`Shaykh Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī (Tunis: Majmaʿ al-Yamāma, 2022), Lesson ${lesson.id}, ${lesson.verseRange || ''}. niassetafsir.org/lesson/${lesson.id}`}
+        citation={citePassage({ lessonId: lesson.id, verseRange: lesson.verseRange || undefined })}
         reportRef={`Lesson ${lesson.id}${lesson.verseRange ? `, ${lesson.verseRange}` : ''}`}
         lesson={{ id: lesson.id, title: lesson.englishTitle || '', verseRange: lesson.verseRange || '' }}
       />

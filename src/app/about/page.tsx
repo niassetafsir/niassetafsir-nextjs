@@ -77,8 +77,8 @@ export default async function AboutPage() {
             subjects through the <Link href="/topics" className="text-gold/70 hover:text-gold transition-colors">Topics</Link>.
           </p>
           <p className="leading-6 mt-3">
-            The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is a transcription of the 1964 recordings,
-            checked against the two Tunis printings (Majmaʿ al-Yamāma, 2010 and 2022).
+            The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is edited by Amadu Kunateh
+            from the Tunis printings of 2010 and 2022 and is being collated with the 1964 recordings.
             {facts.translatedCount > 0 && (
               <> The English translation currently covers Lesson{facts.translatedCount > 1 ? 's' : ''} {facts.translatedFirst}
               {facts.translatedCount > 1 ? `–${facts.translatedLast}` : ''}.</>
@@ -179,16 +179,15 @@ export default async function AboutPage() {
           <div className="p-4 border border-gold/20 rounded-xl bg-gold/4">
             <p className="font-english text-white/80 text-sm leading-7">
               Ibrāhīm Niasse, <em>Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm</em>, comp. Muḥammad b.
-              al-Shaykh ʿAbd Allāh al-Tijānī, 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022). Digital bilingual
-              edition and English translation by Amadu Kunateh, <em>Manṭiq al-Fayḍa</em>
+              al-Shaykh ʿAbd Allāh al-Tijānī, ed. and trans. Amadu Kunateh, <em>Manṭiq al-Fayḍa</em>{' '}
               (niassetafsir.org, 2025–), doi:10.5281/zenodo.22983107. Accessed [date].
             </p>
           </div>
           <p className="leading-6 mt-3 text-white/50 text-xs">
-            The Arabic text is the compiler&rsquo;s edition; the digital edition, its presentation and the
-            English translation are Amadu Kunateh&rsquo;s. Give the date you consulted the site, since the
+            The recorded lessons were compiled in print by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī. The
+            Arabic text on this site is edited, and the English translated, by Amadu Kunateh. Give the date you consulted the site, since the
             edition is updated as lessons are added. For individual passages, give the lesson, volume and
-            page of the printed edition; for passages from other works, the original work, its edition and
+            page of the 2022 printing; for passages from other works, the original work, its edition and
             page. Any passage you save on this site carries its own citation; see{' '}
             <Link href="/saved" className="text-gold/70 hover:text-gold transition-colors">Saved</Link>.
           </p>

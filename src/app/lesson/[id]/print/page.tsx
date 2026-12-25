@@ -5,6 +5,7 @@ import { splitArabicCommentary } from '@/lib/arabicCommentary';
 import { injectFootnoteLinks, injectVerseNumbers } from '@/lib/textInject';
 import verseCitations from '@/data/verseCitations.json';
 import verseCitationStatus from '@/data/verseCitationStatus.json';
+import { citePassage } from '@/lib/cite';
 
 export async function generateStaticParams() {
   const lessons = await getAllLessons();
@@ -37,7 +38,7 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
   const fnCursor = { i: 0 };
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  const citationAr = `Ibrāhīm Niasse, Fī Riyāḍ al-Tafsīr li-l-Qurʾān al-Karīm, comp. Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī, 10 vols. (Tunis: Majmaʿ al-Yamāma, 2022)${volStr ? ', ' + volStr : ''}, ${lesson.englishTitle} (${lesson.verseRange}). Digital ed., ed. Amadu Kunateh. niassetafsir.org. Accessed ${today}.`;
+  const citationAr = citePassage({ lessonId: lesson.id, title: lesson.englishTitle, verseRange: lesson.verseRange, print: volStr ? volStr.replace('Vol.', 'vol.') : undefined, accessed: today });
 
   // NOTE: this page used to render its own <html>/<head>/<body> to get a
   // fully independent, clean document look -- but Next.js's App Router only
