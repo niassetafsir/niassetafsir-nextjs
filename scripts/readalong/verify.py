@@ -26,11 +26,11 @@ def score(pw,ww):
         if w in S or any(Levenshtein.normalized_similarity(w,x)>=0.75 for x in ww): hit+=1
     return hit/len(pw)
 at=json.load(open(f'{R}/src/data/audioTimings.json'))
-def check(L, tr, part):  # part 0 own, 1 next
+def check(L, tr, part):  # part k: the k-th recording after the lesson's own (0 own)
     les=json.load(open(f'{R}/src/data/lessons/{L:02d}.json'))
     paras=[l for l in les['arabicBody'].split('\n') if l.strip() and not (POEM.match(l.strip()) or BASM.match(l.strip()))]
-    st={int(k):v for k,v in at[str(L)]['starts'].items() if (v>=100000)==bool(part)}
-    off=100000 if part else 0
+    st={int(k):v for k,v in at[str(L)]['starts'].items() if int(v//100000)==part}
+    off=100000*part
     lo=min(s for s,_,_ in tr); hi=max(e for _,e,_ in tr)
     rows=[]
     random.seed(L)
