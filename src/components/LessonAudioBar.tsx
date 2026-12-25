@@ -1,25 +1,26 @@
 'use client';
 import { useState, useRef, useMemo, useEffect, type CSSProperties } from 'react';
 
-// Sūrah number → audio URL (from audio_index.json)
-export const AUDIO_MAP: Record<number, { url: string; sura: string }> = {
-  1:  { sura: 'Al-Fātiḥa',  url: 'https://utfs.io/f/THPX9CeGNWHPACdXBreV93UpyHCMSiXGWm2Re56A7EPDQaYq' },
-  2:  { sura: 'Al-Baqara',  url: 'https://utfs.io/f/THPX9CeGNWHP8XTnZi1DwNtXcWkpMe1QlGT5bv4SIjuLdP0J' },
-  3:  { sura: 'Āl ʿImrān',  url: 'https://utfs.io/f/THPX9CeGNWHPrXb9dfIQxpZ8KhVH5LnENzy2ObW1lfseMI0J' },
-  4:  { sura: 'Al-Nisāʾ',   url: 'https://utfs.io/f/THPX9CeGNWHP9aJxlAfu0eHjkMoaC4hwRrJZEbPq257Im1Fi' },
-  5:  { sura: 'Al-Māʾida',  url: 'https://utfs.io/f/THPX9CeGNWHPKDQy3a7PCISGTWrmXiwpyEQtRnuAPY5lcBdb' },
-  6:  { sura: 'Al-Anʿām',   url: 'https://utfs.io/f/THPX9CeGNWHPuOttgKN7bwk98PrHLdeUhZXnAvyqof0c63BC' },
-  7:  { sura: 'Al-Aʿrāf',   url: 'https://utfs.io/f/THPX9CeGNWHPqHd0JyDeBWwAQPZRqHtG2SaJ0XOckK8gbf39' },
-  8:  { sura: 'Al-Anfāl',   url: 'https://utfs.io/f/THPX9CeGNWHPiOmi9d5ahkVHD4egKRxSC1rQdyFuwfXiYAjN' },
-  9:  { sura: 'Al-Tawba',   url: 'https://utfs.io/f/THPX9CeGNWHPkcCunnvbF3V6zmOWPjqeixGRvKXYpcLS5gf9' },
-  10: { sura: 'Yūnus',      url: 'https://utfs.io/f/THPX9CeGNWHPGnKtoYm36D9dWMzsUBoFtCqSnOp1RTAYbfV0' },
-  11: { sura: 'Hūd',        url: 'https://utfs.io/f/THPX9CeGNWHPtbbWoLQZad9F6SCrcz8BnOWVZ4DiU5IMNsvj' },
-  12: { sura: 'Yūsuf',      url: 'https://utfs.io/f/THPX9CeGNWHPcBeuRHLhTriY8VXNf1OJD2LvmKC0qxHsQ96j' },
-  13: { sura: 'Al-Raʿd',    url: 'https://utfs.io/f/THPX9CeGNWHPAe4nKbV93UpyHCMSiXGWm2Re56A7EPDQaYql' },
+// Sūrah number → audio URL. `url` is the noise-reduced copy (same length and timing
+// as the cassette transfer); `original` is the untouched transfer.
+export const AUDIO_MAP: Record<number, { url: string; sura: string; original?: string }> = {
+  1:  { sura: 'Al-Fātiḥa',  url: 'https://utfs.io/f/0fMqDcCMURgcneTSRnL4miPvTrgLktfZwYp3I6sSlGuR75WC', original: 'https://utfs.io/f/THPX9CeGNWHPACdXBreV93UpyHCMSiXGWm2Re56A7EPDQaYq' },
+  2:  { sura: 'Al-Baqara',  url: 'https://utfs.io/f/0fMqDcCMURgcTAUcXXmnWahE3zsJOt6ScZpmU5Q2Hv0e9LDA', original: 'https://utfs.io/f/THPX9CeGNWHP8XTnZi1DwNtXcWkpMe1QlGT5bv4SIjuLdP0J' },
+  3:  { sura: 'Āl ʿImrān',  url: 'https://utfs.io/f/0fMqDcCMURgc5i8uYCmn6rOlbUt8MGTg0RqzXmHviS1ALZfW', original: 'https://utfs.io/f/THPX9CeGNWHPrXb9dfIQxpZ8KhVH5LnENzy2ObW1lfseMI0J' },
+  4:  { sura: 'Al-Nisāʾ',   url: 'https://utfs.io/f/0fMqDcCMURgc0YJWNuCMURgcJVBwo5u8ZjsYmlIOe1GNXCDL', original: 'https://utfs.io/f/THPX9CeGNWHP9aJxlAfu0eHjkMoaC4hwRrJZEbPq257Im1Fi' },
+  5:  { sura: 'Al-Māʾida',  url: 'https://utfs.io/f/0fMqDcCMURgcmv1YpLbpx3yfQo7ZWG8TwAIcYzMrhUKHRjei', original: 'https://utfs.io/f/THPX9CeGNWHPKDQy3a7PCISGTWrmXiwpyEQtRnuAPY5lcBdb' },
+  6:  { sura: 'Al-Anʿām',   url: 'https://utfs.io/f/0fMqDcCMURgcg0rNTdZ5PTRp1LtM4mSX8DbVBKYxzIQWAHFl', original: 'https://utfs.io/f/THPX9CeGNWHPuOttgKN7bwk98PrHLdeUhZXnAvyqof0c63BC' },
+  7:  { sura: 'Al-Aʿrāf',   url: 'https://utfs.io/f/0fMqDcCMURgc1pgnBCRJBjgcRLeTAuEyQlXa6FNqvS1fVm3p', original: 'https://utfs.io/f/THPX9CeGNWHPqHd0JyDeBWwAQPZRqHtG2SaJ0XOckK8gbf39' },
+  8:  { sura: 'Al-Anfāl',   url: 'https://utfs.io/f/0fMqDcCMURgc1QxXFJBjgcRLeTAuEyQlXa6FNqvS1fVm3psb', original: 'https://utfs.io/f/THPX9CeGNWHPiOmi9d5ahkVHD4egKRxSC1rQdyFuwfXiYAjN' },
+  9:  { sura: 'Al-Tawba',   url: 'https://utfs.io/f/0fMqDcCMURgc1knEZPJBjgcRLeTAuEyQlXa6FNqvS1fVm3ps', original: 'https://utfs.io/f/THPX9CeGNWHPkcCunnvbF3V6zmOWPjqeixGRvKXYpcLS5gf9' },
+  10: { sura: 'Yūnus',      url: 'https://utfs.io/f/0fMqDcCMURgc1iO8B8JBjgcRLeTAuEyQlXa6FNqvS1fVm3ps', original: 'https://utfs.io/f/THPX9CeGNWHPGnKtoYm36D9dWMzsUBoFtCqSnOp1RTAYbfV0' },
+  11: { sura: 'Hūd',        url: 'https://utfs.io/f/0fMqDcCMURgcIlKBwGznbC2Zwg4eh5Bcm3DtNPr7J09IXyRE', original: 'https://utfs.io/f/THPX9CeGNWHPtbbWoLQZad9F6SCrcz8BnOWVZ4DiU5IMNsvj' },
+  12: { sura: 'Yūsuf',      url: 'https://utfs.io/f/0fMqDcCMURgc9nD4Esx0HZAigBlp6tMyqcKnbLPveom4OwsS', original: 'https://utfs.io/f/THPX9CeGNWHPcBeuRHLhTriY8VXNf1OJD2LvmKC0qxHsQ96j' },
+  13: { sura: 'Al-Raʿd',    url: 'https://utfs.io/f/0fMqDcCMURgcIdnXY9mznbC2Zwg4eh5Bcm3DtNPr7J09IXyR', original: 'https://utfs.io/f/THPX9CeGNWHPAe4nKbV93UpyHCMSiXGWm2Re56A7EPDQaYql' },
   14: { sura: 'Ibrāhīm',    url: 'https://utfs.io/f/THPX9CeGNWHPMLjQtT3vMIg7Ta2DO0P8jlkWoxJs4RVQzfeb' },
-  15: { sura: 'Al-Ḥijr',    url: 'https://utfs.io/f/THPX9CeGNWHPlbVYS9X65sEDXxTQyridmz7KS8p1ONkUVYRv' },
-  16: { sura: 'Al-Naḥl',    url: 'https://utfs.io/f/THPX9CeGNWHPZDZ66oJu6BrCvZKh4UxkqDIlo8nJbfiR2Qaz' },
-  17: { sura: 'Al-Isrāʾ',   url: 'https://utfs.io/f/THPX9CeGNWHPqaQUlzDeBWwAQPZRqHtG2SaJ0XOckK8gbf39' },
+  15: { sura: 'Al-Ḥijr',    url: 'https://utfs.io/f/0fMqDcCMURgcjAKo3tpwQdXRCK1ncahLYVlPmOyIbF5g6M4v', original: 'https://utfs.io/f/THPX9CeGNWHPlbVYS9X65sEDXxTQyridmz7KS8p1ONkUVYRv' },
+  16: { sura: 'Al-Naḥl',    url: 'https://utfs.io/f/0fMqDcCMURgca18O2RXsg5cEwzfqZnGCtdK8IDHQSUyB9LxR', original: 'https://utfs.io/f/THPX9CeGNWHPZDZ66oJu6BrCvZKh4UxkqDIlo8nJbfiR2Qaz' },
+  17: { sura: 'Al-Isrāʾ',   url: 'https://utfs.io/f/0fMqDcCMURgcWHmXuij4NMVvZ6wCqy2QbircseO8gd0aGEun', original: 'https://utfs.io/f/THPX9CeGNWHPqaQUlzDeBWwAQPZRqHtG2SaJ0XOckK8gbf39' },
   18: { sura: 'Al-Kahf',    url: 'https://utfs.io/f/THPX9CeGNWHPaU0ngjllkbgIHAdeWKjZNOi1rscqXhGwx6BE' },
 };
 
