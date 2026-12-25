@@ -48,6 +48,7 @@ const INTERVENTION_LABEL: Record<string, string> = {
   source: 'Source identified',
   divergence: 'Divergence',
   context: 'Context',
+  text: 'The recording and the print',
   terminology: 'Terminology',
 };
 
@@ -86,7 +87,22 @@ export default function LessonCitations({ lessonId }: { lessonId: number }) {
 
   return (
     <div className="p-3" dir="ltr">
-
+      {editor.length > 0 && (
+        <section className="mb-5">
+          <p className="font-english text-xs mb-3" style={{ color: 'rgba(255,255,255,0.6)' }}>
+            Editor&rsquo;s note{editor.length !== 1 ? 's' : ''}, {EDITOR}
+          </p>
+          <div className="space-y-2">
+            {editor.map(n => (
+              <div key={n.id} className="border border-gold/30 rounded-lg p-2.5">
+                <p className="font-english text-[12px] font-semibold text-gold mb-1">¶{n.paraIndex + 1} · {INTERVENTION_LABEL[n.intervention]}</p>
+                <p className="font-english text-[13px] leading-6" style={{ color: 'rgba(255,255,255,0.8)' }}>{n.en}</p>
+                {n.ar && <p className="font-arabic text-[14px] leading-7 mt-2" dir="rtl" lang="ar" style={{ color: 'rgba(255,255,255,0.8)' }}>{n.ar}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {compiler.length > 0 && (
         <section>

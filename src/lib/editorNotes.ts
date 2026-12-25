@@ -64,6 +64,7 @@ export type Intervention =
   | 'source'        // an unattributed borrowing or allusion identified
   | 'divergence'    // he departs from a position usually taken here
   | 'context'       // occasion, audience, or setting of the session
+  | 'text'          // where the recording and the printed text differ
   | 'terminology';  // a term used in a sense a reader would otherwise miss
 
 export interface EditorNote {
