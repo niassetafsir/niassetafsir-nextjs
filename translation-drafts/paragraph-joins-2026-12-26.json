@@ -1,0 +1,43 @@
+{
+ "_note": "26 Dec 2026: paragraphs removed from the read-along paragraph count (blank, poem and basmala lines left out) by scripts/join-split-fragments.py. Each listed paragraph was joined to the one before it, or dropped (L28 ¶35 '.', L56 ¶34/¶41 running head الختم, whose following paragraph was then joined on). An English draft keyed to the old count maps old ¶p to new ¶(p - number of listed indices below p); a listed ¶ now lives inside the paragraph before it. Lessons 12 and 17 were not changed.",
+ "removed": {
+  "2": [
+   2
+  ],
+  "6": [
+   27
+  ],
+  "8": [
+   14
+  ],
+  "19": [
+   5
+  ],
+  "27": [
+   61
+  ],
+  "28": [
+   35
+  ],
+  "45": [
+   7
+  ],
+  "47": [
+   38
+  ],
+  "50": [
+   25,
+   26
+  ],
+  "51": [
+   28,
+   70
+  ],
+  "56": [
+   34,
+   35,
+   41,
+   42
+  ]
+ }
+}

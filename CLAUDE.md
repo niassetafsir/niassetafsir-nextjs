@@ -1063,7 +1063,7 @@ then `clean-stray-delimiters.py` (30 empty `()`, 6 `*`/`}` that close an open `(
 `join-split-fragments.py` rejoined 11 words the import put on lines of their own and
 dropped 2 running heads (الختم, L56) and a lone `.`, re-keying the read-along word data
 and audio starts in the same step; `verseIndexLocated.json` and `APPARATUS_PARAS` were
-re-keyed by hand (`/tmp/removed.json` held the map). **Lessons 12 and 17 keep their
+re-keyed by hand; the map is kept in `translation-drafts/paragraph-joins-2026-12-26.json` — **the English drafts 19–56 in Drive are keyed to the old count: re-key them with it before publishing**. **Lessons 12 and 17 keep their
 splits**: their English pairs a paragraph with each fragment. After any of these, run
 the citation pipeline, `build-bilingual-alignment.js --write` and `quran_roots.py`.
 
