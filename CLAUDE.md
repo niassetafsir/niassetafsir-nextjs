@@ -1045,3 +1045,9 @@ root is filed by two letters (ربب under `rb`), and a short cross-reference di
 ("qwE qwf qwl qwm qwY: see …") can name a root that has its own entry — the longest div
 wins. No analyser guess is shown; `rootgloss_checked.json` (empty) would override Lane
 if AK ever checks a sense, and `rootgloss_draft.json` and the review Sheet are superseded.
+
+**Card layout, simplified 26 December (AK: "too many dictionaries?").** The card shows
+the word, a grey line with base form and part of speech, Meaning, Root with Lane's
+one-line sense, then ONE closed "Dictionaries" fold holding Lane / al-Mufradāt / Lisān
+as tabs (each entry fetched only when its tab is shown) and the Hans Wehr link. The
+note is behind an ⓘ button. Buttons: Play from this word, Close. Keep it that lean.

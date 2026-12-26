@@ -74,30 +74,26 @@ let rootMap: Promise<Record<string, [string | null, string | null]>> | null = nu
 const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
 // One dictionary, folded shut: nothing is downloaded until the reader opens it.
-function Entry({ title, load, open, en }: { title: string; load: () => Promise<string | null>; open?: boolean; en?: boolean }) {
+// One dictionary's entry, loaded when its tab is first shown.
+function Panel({ load, en }: { load: () => Promise<string | null>; en?: boolean }) {
   const [text, setText] = useState<string | null | undefined>(undefined);
   const [all, setAll] = useState(false);
-  const onToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
-    if ((e.currentTarget as HTMLDetailsElement).open && text === undefined) load().then(t => setText(t)).catch(() => setText(null));
-  };
+  useEffect(() => { let live = true; load().then(t => live && setText(t)).catch(() => live && setText(null)); return () => { live = false; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const long = !!text && text.length > 420;
+  if (text === undefined) return <p className="ra-lex-wait">Loading…</p>;
+  if (text === null) return <p className="ra-lex-wait">No entry for this root.</p>;
   return (
-    <details className="ra-lex" onToggle={onToggle} open={open || undefined}>
-      <summary>{title}</summary>
-      {text === undefined ? <p className="ra-lex-wait">Loading…</p>
-        : text === null ? <p className="ra-lex-wait">No entry for this root.</p>
-        : <>
-            <p dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'} className={en ? 'ra-lex-en' : undefined}>{(all || !long ? text : text.slice(0, text.lastIndexOf(' ', 420)) + ' …').split(/\[\[|\]\]/).map((x, i) => (i % 2 ? <span key={i} className="ra-lex-note">[{x}]</span> : x))}</p>
-            {long && <button type="button" onClick={() => setAll(o => !o)}>{all ? 'Less' : 'Read the whole entry'}</button>}
-          </>}
-    </details>
+    <>
+      <p dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'} className={en ? 'ra-lex-en' : undefined}>{(all || !long ? text : text.slice(0, text.lastIndexOf(' ', 420)) + ' …').split(/\[\[|\]\]/).map((x, i) => (i % 2 ? <span key={i} className="ra-lex-note">[{x}]</span> : x))}</p>
+      {long && <button type="button" onClick={() => setAll(o => !o)}>{all ? 'Less' : 'Read the whole entry'}</button>}
+    </>
   );
 }
 
 const realRoot = (root: string, lemma: string, fixed?: Fixed | null) =>
   fixed ? Promise.resolve([fixed[0], fixed[1]] as [string | null, string | null]) : (rootMap ||= getJSON('/data/rootmap.json').then(j => j || {})).then(m => (m[`${root}|${lemma}`] || m[root] || [null, null]) as [string | null, string | null]);
 
-function Lexicons({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: string; fixed?: Fixed | null }) {
+function Lexicons({ root, lemma, pos, fixed, bw }: { root: string; lemma: string; pos: string; fixed?: Fixed | null; bw: string }) {
   if (!fixed && (!root || NO_ROOT_ENTRY.has(pos))) return null;
   const muf = async () => {
     const [lx] = await realRoot(root, lemma, fixed); if (!lx) return null;
@@ -115,12 +111,35 @@ function Lexicons({ root, lemma, pos, fixed }: { root: string; lemma: string; po
     const b = await getJSON(`/data/lane/${k}.json`); if (!b?.text) return null;
     return b.text + (b.full > b.text.length ? ' … (the entry continues in Lane’s Lexicon)' : '');
   };
+  const tabs = [
+    { name: 'Lane', title: 'Lane, Arabic-English Lexicon', load: lane, en: true },
+    { name: 'al-Mufradāt', title: 'al-Rāghib, al-Mufradāt fī gharīb al-Qurʾān', load: muf },
+    { name: 'Lisān al-ʿArab', title: 'Ibn Manẓūr, Lisān al-ʿArab', load: lis },
+  ];
+  return <Dictionaries key={`${root}|${lemma}|${fixed?.[0]}`} tabs={tabs} open={!!fixed?.[2]} bw={bw} />;
+}
+
+// All three dictionaries behind one fold, one tab each; an entry downloads only when its tab is opened.
+function Dictionaries({ tabs, open, bw }: { tabs: { name: string; title: string; load: () => Promise<string | null>; en?: boolean }[]; open: boolean; bw: string }) {
+  const [isOpen, setOpen] = useState(open);
+  const [i, setI] = useState(0);
   return (
-    <div className="ra-lexs" key={`${root}|${lemma}|${fixed?.[0]}`}>
-      <Entry title="Lane, Arabic-English Lexicon" load={lane} open={!!fixed?.[2]} en />
-      <Entry title="al-Rāghib, al-Mufradāt" load={muf} />
-      <Entry title="Ibn Manẓūr, Lisān al-ʿArab" load={lis} />
-    </div>
+    <details className="ra-lex ra-dicts" open={open || undefined} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary>Dictionaries</summary>
+      {isOpen && (
+        <>
+          <div className="ra-tabs" role="tablist">
+            {tabs.map((t, k) => (
+              <button key={t.name} type="button" role="tab" aria-selected={k === i} title={t.title} onClick={() => setI(k)}>{t.name}</button>
+            ))}
+          </div>
+          <div role="tabpanel" aria-label={tabs[i].title}>
+            <Panel key={i} load={tabs[i].load} en={tabs[i].en} />
+          </div>
+          {bw && <a className="ra-dict-ext" href={`http://ejtaal.net/aa/#bwq=${encodeURIComponent(bw)}`} target="_blank" rel="noopener noreferrer">Hans Wehr and Lane’s scanned pages ↗</a>}
+        </>
+      )}
+    </details>
   );
 }
 
@@ -143,6 +162,7 @@ function Root({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: s
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
   const [data, setData] = useState<Data | null>(null);
   const [card, setCard] = useState<{ word: string; v: [string, string, string, string] | null; t: number | null; q: Fixed | null } | null>(null);
+  const [about, setAbout] = useState(false);
   const picked = useRef<HTMLElement | null>(null);
   const listen = useRef(onListen);
   listen.current = onListen;
@@ -235,34 +255,25 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
   const [lemma, root, pos, gloss] = card.v || ['', '', '', ''];
   return (
     <div className="ra-card" role="dialog" aria-label="Word" dir="ltr">
-      <div className="ra-card-ar" dir="rtl" lang="ar">{card.word}</div>
+      <div className="ra-card-head">
+        <div className="ra-card-ar" dir="rtl" lang="ar">{card.word}</div>
+        <button type="button" className="ra-card-info" aria-label="About these meanings" aria-expanded={about} onClick={() => setAbout(o => !o)}>ⓘ</button>
+      </div>
+      {(lemma || pos) && <div className="ra-card-base"><span dir="rtl" lang="ar">{lemma}</span>{lemma && pos ? ' · ' : ''}{pos}</div>}
+      {about && <p className="ra-card-about">The meaning is an automatic reading of this word and can miss its sense here. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand. The line under the root is Lane’s opening sense, often the root’s first, physical one; the Qurʾānic senses come later in his entry, under Dictionaries.</p>}
       <dl>
-        <dt>Meaning</dt><dd className="ra-card-gl">{card.q?.[2] ? <em>In this āya the word is from another root than the automatic reading gave; Lane below gives its senses.</em> : glossEnglish(gloss, pos, card.word) || '—'}</dd>
+        <dt>Meaning</dt><dd className="ra-card-gl">{card.q?.[2] ? <em>In this āya the word is from another root than the automatic reading gave; see Lane under Dictionaries.</em> : glossEnglish(gloss, pos, card.word) || '—'}</dd>
         <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem"><Root root={root} lemma={lemma} pos={pos} fixed={card.q} />{card.q && <small className="ra-card-src" dir="ltr"> Qurʾānic Arabic Corpus</small>}</dd>
       </dl>
-      <details className="ra-lex">
-        <summary>Base form and part of speech</summary>
-        <dl>
-          <dt>Base form</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{lemma || '—'}</dd>
-          <dt>Part of speech</dt><dd>{pos || '—'}</dd>
-        </dl>
-      </details>
-      <Lexicons root={root} lemma={lemma} pos={pos} fixed={card.q} />
+      <Lexicons root={root} lemma={lemma} pos={pos} fixed={card.q} bw={rootBW(card.q?.[0] || root)} />
       <div className="ra-card-row">
         {card.t !== null && (
           <button type="button" onClick={() => { const t = card.t as number; close(); window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: Math.max(0, t - 0.3) })); }}>
             ▶ Play from this word
           </button>
         )}
-        {rootBW(card.q?.[0] || root) && (
-          <a href={`http://ejtaal.net/aa/#bwq=${encodeURIComponent(rootBW(card.q?.[0] || root))}`} target="_blank" rel="noopener noreferrer">Hans Wehr · Lane ↗</a>
-        )}
         <button type="button" onClick={close}>Close</button>
       </div>
-      <details className="ra-lex ra-lex-about">
-        <summary>About these meanings</summary>
-        <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand; elsewhere it is the analyser’s, matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. The English under the root is the opening sense of Lane’s Arabic-English Lexicon, often the root’s first, physical sense; open “Lane” for the whole entry, where the Qurʾānic senses follow. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
-      </details>
     </div>
   );
 }

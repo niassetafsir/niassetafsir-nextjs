@@ -2575,3 +2575,14 @@ html body .open-at select, html body .folio-opento-text select { min-height: 44p
 .ra-card-src { font-size: .7rem; opacity: .6; margin-inline-start: .5em; font-family: inherit; }
 .ra-card-sense { display: block; font-size: .9rem; opacity: .8; margin-top: .15em; font-family: inherit; text-align: start; }
 .ra-lex p.ra-lex-en { font-family: inherit; font-size: 15px; line-height: 1.6; text-align: start; white-space: pre-line; }
+.ra-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.ra-card-head .ra-card-ar { flex: 1; }
+.ra-card-info { background: none; border: 0; font-size: 1.05rem; opacity: .55; cursor: pointer; padding: .2rem .3rem; line-height: 1; }
+.ra-card-info[aria-expanded="true"] { opacity: 1; }
+.ra-card-base { font-size: .85rem; opacity: .65; margin: -.2rem 0 .4rem; text-align: end; }
+.ra-card-base span { font-family: var(--font-arabic, Amiri, serif); font-size: 1rem; }
+.ra-card-about { font-size: .8rem; line-height: 1.5; opacity: .8; margin: 0 0 .6rem; }
+.ra-tabs { display: flex; gap: .35rem; margin: .5rem 0 .2rem; flex-wrap: wrap; }
+.ra-tabs button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; border: 1px solid currentColor; background: none; opacity: .6; cursor: pointer; }
+.ra-tabs button[aria-selected="true"] { opacity: 1; background: rgba(140, 100, 40, .12); }
+.ra-dict-ext { display: inline-block; font-size: .8rem; margin-top: .4rem; opacity: .75; }
