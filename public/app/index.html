@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manṭiq al-Fayḍa</title>
+<title>Manṭiq al-Fayḍa: Tafsīr of Shaykh Ibrāhīm Niasse in his own voice</title>
+<meta name="description" content="Listen to Shaykh Ibrāhīm Niasse (Baye Niass) explain the Qurʾān in his recorded tafsīr of 1964, with the Arabic, English translation and transliteration in step with his voice. Tafsir audio, offline, free.">
+<link rel="canonical" href="https://niassetafsir.org/app">
+<meta property="og:type" content="website"><meta property="og:url" content="https://niassetafsir.org/app">
+<meta property="og:title" content="Manṭiq al-Fayḍa: Tafsīr of Shaykh Ibrāhīm Niasse in his own voice"><meta property="og:description" content="Listen to Shaykh Ibrāhīm Niasse (Baye Niass) explain the Qurʾān in his recorded tafsīr of 1964, with the Arabic, English translation and transliteration in step with his voice. Tafsir audio, offline, free.">
+<meta property="og:image" content="https://niassetafsir.org/app/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Manṭiq al-Fayḍa","alternateName":["Tafsir Cheikh Ibrahima Niass","تفسير الشيخ إبراهيم إنياس","Baye Niass Tafsir","Fī Riyāḍ al-Tafsīr audio"],"url":"https://niassetafsir.org/app","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en","fr"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0"},"description":"Listen to Shaykh Ibrāhīm Niasse (Baye Niass) explain the Qurʾān in his recorded tafsīr of 1964, with the Arabic, English translation and transliteration in step with his voice. Tafsir audio, offline, free.","author":{"@type":"Person","name":"Amadu Kunateh"},"about":{"@type":"Person","name":"Ibrāhīm Niasse","alternateName":["Baye Niass","Cheikh Ibrahima Niass","الشيخ إبراهيم إنياس"]}}</script>
 <meta name="claude:search" content="A listening and reading app for the recorded Qurʾān commentary of a West African scholar: play the 1964 Arabic recordings while the Arabic lights up word by word, read the English beside it, save passages with notes, and find any verse by number, sūra name or Arabic words. English and French interface. Set like a fine bound book: indigo cloth with a gold star lattice, cream framed pages, maroon verse quotations.">
 <link rel="stylesheet" href="/app/fonts.css">
 <style>
@@ -48,6 +55,8 @@ html.night .ri .ar,html.night .res{color:var(--ink)}
 <meta name="apple-mobile-web-app-title" content="Manṭiq al-Fayḍa">
 </head>
 <body>
+<noscript><h1>Manṭiq al-Fayḍa: the tafsīr of Shaykh Ibrāhīm Niasse in his own voice</h1><p>Shaykh Ibrāhīm Niasse (Baye Niass) explains the Qurʾān in recordings made in 1964: al-Fātiḥa, al-Baqara and Āl ʿImrān. This app plays his voice with the Arabic text, an English translation and a transliteration. منطق الفيضة: تفسير الشيخ إبراهيم إنياس بصوته. Tafsir du Coran de Cheikh Ibrahima Niass, de sa propre voix.</p></noscript>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="star8" viewBox="-10 -10 20 20"><g fill="none" stroke-linecap="round" stroke-width="2.3"><path d="M-9 -4.5c3-3 6-3 9 0s6 3 9 0" stroke="#C8912E"/><path d="M-9 .5c3-3 6-3 9 0s6 3 9 0" stroke="#B8492A"/><path d="M-9 5.5c3-3 6-3 9 0s6 3 9 0" stroke="#EDE0C4"/></g></symbol>
   <symbol id="dots3" viewBox="0 0 30 26"><circle cx="15" cy="6" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/><circle cx="7" cy="19" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/><circle cx="23" cy="19" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/></symbol>
@@ -300,7 +309,7 @@ const setNight=on=>{document.documentElement.classList.toggle('night',on);$('nig
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
 en:{contents:'Contents',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
- sub:"Volume One, in Shaykh Ibrāhīm's own voice",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
+ sub:"Tafsīr · Volume One, in Shaykh Ibrāhīm's own voice",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
  versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
@@ -315,7 +324,7 @@ en:{contents:'Contents',search:'Find a verse: 2:255, Baqara 30, or Arabic',findv
  save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
  about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
 fr:{contents:'Sommaire',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'English',
- sub:"Volume un, de la voix même du Shaykh Ibrāhīm",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
+ sub:"Tafsīr · Volume un, de la voix même du Shaykh Ibrāhīm",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
  versesin:n=>`Versets de cette leçon · ${n}`,noar:"Le texte arabe de cette leçon paraîtra ici une fois vérifié sur l'enregistrement.",
@@ -360,7 +369,7 @@ function home(){
     <div class="chq"><div class="pan">
       <svg class="d"><use href="#dots3"/></svg>
       <div class="alk">منطق الفيضة</div>
-      <div class="am">للشيخ إبراهيم إنياس</div>
+      <div class="am">تفسير الشيخ إبراهيم إنياس</div>
       <svg class="flood" viewBox="0 0 240 34" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M4 10c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#C8912E" stroke-width="2.4"/><path d="M4 19c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#B8492A" stroke-width="2.4"/><path d="M4 28c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#EDE0C4" stroke-width="1.8"/></g></svg>
       <div class="en">MANṬIQ AL-FAYḌA</div>
       <div class="sub">${t('sub')}</div>

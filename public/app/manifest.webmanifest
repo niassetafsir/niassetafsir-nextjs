@@ -1,7 +1,7 @@
 {
  "name": "Manṭiq al-Fayḍa",
  "short_name": "Manṭiq al-Fayḍa",
- "description": "Shaykh Ibrāhīm Niasse on the Qurʾān, in his own recorded voice, in Arabic and English.",
+ "description": "The tafsīr of Shaykh Ibrāhīm Niasse in his own recorded voice, with the Arabic, English and transliteration.",
  "start_url": "/app",
  "scope": "/app",
  "display": "standalone",
@@ -24,5 +24,9 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "categories": [
+  "education",
+  "books"
  ]
 }

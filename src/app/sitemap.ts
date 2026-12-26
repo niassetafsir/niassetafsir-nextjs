@@ -35,6 +35,7 @@ const STATIC_ROUTES = [
   '/topics/ruh',
   '/topics/qalb',
   '/topics/marifa',
+  '/app',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
