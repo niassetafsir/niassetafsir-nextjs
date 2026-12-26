@@ -93,11 +93,30 @@ HOUSE = [
     (r'\bgnostics?\b', 'recognizer'),
 ]
 ROOT_HOUSE = {'ع ب د': [(r'\bservants\b', 'slaves'), (r'\bservant\b', 'slave')],
-              'ظ ه ر': [(r'\bmanifest(ed|s|ing)?\b', lambda m: 'show' + {'ed': 'ed', 's': 's', 'ing': 'ing', None: ''}[m.group(1)])]}
+              # tajallī: جلا الأمر كشفه وأظهره، وقد انجلى وتجلّى (Lisān) — it appears, uncovered
+              'ج ل ء': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')],
+              'ج ل و': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')]}
+def zhr(lem, gl):
+    # iẓhār (أظهر) is "show"; ẓahara and ẓāhir are "appear" / "apparent"
+    if lem.startswith('أَظْهَر') or lem.startswith('أظهر'):
+        gl = re.sub(r'\bmanifest(ed|s|ing)?\b', lambda m: 'show' + (m.group(1) or ''), gl)
+        return re.sub(r'\bbe show\b', 'be shown', gl)
+    gl = re.sub(r'\bbe manifest\b', 'appear', gl)
+    gl = re.sub(r',?\s*\bshow\b(?=,|$| \+)', '', gl)       # undo an earlier show on ẓāhir
+    return re.sub(r'\bmanifest\b', 'apparent', gl)
+def dedupe(gl):
+    out = []
+    for part in gl.split(' + '):
+        seen = []
+        for x in [y.strip() for y in part.split(',')]:
+            if x and x not in seen: seen.append(x)
+        out.append(', '.join(seen))
+    return ' + '.join(out)
 def house(v):
     lem, root, pos, gl = v
     for a, b in HOUSE + ROOT_HOUSE.get(root, []): gl = re.sub(a, b, gl)
-    return [lem, root, pos, gl]
+    if root == 'ظ ه ر': gl = zhr(lem, gl)
+    return [lem, root, pos, dedupe(gl)]
 
 for L in range(1, 57):
     f = f'{R}/public/readalong/{L}.json'; d = json.load(open(f))
