@@ -2469,6 +2469,9 @@ html mark.search-mark { background: none !important; color: var(--f-red) !import
 .ra-lex { border-top: 1px solid rgba(138,109,31,.25); padding: 8px 0 4px; }
 .ra-lex summary { cursor: pointer; font-size: 14px; color: #8a6d1f; }
 .ra-lex p { font-family: var(--font-arabic, Amiri, serif); font-size: 18px; line-height: 1.75; text-align: justify; margin: 6px 0 4px; }
+.ra-lex-wait { font-size: 14px; opacity: .7; margin: 6px 0; }
+.ra-lex dl { margin: 6px 0 2px; }
+.ra-lex-about small { margin-top: 4px; }
 .ra-lex-note { font-size: 15px; opacity: .7; }
 .ra-lex button { color: #8a6d1f; background: none; border: 0; padding: 0; font-size: 14px; text-decoration: underline; cursor: pointer; min-height: 32px; }
 .ra-card-row a { display: inline-flex; align-items: center; color: #8a6d1f; border: 1px solid rgba(138,109,31,.4); border-radius: 22px; min-height: 44px; padding: 0 14px; font-size: 15px; text-decoration: none; }

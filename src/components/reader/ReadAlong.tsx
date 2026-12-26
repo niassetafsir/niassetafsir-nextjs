@@ -68,39 +68,60 @@ const NO_ROOT_ENTRY = new Set(['preposition', 'conjunction', 'pronoun', 'demonst
 let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
 const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
-function Entry({ title, text }: { title: string; text: string }) {
-  const [open, setOpen] = useState(false);
-  const long = text.length > 420;
+// One dictionary, folded shut: nothing is downloaded until the reader opens it.
+function Entry({ title, load }: { title: string; load: () => Promise<string | null> }) {
+  const [text, setText] = useState<string | null | undefined>(undefined);
+  const [all, setAll] = useState(false);
+  const onToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
+    if ((e.currentTarget as HTMLDetailsElement).open && text === undefined) load().then(t => setText(t)).catch(() => setText(null));
+  };
+  const long = !!text && text.length > 420;
   return (
-    <details className="ra-lex" open>
+    <details className="ra-lex" onToggle={onToggle}>
       <summary>{title}</summary>
-      <p dir="rtl" lang="ar">{(open || !long ? text : text.slice(0, text.lastIndexOf(' ', 420)) + ' …').split(/\[\[|\]\]/).map((x, i) => (i % 2 ? <span key={i} className="ra-lex-note">[{x}]</span> : x))}</p>
-      {long && <button type="button" onClick={() => setOpen(o => !o)}>{open ? 'Less' : 'Read the whole entry'}</button>}
+      {text === undefined ? <p className="ra-lex-wait">Loading…</p>
+        : text === null ? <p className="ra-lex-wait">No entry for this root.</p>
+        : <>
+            <p dir="rtl" lang="ar">{(all || !long ? text : text.slice(0, text.lastIndexOf(' ', 420)) + ' …').split(/\[\[|\]\]/).map((x, i) => (i % 2 ? <span key={i} className="ra-lex-note">[{x}]</span> : x))}</p>
+            {long && <button type="button" onClick={() => setAll(o => !o)}>{all ? 'Less' : 'Read the whole entry'}</button>}
+          </>}
     </details>
   );
 }
 
+const realRoot = (root: string, lemma: string) =>
+  (rootMap ||= getJSON('/data/rootmap.json').then(j => j || {})).then(m => (m[`${root}|${lemma}`] || m[root] || [null, null]) as [string | null, string | null]);
+
 function Lexicons({ root, lemma, pos }: { root: string; lemma: string; pos: string }) {
-  const [got, setGot] = useState<{ root: string; muf: string | null; lis: string | null; cut: boolean } | null>(null);
-  useEffect(() => {
-    let live = true; setGot(null);
-    if (!root || NO_ROOT_ENTRY.has(pos)) return;
-    rootMap ||= getJSON('/data/rootmap.json').then(j => j || {});
-    rootMap.then(async m => {
-      const [lx, ls] = m[`${root}|${lemma}`] || m[root] || [null, null];
-      if (!lx && !ls) return;
-      const [a, b] = await Promise.all([lx ? getJSON(`/data/lex/${lx}.json`) : null, ls ? getJSON(`/data/lisan/${ls}.json`) : null]);
-      if (live) setGot({ root: lx || ls || '', muf: a?.mufradat?.gloss || null, lis: b?.text || null, cut: !!b && b.full > b.text.length });
-    });
-    return () => { live = false; };
-  }, [root, lemma, pos]);
-  if (!got || (!got.muf && !got.lis)) return null;
+  if (!root || NO_ROOT_ENTRY.has(pos)) return null;
+  const muf = async () => {
+    const [lx] = await realRoot(root, lemma); if (!lx) return null;
+    const g: string | undefined = (await getJSON(`/data/lex/${lx}.json`))?.mufradat?.gloss;
+    if (!g) return null;
+    return /[.،؛:\]﴾»)]\s*$/.test(g) ? g : g.replace(/\s*\S*$/, '') + ' … (opening of the entry)';
+  };
+  const lis = async () => {
+    const [, ls] = await realRoot(root, lemma); if (!ls) return null;
+    const b = await getJSON(`/data/lisan/${ls}.json`); if (!b?.text) return null;
+    return b.text + (b.full > b.text.length ? ' … (the entry continues in the full Lisān)' : '');
+  };
   return (
-    <div className="ra-lexs">
-      {got.muf && <Entry title={`al-Rāghib, al-Mufradāt · ${got.root}`} text={/[.،؛:\]﴾»)]\s*$/.test(got.muf) ? got.muf : got.muf.replace(/\s*\S*$/, '') + ' … (opening of the entry)'} />}
-      {got.lis && <Entry title={`Ibn Manẓūr, Lisān al-ʿArab · ${got.root}`} text={got.lis + (got.cut ? ' … (the entry continues in the full Lisān)' : '')} />}
+    <div className="ra-lexs" key={`${root}|${lemma}`}>
+      <Entry title="al-Rāghib, al-Mufradāt" load={muf} />
+      <Entry title="Ibn Manẓūr, Lisān al-ʿArab" load={lis} />
     </div>
   );
+}
+
+// The root as the lexicons file it (ق و ل, not the analyser's ق ء ل).
+function Root({ root, lemma, pos }: { root: string; lemma: string; pos: string }) {
+  const [r, setR] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true; setR(null);
+    if (root && !NO_ROOT_ENTRY.has(pos)) realRoot(root, lemma).then(([lx, ls]) => { const k = lx || ls; if (live && k) setR(Array.from(k).join(' ')); });
+    return () => { live = false; };
+  }, [root, lemma, pos]);
+  return <>{r || root || '—'}</>;
 }
 
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
@@ -198,11 +219,16 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
     <div className="ra-card" role="dialog" aria-label="Word" dir="ltr">
       <div className="ra-card-ar" dir="rtl" lang="ar">{card.word}</div>
       <dl>
-        <dt>Meaning</dt><dd className="ra-card-gl">{gloss || '—'}</dd>
-        <dt>Base form</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{lemma || '—'}</dd>
-        <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{root || '—'}</dd>
-        <dt>Part of speech</dt><dd>{pos || '—'}</dd>
+        <dt>Meaning</dt><dd className="ra-card-gl">{gloss.replace(/\s*<[^>]*>/g, '').trim() || '—'}</dd>
+        <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem"><Root root={root} lemma={lemma} pos={pos} /></dd>
       </dl>
+      <details className="ra-lex">
+        <summary>Base form and part of speech</summary>
+        <dl>
+          <dt>Base form</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{lemma || '—'}</dd>
+          <dt>Part of speech</dt><dd>{pos || '—'}</dd>
+        </dl>
+      </details>
       <Lexicons root={root} lemma={lemma} pos={pos} />
       <div className="ra-card-row">
         {card.t !== null && (
@@ -215,7 +241,10 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
         )}
         <button type="button" onClick={close}>Close</button>
       </div>
-      <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context; the root is matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
+      <details className="ra-lex ra-lex-about">
+        <summary>About these meanings</summary>
+        <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context; the root is matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
+      </details>
     </div>
   );
 }
