@@ -1014,3 +1014,20 @@ Measured on 26 December: 99% of content words in every lesson have an entry, and
 672 words sampled in the browser across all 56 lessons each opened one. The
 analyser's English gloss is still automatic and can miss the sense (فظهر given as
 "noon"); the card says so.
+
+### Quoted āyāt take the corpus root; meanings read as English — 26 December
+
+`scripts/readalong/quran_roots.py` writes `"q"` into each `public/readalong/<id>.json`:
+for every citation `verseCitations.json` places, the span's words are lined up with
+the āya's words (unvowelled, letter-for-letter), and each word that agrees gets the
+Quranic Arabic Corpus root from `verseRoots.json`. 29,791 words in all 56 lessons.
+In 4,428 of them the corpus root differs from the analyser's — the analyser read
+another word (هَبّ for وَهَبَ, رِجِيم as "diet") — so those carry a flag, and the card
+says the automatic meaning is not this word's and opens al-Mufradāt instead.
+**Run it last**, after `build_readalong.py`, `fix_glosses.py`, `build_rootmap.py` or
+`build-verse-citations.js`.
+
+`src/lib/glossEnglish.ts` rewrites the analyser's "said + he, it" as "he said",
+"lord, master + our" as "our lord, master", "with + it, him" as "with him", and "say +
+you" as "say!" where the word has no -ta. It only reorders the pieces and picks one
+pronoun reading; it adds no sense the analyser did not give.

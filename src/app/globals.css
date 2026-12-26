@@ -2572,3 +2572,4 @@ html body .open-at select, html body .folio-opento-text select { min-height: 44p
   .folio-opento-text .oa-text { display: none; }
   html body .folio-opento-text { display: grid; grid-template-columns: 1fr 5.2em; gap: 8px; }
 }
+.ra-card-src { font-size: .7rem; opacity: .6; margin-inline-start: .5em; font-family: inherit; }
