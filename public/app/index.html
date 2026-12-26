@@ -48,8 +48,8 @@ html.night .ri .ar,html.night .res{color:var(--ink)}
 .off{text-align:center;margin:4px 0 10px;font-size:15px}.off button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px}.off span{color:var(--mute);font-style:italic}
 .tl{display:none;font-family:'Gentium Book Plus',serif;font-style:italic;font-size:17px!important;line-height:1.5!important;color:var(--mute);text-align:left!important;text-align-last:auto;word-spacing:normal;margin:-.2em 0 1.1em;padding-inline-start:10px;border-inline-start:2px solid var(--gold)}#text .arc p.tl{display:none!important}#text.show-tr .arc p.tl{display:block!important}#trb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 html[dir=rtl] .en,html[dir=rtl] .tl,html[dir=rtl] #ptime,html[dir=rtl] .du,html[dir=rtl] #back,html[dir=rtl] #fwd,html[dir=rtl] #rate,html[dir=rtl] .tm{direction:ltr;unicode-bidi:isolate}
-html[lang=ar] .cover .sub,html[lang=ar] .note,html[lang=ar] .rh,html[lang=ar] .seg button,html[lang=ar] .vl summary,html[lang=ar] .ab{font-family:'Harmattan',serif;font-style:normal;letter-spacing:0;font-variant:normal}html[lang=ar] .cover .sub{font-size:22px}html[lang=ar] .note{font-size:17px}html[lang=ar] .rh{font-size:18px}
-html[lang=ar] .toc h3.arh{font-family:'Harmattan',serif;font-size:24px;font-weight:700}
+html[lang=ar] .cover .sub,html[lang=ar] .note,html[lang=ar] .noar,html[lang=ar] .rh,html[lang=ar] .seg button,html[lang=ar] .vl summary,html[lang=ar] .ab{font-family:'Harmattan',serif;font-style:normal;letter-spacing:0;font-variant:normal}html[lang=ar] .cover .sub{font-size:22px}html[lang=ar] .note{font-size:17px}html[lang=ar] .rh{font-size:18px}
+html[lang=ar] h1.arh1{font-family:'Harmattan',serif;font-size:28px;letter-spacing:0;text-transform:none;font-weight:700}html[lang=ar] .toc h3.arh{font-family:'Harmattan',serif;font-size:24px;font-weight:700}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <meta name="theme-color" content="#3A2416">
@@ -401,7 +401,7 @@ function home(){
     <div class="toc">${IDX.lessons.map(l=>`
       <a class="tr" href="#l${l.id}">
         <div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>${l.id}</div>
-        <div>${lang==='ar'?`<h3 class="arh" lang="ar">${esc(l.arTitle)}</h3>`:`<h3>${esc(short(l.title))}</h3>`}<div class="m"><b>${esc(rng(l.range))}</b></div></div>
+        <div>${lang==='ar'?`<h3 class="arh" lang="ar">${esc(arT(l))}</h3>`:`<h3>${esc(short(l.title))}</h3>`}<div class="m"><b>${esc(rng(l.range))}</b></div></div>
         <div><div class="am">${esc(l.arTitle)}</div><div class="du">${hm(l.dur)}</div></div>
       </a>`).join('')}</div>
   </section>
@@ -461,7 +461,7 @@ async function lesson(id,verse){
     <div class="rh">${t('rh',L.id)}</div>
     <div class="lt">
       <div class="alk">${esc(L.arTitle)}</div>
-      <h1>${esc(short(L.title))}</h1>
+      ${lang==='ar'?`<h1 class="arh1" lang="ar">${esc(arT(L))}</h1>`:`<h1>${esc(short(L.title))}</h1>`}
       <div class="r">${esc(rng(L.range))}</div>
       <svg class="d"><use href="#dots3"/></svg>
     </div>
@@ -565,7 +565,7 @@ const PL={cur:null,rec:0,chunk:-1,part:0,ri:1,rates:[0.8,1,1.2,1.5],
       au.playbackRate=this.rates[this.ri]}
     au.currentTime=Math.max(0,T-k*CH);return true},
   open(l){this.cur=l;this.rec=0;this.chunk=-1;lastP=-1;lastW=null;au.pause();au.removeAttribute('src');
-    $('player').classList.add('show');$('plab').textContent=`${t('lesson',l.id)} · ${short(l.title)}`;stat('');tick(l.pt[0]);meta()},
+    $('player').classList.add('show');$('plab').textContent=`${t('lesson',l.id)} · ${lang==='ar'?arT(l):short(l.title)}`;stat('');tick(l.pt[0]);meta()},
   async at(tt,play){if(!this.cur)return;stat(t('loading'));const ok=await this.place(tt);stat('');if(ok&&play){try{await au.play()}catch{}}tick(tt)},
   async toggle(){if(!this.cur)return;if(au.paused){if(this.chunk<0)await this.place(this.cur.pt[0]);try{await au.play()}catch{stat(t('tapagain'))}}else au.pause()},
   skip(d){if(this.chunk>=0)this.at(this.time()+d,!au.paused)},
@@ -688,6 +688,9 @@ async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),
   const done=()=>{b.hidden=true;$('offs').textContent=lang==='fr'?'Cette leçon est gardée sur ce téléphone.':lang==='ar'?'هذا الدرس محفوظ على هاتفك.':'This lesson is kept on this phone.'};
   if(await have())return done();
   b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
+const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠'};
+const arT=l=>ART[l.id]||l.arTitle;
 function lessonFor(s,a){for(const[k,[st,en]] of Object.entries(IDX.ranges)){if(cmp([s,a],st)>=0&&cmp([s,a],en)<=0)return+k}return null}
 function paraFor(l,v){
   if(l.verses[v]!=null)return l.verses[v];
