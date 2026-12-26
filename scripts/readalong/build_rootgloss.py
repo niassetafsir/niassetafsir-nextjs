@@ -18,13 +18,25 @@ rm = json.load(open(f'{R}/public/data/rootmap.json'))
 BW = dict(zip('بتثجحخدذرزسشصضطظعغفقكلمنهوي', 'btvjHxd*rzs$SDTZEgfqklmnhwy'))
 H = set('ءأإآؤئ')
 def keys(r):
-    out = ['']
-    for i, c in enumerate(r):
-        if c in H or c == 'ا': opts = ['A'] if i == 0 else ['A^', 'A']
-        elif c == 'ي' and i == len(r) - 1: opts = ['Y', 'y']
-        elif c == 'و' and i == len(r) - 1: opts = ['w', 'Y']
-        else: opts = [BW.get(c, '')]
-        out = [o + p for o in out for p in opts]
+    """Lane's spellings of a root, likeliest first. A doubled root is filed by its two
+    letters (ربب under rb); a hamza is A at the start and A^ inside; a final weak
+    letter is Y, w or y, and a final alif or alif maqṣūra may stand for either."""
+    rs = [r]
+    if len(r) == 3 and r[1] == r[2]: rs.insert(0, r[:2])
+    out = []
+    for rr in rs:
+        cur = ['']
+        for i, c in enumerate(rr):
+            last = i == len(rr) - 1
+            if c in H: opts = ['A'] if i == 0 else ['A^', 'A']
+            elif c == 'ا': opts = ['A'] if i == 0 else (['w', 'Y', 'A^', 'y'] if last else ['w', 'y', 'A^', 'A'])
+            elif c == 'ى': opts = ['Y', 'w', 'y']
+            elif c == 'ي': opts = ['Y', 'y'] if last else ['y']
+            elif c == 'و': opts = ['w', 'Y'] if last else ['w']
+            elif c == 'ة': opts = ['h']
+            else: opts = [BW.get(c, '')]
+            cur = [o + p for o in cur for p in opts]
+        out += cur
     return out
 def clean(s):
     s = re.sub(r'\(\s*[,;]?\s*\)', '', s); s = re.sub(r'\s+([,.;])', r'\1', s); s = re.sub(r',\s*,', ',', s)

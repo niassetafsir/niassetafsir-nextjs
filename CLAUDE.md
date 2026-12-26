@@ -1032,4 +1032,16 @@ says the automatic meaning is not this word's and opens al-Mufradāt instead.
 you" as "say!" where the word has no -ta. It only reorders the pieces and picks one
 pronoun reading; it adds no sense the analyser did not give.
 
-`scripts/readalong/build_rootgloss.py` writes `public/data/rootgloss.json`, the English under the root. **Only sourced or checked senses are shown**: AK’s verdicts (`rootgloss_checked.json`) first, else the opening sense of Lane’s Lexicon (`lane/lane_first.json`, from laneslexicon/xml; 1,896 of 2,470 roots). No analyser guess is shown. The review sheet of the 500 commonest roots (88.7% of taps) is the Claude Sheet “Root meanings — review of the 500 commonest roots”; `rootgloss_draft.json` is the hand draft it was checked against, not published.
+**Lane for every root — AK, 26 December: "use Lane for all".** The English under the
+root is Lane's opening sense (`public/data/rootgloss.json`, by `build_rootgloss.py`), and
+a folded "Lane, Arabic-English Lexicon" section, first of the three, gives the root's
+whole Lane entry (`public/data/lane/<root>.json`, 2,348 roots, 16 MB, by
+`lane/lane_entries.py`; capped at 12,000 characters as Lisān is). Source: the
+laneslexicon/xml TEI (Perseus, corrected), cloned outside the repo; its Buckwalter-style
+Arabic is turned back into script, and Lane's source lists "(S, Msb, K)" are dropped.
+`lane/lane_extract.py` writes `lane/lane_first.json` (opening senses). Coverage of the
+347,548 words with a root: 98.4% get a sense, 99.0% an entry. Two traps handled: a doubled
+root is filed by two letters (ربب under `rb`), and a short cross-reference div
+("qwE qwf qwl qwm qwY: see …") can name a root that has its own entry — the longest div
+wins. No analyser guess is shown; `rootgloss_checked.json` (empty) would override Lane
+if AK ever checks a sense, and `rootgloss_draft.json` and the review Sheet are superseded.

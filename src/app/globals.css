@@ -2574,3 +2574,4 @@ html body .open-at select, html body .folio-opento-text select { min-height: 44p
 }
 .ra-card-src { font-size: .7rem; opacity: .6; margin-inline-start: .5em; font-family: inherit; }
 .ra-card-sense { display: block; font-size: .9rem; opacity: .8; margin-top: .15em; font-family: inherit; text-align: start; }
+.ra-lex p.ra-lex-en { font-family: inherit; font-size: 15px; line-height: 1.6; text-align: start; white-space: pre-line; }
