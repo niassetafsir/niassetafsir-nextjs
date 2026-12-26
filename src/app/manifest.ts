@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Manṭiq al-Fayḍa',
     short_name: 'Manṭiq al-Fayḍa',
-    description: 'Shaykh Ibrāhīm Niasse and his students on the Qurʾān: Fī Riyāḍ al-Tafsīr in his own voice, in Arabic and English.',
+    description: 'Shaykh Ibrāhīm Niasse on the Qurʾān, in his own recorded voice, in Arabic and English.',
     start_url: '/?source=app',
     scope: '/',
     display: 'standalone',
