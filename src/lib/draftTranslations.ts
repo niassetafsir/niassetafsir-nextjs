@@ -30,7 +30,8 @@
 export const COMPLETE_TRANSLATION_LESSONS: number[] = [];
 
 /** Complete in coverage, verbatim in method, not yet reviewed by AK. */
-export const DRAFT_TRANSLATION_LESSONS: number[] = [1, 2, 3, 4, 5, 6, 7, 8];
+export const DRAFT_TRANSLATION_LESSONS: number[] = [1, 2, 3, 4, 5, 6, 7, 8,
+  ...Array.from({ length: 38 }, (_, i) => 19 + i)];
 
 export interface PartialTranslation {
   /** Where the English stops, in the reader's terms. */

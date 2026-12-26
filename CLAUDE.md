@@ -1084,5 +1084,8 @@ drops apparatus, and applies AK's rules: slave for ʿabd (not where the Arabic h
 khādim), found for mawjūd, show/appear for iẓhār/tajallī chosen by each paragraph's
 Arabic, clear for mubīn, no "manifest", no semicolons, no long dashes. Output is in
 Drive, `FIR English drafts/Re-keyed 26 Dec 2026/` (one JSON for all 38 lessons, a
-readable .md, and REKEY-REPORT.md listing 13 passages to read first). **Unpublished:
-nothing goes on the site until AK approves a lesson.**
+readable .md, and REKEY-REPORT.md). **Published 26 December at AK's word**, marked draft
+(`DRAFT_TRANSLATION_LESSONS`). The pairing of English to Arabic paragraphs is
+`src/data/englishPairing.json` (indices only). Five lessons (22, 30, 42, 43, 45) pass
+alignment on their Qurʾānic references rather than names (`refAudit`), with the same
+shifted control. **Never commit unpublished draft text to this repo: it is public.**

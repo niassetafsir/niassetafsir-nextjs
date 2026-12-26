@@ -170,7 +170,7 @@ const NAME_PAIRS = [
   [/Ab[uū]\s+Bakr/, /أبي بكر|أبو بكر/],
   [/Rama[dḍ]a?[aā]n/i, /رمضان/],
   [/Mad[iī]na/i, /المدينة/],
-  [/Makka|Mecca/i, /مكة/],
+  [/\b(?:Makka|Mecca)\b/i, /مكة/],   // not "Meccan", which translates مكية
   [/Kawthar/i, /الكوثر/],
   [/Tawr[aā]t/i, /التوراة/],
   [/Inj[iī]l/i, /الإنجيل|الانجيل/],
@@ -199,20 +199,26 @@ const NAME_PAIRS = [
  * translate. The same invariants, name audit and shifted control apply.
  */
 const EXPLICIT_DRAFT = path.join(ROOT, 'translation-drafts/lessons-10-17-english.json');
+// Lessons 19-56: the Arabic paragraph each English paragraph translates, by
+// index only (no draft text), written when the English was published.
+const PAIRING = path.join(ROOT, 'src/data/englishPairing.json');
 function explicitAlignment(id, ar, en) {
-  if (!fs.existsSync(EXPLICIT_DRAFT)) return null;
-  const draft = JSON.parse(fs.readFileSync(EXPLICIT_DRAFT, 'utf8'))[String(id)];
-  if (!draft) return null;
-  const ns = draft.paragraphs
-    .filter(p => p.site !== false && p.runs.some(([t]) => t.trim()))
-    .map(p => p.n);
+  let ns = null;
+  if (fs.existsSync(PAIRING)) ns = JSON.parse(fs.readFileSync(PAIRING, 'utf8'))[String(id)] || null;
+  if (!ns && fs.existsSync(EXPLICIT_DRAFT)) {
+    const draft = JSON.parse(fs.readFileSync(EXPLICIT_DRAFT, 'utf8'))[String(id)];
+    if (draft) ns = draft.paragraphs
+      .filter(p => p.site !== false && p.runs.some(([t]) => t.trim()))
+      .map(p => p.n);
+  }
+  if (!ns) return null;
   if (ns.length !== en.length) return { refused: `explicit pairing: ${ns.length} paragraphs in the draft, ${en.length} on the site` };
   if (ns.some(n => typeof n !== 'number' || n < 0 || n >= ar.length)) return { refused: 'explicit pairing names an Arabic paragraph the site does not have' };
   for (let k = 1; k < ns.length; k++) if (ns[k] <= ns[k - 1]) return { refused: `explicit pairing is not in order at English ${k}` };
   const blocks = [];
   for (let i = 0, j = 0; i < ar.length; i++) {
     if (j < ns.length && ns[j] === i) {
-      blocks.push({ arabicIndices: [i], englishIndices: [j], note: 'Paired by the translator (Volume Two draft).' });
+      blocks.push({ arabicIndices: [i], englishIndices: [j], note: 'Paired by the translator.' });
       j++;
     } else {
       blocks.push({ arabicIndices: [i], englishIndices: [], note: 'The printing\u2019s apparatus here; the volume does not translate it.' });
@@ -402,6 +408,45 @@ function nameAudit(blocks, ar, en) {
   };
 }
 
+
+/**
+ * A second witness for a translator-paired lesson whose name audit is thin:
+ * the Qurʾānic references. Each English paragraph cites its āyāt as (Q. s:a);
+ * verseCitations.json says which āyāt the Arabic paragraph quotes. Where both
+ * sides cite, they must name the same āya in at least 85% of paragraphs, and
+ * the same English shifted by four paragraphs must fall below that.
+ */
+const CITES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/verseCitations.json'), 'utf8')); } catch { return {}; } })();
+function refAudit(id, blocks, en) {
+  const arRefs = i => {
+    const out = new Set();
+    for (const v of Object.values((CITES[String(id)] || {})[String(i)] || {})) {
+      const [a, b] = v.split('-');
+      const [s1, a1] = a.split(':').map(Number);
+      const a2 = b ? Number(b.split(':')[1]) : a1;
+      for (let x = a1; x <= Math.max(a1, a2); x++) out.add(`${s1}:${x}`);
+    }
+    return out;
+  };
+  let both = 0, agree = 0;
+  for (const b of blocks) {
+    if (b.arabicIndices.length !== 1) continue;
+    const A = arRefs(b.arabicIndices[0]);
+    for (const j of b.englishIndices) {
+      const E = new Set();
+      for (const m of en[j].replace(/<[^>]+>/g, ' ').matchAll(/Q\.\s*(\d+):(\d+)(?:[–-](\d+))?/g)) {
+        const s = Number(m[1]), lo = Number(m[2]), hi = Number(m[3] || m[2]);
+        for (let x = lo; x <= Math.min(hi, lo + 30); x++) E.add(`${s}:${x}`);
+      }
+      if (!A.size || !E.size) continue;
+      both++;
+      if ([...E].some(x => A.has(x))) agree++;
+    }
+  }
+  const share = both ? agree / both : 0;
+  return { ok: both >= 8 && share >= 0.85, share, summary: `${agree} of ${both} paragraphs cite the same āya on both sides (${(share * 100).toFixed(0)}%)` };
+}
+
 const MIN_NAME_TESTS = 8;
 const MAX_NAME_SPREAD = 5;
 const MAX_NAME_DISTANCE = 2;
@@ -427,7 +472,17 @@ function main() {
     const r = buildLesson(id, lesson);
     if (r.refused) { report[id] = { refused: r.refused }; continue; }
     if (!r.audit.ok) {
-      report[id] = { refused: `name audit: ${r.audit.summary}`, stats: r.stats };
+      // Translator-paired lessons whose names are too few or too loosely
+      // rendered to test (Hell for جهنم, a vowelled lemma) are tested on their
+      // Qurʾānic references instead, with the same shifted control.
+      const ref = r.stats.explicit ? refAudit(id, r.alignment.blocks, r.enParagraphs) : null;
+      const refShift = ref && ref.ok ? refAudit(id, shiftEnglish(r.alignment.blocks, 4, r.enParagraphs.length), r.enParagraphs) : null;
+      if (!(ref && ref.ok && !refShift.ok)) {
+        report[id] = { refused: `name audit: ${r.audit.summary}${ref ? `; references: ${ref.summary}` : ''}`, stats: r.stats };
+        continue;
+      }
+      out[id] = r.alignment;
+      report[id] = { ...r.stats, refTest: ref.summary, shiftControl: `rejected as required: ${refShift.summary}` };
       continue;
     }
     // The audit is worth nothing unless a wrong alignment fails it. Shift this
