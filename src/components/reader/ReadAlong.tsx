@@ -95,7 +95,12 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       if (!opened) { opened = true; listen.current(); }
       let lo = 0, hi = flat.length - 1, r = -1;
       while (lo <= hi) { const m = (lo + hi) >> 1; if (flat[m][0] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
-      if (r < 0) return;
+      // Before the first timed word, or long past the last one heard (the recording is in a
+      // stretch no paragraph is timed for): light nothing, rather than a word he has left behind.
+      if (r < 0 || t - flat[r][0] > 12) {
+        if (cur) { cur.classList.remove('ra-on'); sent.forEach(x => x.classList.remove('ra-s')); cur = null; sent = []; key = ''; }
+        return;
+      }
       const [, p, w] = flat[r];
       const k = `${p}:${w}`;
       if (k === key && cur?.isConnected) return;
