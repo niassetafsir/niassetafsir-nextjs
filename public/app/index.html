@@ -39,6 +39,7 @@ html.night .ri .ar,html.night .res{color:var(--ink)}
 .caps{letter-spacing:.2em;text-transform:uppercase;font-size:.78em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .off{text-align:center;margin:4px 0 10px;font-size:15px}.off button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px}.off span{color:var(--mute);font-style:italic}
+.tr{display:none;font-family:'Gentium Book Plus',serif;font-style:italic;font-size:17px!important;line-height:1.5!important;color:var(--mute);text-align:left!important;text-align-last:auto;word-spacing:normal;margin:-.2em 0 1.1em;padding-inline-start:10px;border-inline-start:2px solid var(--gold)}#text .arc p.tr{display:none!important}#text.show-tr .arc p.tr{display:block!important}#trb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <meta name="theme-color" content="#3A2416">
@@ -185,6 +186,7 @@ html[data-size="1"] .ay{font-size:27px}html[data-size="2"] .ay{font-size:30px}ht
 .vl button:hover{border-color:var(--maroon);color:var(--maroon)}
 .seg .aa{margin-inline-start:14px;border:1px solid var(--ink);border-radius:2px;min-width:44px;font-variant:normal;letter-spacing:0;color:var(--ink)}
 .seg .aa::before{content:none!important}
+#trb{margin-inline-start:6px}@media(max-width:480px){.seg button{padding:0 7px;letter-spacing:.08em;font-size:16px}.seg button+button::before{margin-inline-end:10px}.seg .aa{margin-inline-start:6px;min-width:40px}}
 html[data-size="1"] .arc p{font-size:27px}html[data-size="1"] .en p{font-size:19px}
 html[data-size="2"] .arc p{font-size:31px}html[data-size="2"] .en p{font-size:21px}
 html[data-size="-1"] .arc p{font-size:21px}html[data-size="-1"] .en p{font-size:15.5px}
@@ -328,6 +330,7 @@ fr:{contents:'Sommaire',search:'Trouver un verset : 2:255, Baqara 30, ou en arab
  save:'Enregistrer ce passage',unsave:'Retirer des passages enregistrés',savedT:'Enregistré. Ajoutez une note si vous le souhaitez.',removedT:'Retiré',notePh:'Votre note (facultatif)',noteSave:'Enregistrer la note',open:'Ouvrir',
  about:'À propos',pos:{noun:'nom',verb:'verbe',adj:'adjectif','proper noun':'nom propre'}}};
 let lang=store.get('mf-lang')||'en';
+let trOn=!!store.get('mf-tr');
 document.documentElement.classList.add('sahel');try{localStorage.removeItem('mf-pal')}catch{}
 const t=(k,...a)=>{const v=(T[lang][k]??T.en[k]);return typeof v==='function'?v(...a):v};
 function applyStatic(){
@@ -438,17 +441,18 @@ async function lesson(id,verse){
     ${offBtn()}
     ${L.anyAr?'':`<p class="noar">${t('noar')}</p>`}
     <div class="seg"${L.anyAr?'':' hidden'}><div role="group" aria-label="Show">
-      <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button>
+      <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button>${L.tr?`<button class="aa" id="trb" aria-pressed="${trOn}" aria-label="${lang==='fr'?'Translittération':'Transliteration'}" title="${lang==='fr'?'Translittération':'Transliteration'}">ā</button>`:''}
     </div></div>
     <div id="text" class="mode-${mode}">${L.blocks.map((b,bi)=>`
       <div class="blk" id="b${bi}">${ayat(b[0])}<button class="bm${isSaved(L.id,bi)?' on':''}" data-bm="${bi}" aria-pressed="${isSaved(L.id,bi)}" aria-label="${isSaved(L.id,bi)?t('unsave'):t('save')}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><div class="nt" id="nt${bi}">${noteHtml(L.id,bi)}</div>
-        <div class="arc ar" lang="ar">${b[0].map(i=>heard(i)?`<p id="p${i}">${tbtn(i)}${wrapWords(L.ar[i],L.words[i])}</p>`:`<p id="p${i}" hidden></p>`).join('')}</div>
+        <div class="arc ar" lang="ar">${b[0].map(i=>heard(i)?`<p id="p${i}">${tbtn(i)}${wrapWords(L.ar[i],L.words[i])}</p>${L.tr&&L.tr[i]?`<p class="tr" dir="ltr" lang="ar-Latn">${esc(L.tr[i])}</p>`:''}`:`<p id="p${i}" hidden></p>`).join('')}</div>
         <div class="en" lang="en">${b[1].map(i=>`<p>${L.en[i]}</p>`).join('')}</div>
       </div>`).join('')}</div>
   </section>`;
   setMode(L.anyAr?mode:'en',!L.anyAr);
   document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   $('aa').onclick=()=>{size=size>=2?-1:size+1;setSize()};
+  const tb=$('trb');$('text').classList.toggle('show-tr',trOn);if(tb)tb.onclick=()=>{trOn=!trOn;store.set('mf-tr',trOn);tb.setAttribute('aria-pressed',trOn);$('text').classList.toggle('show-tr',trOn)};
   document.querySelectorAll('.vl button').forEach(b=>b.onclick=()=>goVerse(b.dataset.v));
   PL.open(L);offInit(L);
   if(JUMP!=null){const jt=JUMP;JUMP=null;await PL.at(jt);lastP=-1;tick(jt);showCurrent(true);stat(t('shared',fmt(relT(L,jt))))}
