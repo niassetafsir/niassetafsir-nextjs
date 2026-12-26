@@ -124456,7 +124456,7 @@
       38,
       39
     ],
-    "spanCount": 365,
+    "spanCount": 367,
     "spans": [
       {
         "paraIndex": 0,
@@ -126984,12 +126984,35 @@
       {
         "paraIndex": 77,
         "spanIndex": 0,
+        "text": "ذَٰلِكَ هُدَي اَ۬للَّهِ يَهْدِے بِهِۦ مَنْ يَّشَآءُۖ",
+        "match": {
+          "verse": "39:23",
+          "score": 0.17,
+          "type": "substring",
+          "scope": "surah",
+          "within": "clause"
+        }
+      },
+      {
+        "paraIndex": 77,
+        "spanIndex": 1,
+        "text": "وَمَنْ يُّضْلِلِ اِ۬للَّهُ فَمَا لَهُۥ مِنْ هَادٍۖ اَفَمَنْ يَّتَّقِے بِوَجْهِهِۦ سُوٓءَ اَ۬لْعَذَابِ يَوْمَ اَ۬لْقِيَٰمَةِۖ",
+        "match": {
+          "verse": "39:23-39:24",
+          "score": 0.28,
+          "type": "pair",
+          "scope": "none"
+        }
+      },
+      {
+        "paraIndex": 77,
+        "spanIndex": 2,
         "text": "وَقِيلَ لِلظِّلِمِينَ",
         "match": null
       },
       {
         "paraIndex": 77,
-        "spanIndex": 1,
+        "spanIndex": 3,
         "text": "ذُوقُواْ مَا كُنتُمْ تَكْسِبُونَ",
         "match": {
           "verse": "39:24",
@@ -127001,7 +127024,7 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 2,
+        "spanIndex": 4,
         "text": "كَذَّبَ اَ۬لذِينَ مِن قَبْلِهِمْ",
         "match": {
           "verse": "39:25",
@@ -127013,7 +127036,7 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 3,
+        "spanIndex": 5,
         "text": "فَأَت۪يٰهُمُ اُ۬لْعَذَابُ مِنْ حَيْثُ لَا يَشْعُرُونَۖ",
         "match": {
           "verse": "39:25",
@@ -127025,7 +127048,7 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 4,
+        "spanIndex": 6,
         "text": "فِي الْحَيَوَةِ الدُّنْيَا وَلَعَذَابُ الآخِرَةِ أَكْبَرُ لَوْ كَانُوا",
         "match": {
           "verse": "39:26",
@@ -127037,19 +127060,19 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 5,
+        "spanIndex": 7,
         "text": "يَعْلَمُونَ",
         "match": null
       },
       {
         "paraIndex": 77,
-        "spanIndex": 6,
+        "spanIndex": 8,
         "text": "وَلَقَد ضَرَبْنَا",
         "match": null
       },
       {
         "paraIndex": 77,
-        "spanIndex": 7,
+        "spanIndex": 9,
         "text": "لِلنَّاسِ فِے هَٰذَا اَ۬لْقُرْءَانِ مِن كُلِّ مَثَلࣲ لَّعَلَّهُمْ يَتَذَكَّرُونَ",
         "match": {
           "verse": "39:27",
@@ -127061,7 +127084,7 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 8,
+        "spanIndex": 10,
         "text": "قُرْءَاناً عَرَبِيّاً غَيْرَ ذِى عِوَجٍ",
         "match": {
           "verse": "39:28",
@@ -127073,13 +127096,13 @@
       },
       {
         "paraIndex": 77,
-        "spanIndex": 9,
+        "spanIndex": 11,
         "text": "ضَرَبَ اللَّهِ",
         "match": null
       },
       {
         "paraIndex": 77,
-        "spanIndex": 10,
+        "spanIndex": 12,
         "text": "مَثَلَا رَجَلًا فِيهِ شُرَكَاءً مُتَشَكِسُونَ",
         "match": {
           "verse": "39:29",
