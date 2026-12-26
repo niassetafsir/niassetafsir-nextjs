@@ -1074,3 +1074,15 @@ would have joined two paragraphs), and `repair-stranded-letters.py` — the 268 
 broken words the āya settles, noise); the rest are named letters, ضمير الشأن, or lines
 the OCR wrecked past repair. `readalong/resync_changed_paragraphs.py <ref>` carries
 word times and glosses across any in-paragraph edit (`:` = the staged index).
+
+## English drafts 19–56 re-keyed — 26 December
+
+`scripts/english-drafts/rekey.py` (with `align.py`) matches each Drive draft paragraph
+(`FIR English drafts/lesson-NN-draft.json`, downloaded to /home/claude/drafts/NN.json)
+to the site's current paragraph in order, joins English where the site joined Arabic,
+drops apparatus, and applies AK's rules: slave for ʿabd (not where the Arabic has
+khādim), found for mawjūd, show/appear for iẓhār/tajallī chosen by each paragraph's
+Arabic, clear for mubīn, no "manifest", no semicolons, no long dashes. Output is in
+Drive, `FIR English drafts/Re-keyed 26 Dec 2026/` (one JSON for all 38 lessons, a
+readable .md, and REKEY-REPORT.md listing 13 passages to read first). **Unpublished:
+nothing goes on the site until AK approves a lesson.**
