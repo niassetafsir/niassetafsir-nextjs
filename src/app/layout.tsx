@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import PersistentNav from "@/components/PersistentNav";
 import ScrollToTop from "@/components/ScrollToTop";
 import SiteFooter from "@/components/SiteFooter";
+import ServiceWorker from "@/components/ServiceWorker";
 
 export const metadata: Metadata = {
   title: {
@@ -41,7 +42,13 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },
+  // The installed app (src/app/manifest.ts): home-screen icon on iPhone and
+  // the name under it.
+  icons: { apple: "/app-icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Manṭiq al-Fayḍa", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#1F2E52" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -93,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PersistentNav />
         {children}
         <SiteFooter />
+        <ServiceWorker />
       </body>
     </html>
   );
