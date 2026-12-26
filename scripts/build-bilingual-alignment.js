@@ -182,6 +182,10 @@ const NAME_PAIRS = [
   [/Fir[ʿ'`]awn|Pharaoh/i, /فرعون/],
   [/Hell|Jahannam/i, /جهنم/],
   [/Zamzam/i, /زمزم/],
+  [/b\.\s+Sal[aā]m\b/, /بن سلام/],
+  [/Suy[uū][tṭ][iī]/i, /سيوطي/],
+  [/[TṬ]a[tṭ]y[aā]n[uū]s/i, /ططيانوس/],
+  [/Salm[aā]n\b/, /سلمان/],
 ];
 
 

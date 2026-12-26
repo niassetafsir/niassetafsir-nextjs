@@ -17,16 +17,16 @@
  *
  * Lesson 8 followed in October from AK's Google Doc of the lesson on the FIR
  * Drive, exported to .docx: 40 notes against the 36 the site had, 33 of them
- * anchored. Its seven unanchored notes are keyed in the Doc to a 195-word
- * passage on the siege of Medina that the site's text does not carry, so there
- * is nothing in the body to key them to until that passage is added.
+ * anchored. The 195-word passage on the siege of Medina that the site lacked
+ * was put back from the same Doc on 26 December, with its notes 11-13; four
+ * notes (1, 7, 10, 24) still have no place in the body.
  *
  * The rest stay hidden until their documents are verified the same way. A
  * half-wired apparatus in a critical edition is worse than none: a reader who
  * finds three markers in a lesson reasonably concludes there are three notes,
  * when there are seventy-five. The threshold is not a ratio, it is whether the
- * unanchored notes are explicable: Lesson 8 ships because its seven are all
- * one missing passage, not scattered failures to locate.
+ * unanchored notes are explicable: Lesson 8 shipped because most of them belonged to
+ * one missing passage, not to scattered failures to locate.
  *
  * To bring more lessons back: verify the document, run the importer
  * (--src DIR --lessons N), add the number here.
