@@ -69,7 +69,7 @@ const rootBW = (r: string) => Array.from(r.replace(/\s+/g, '')).map(c => BW[c] |
 // Particles, pronouns and the like get none: a root entry would mislead there.
 const NO_ROOT_ENTRY = new Set(['preposition', 'conjunction', 'pronoun', 'demonstrative', 'relative pronoun', 'question word', 'particle', 'negation', 'article', 'interjection', 'part_fut', 'part_voc', 'quantifier', 'abbreviation']);
 // A short English sense for each root (scripts/readalong/build_rootgloss.py).
-let rootGloss: Promise<Record<string, string>> | null = null;
+let rootGloss: Promise<Record<string, [string, 'lane' | 'checked']>> | null = null;
 let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
 const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -121,7 +121,7 @@ function Lexicons({ root, lemma, pos, fixed }: { root: string; lemma: string; po
 // The root as the lexicons file it (ق و ل, not the analyser's ق ء ل).
 function Root({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: string; fixed?: Fixed | null }) {
   const [r, setR] = useState<string | null>(null);
-  const [sense, setSense] = useState<string | null>(null);
+  const [sense, setSense] = useState<[string, 'lane' | 'checked'] | null>(null);
   useEffect(() => {
     let live = true; setR(null); setSense(null);
     if (fixed || (root && !NO_ROOT_ENTRY.has(pos))) realRoot(root, lemma, fixed).then(([lx, ls]) => {
@@ -131,7 +131,7 @@ function Root({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: s
     });
     return () => { live = false; };
   }, [root, lemma, pos, fixed]);
-  return <>{r || root || '—'}{sense && <span className="ra-card-sense" dir="ltr" lang="en">{sense}</span>}</>;
+  return <>{r || root || '—'}{sense && <span className="ra-card-sense" dir="ltr" lang="en">{sense[0]}<small> — {sense[1] === 'lane' ? 'Lane, opening sense' : 'checked'}</small></span>}</>;
 }
 
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
@@ -255,7 +255,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       </div>
       <details className="ra-lex ra-lex-about">
         <summary>About these meanings</summary>
-        <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand; elsewhere it is the analyser’s, matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
+        <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand; elsewhere it is the analyser’s, matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. The English under the root is the opening sense of Lane’s Lexicon, which is often the root’s first, physical sense rather than its Qurʾānic one. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
       </details>
     </div>
   );
