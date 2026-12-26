@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The Manṭiq al-Fayḍa phone app: a static page in public/app, kept apart
+  // from the site's own pages and service worker.
+  async rewrites() {
+    return [{ source: '/app', destination: '/app/index.html' }];
+  },
+  async headers() {
+    return [{ source: '/app/sw.js', headers: [{ key: 'Service-Worker-Allowed', value: '/app' }, { key: 'Cache-Control', value: 'no-cache' }] }];
+  },
   async redirects() {
     return [
       // "Beyond Fī Riyāḍ al-Tafsīr" moved from /works to /beyond, and a

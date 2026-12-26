@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manṭiq al-Fayḍa</title>
+<meta name="claude:search" content="A listening and reading app for the recorded Qurʾān commentary of a West African scholar: play the 1964 Arabic recordings while the Arabic lights up word by word, read the English beside it, save passages with notes, and find any verse by number, sūra name or Arabic words. English and French interface. Set like a fine bound book: indigo cloth with a gold star lattice, cream framed pages, maroon verse quotations.">
+<link rel="stylesheet" href="/app/fonts.css">
+<style>
+:root{color-scheme:light;--cloth:#1F2E52;--panel:#2C3E68;--deep:#0E1730;--gold:#C9A84C;--goldl:#E8D4A0;--maroon:#6B2424;--paper:#F3EAD3;--paper2:#EDE2C6;--ink:#161616;--mute:#5d564a;--hl:#e4c56f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:140px}
+body{margin:0;background:#d9ceb2;color:var(--ink);font:17px/1.55 "Gentium Book Plus",Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+html.sahel{--cloth:#1B2A4A;--panel:#263A60;--deep:#101A30;--gold:#C8912E;--goldl:#E9C98A;--maroon:#9A3B22;--paper:#EDE0C4;--paper2:#E3D2AE;--ink:#3A2416;--mute:#6B5843;--hl:#E2B866}
+html.sahel body{background:#D8C49C}
+html.sahel .cover .chq{padding:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect width='24' height='12' fill='%23101A30'/%3E%3Crect x='0' width='5' height='12' fill='%23C8912E'/%3E%3Crect x='7' width='2' height='12' fill='%23EDE0C4'/%3E%3Crect x='11' width='5' height='12' fill='%239A3B22'/%3E%3Cpath d='M20 6l2.4-3.5 0 0 -2.4-2.5-2.4 2.5z' fill='none'/%3E%3Cpath d='M20 1.5l3 4.5-3 4.5-3-4.5z' fill='%23C8912E'/%3E%3C/svg%3E")}
+html.sahel #player .strip{height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect width='24' height='12' fill='%23101A30'/%3E%3Crect x='0' width='5' height='12' fill='%23C8912E'/%3E%3Crect x='7' width='2' height='12' fill='%23EDE0C4'/%3E%3Crect x='11' width='5' height='12' fill='%239A3B22'/%3E%3Cpath d='M20 6l2.4-3.5 0 0 -2.4-2.5-2.4 2.5z' fill='none'/%3E%3Cpath d='M20 1.5l3 4.5-3 4.5-3-4.5z' fill='%23C8912E'/%3E%3C/svg%3E")}
+html.sahel .page::before,html.sahel .page::after{border-color:#5A3A22}
+html.sahel .res,html.sahel .ri{border-color:#C9B48A}
+html.sahel #pp{background:var(--maroon);border-color:var(--goldl)}html.sahel #pp svg{fill:var(--paper)}
+html.sahel .med{color:var(--paper);font-weight:700}html.sahel .med{--medfill:var(--maroon);--medline:var(--gold)}html.sahel .med{position:relative}html.sahel .med{z-index:0}html.sahel .med svg{z-index:-1}
+html.sahel .cont svg{color:var(--maroon)}
+html.night.sahel{--maroon:#D98A62;--paper:#1C1712;--paper2:#241D16;--ink:#E9DCC0;--mute:#B9A687}
+html.night{color-scheme:dark;--paper:#1c2a4b;--paper2:#26365e;--ink:#ebe0c5;--mute:#a9b3cc;--maroon:#e6a99d;--hl:#C9A84C}
+html.night body{background:#0E1730}
+html.night .page>.cn{display:none}
+html.night .page{box-shadow:none}
+html.night .w.on{color:#161616}
+html.night .w.found{background:#7a3b3b;box-shadow:0 0 0 2px #7a3b3b}
+html.night .ri .ar,html.night .res{color:var(--ink)}
+.ar{font-family:Harmattan,serif;direction:rtl;text-align:right}
+.am{font-family:Harmattan,serif;direction:rtl}
+.alk{font-family:Alkalami,Harmattan,serif;direction:rtl}
+.caps{letter-spacing:.2em;text-transform:uppercase;font-size:.78em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.off{text-align:center;margin:4px 0 10px;font-size:15px}.off button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px}.off span{color:var(--mute);font-style:italic}
+</style>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Manṭiq al-Fayḍa">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="star8" viewBox="-10 -10 20 20"><polygon points="0,-10 2.9,-7 7.1,-7.1 7,-2.9 10,0 7,2.9 7.1,7.1 2.9,7 0,10 -2.9,7 -7.1,7.1 -7,2.9 -10,0 -7,-2.9 -7.1,-7.1 -2.9,-7"/></symbol>
+  <symbol id="dots3" viewBox="0 0 30 26"><circle cx="15" cy="6" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/><circle cx="7" cy="19" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/><circle cx="23" cy="19" r="4.6" fill="#C9A84C" stroke="#6B2424" stroke-width="1.4"/></symbol>
+  <symbol id="corner" viewBox="0 0 20 20"><use href="#star8" x="0" y="0" width="11" height="11" fill="#6B2424"/><path d="M11 5.5 Q16 3 20 5.5 Q16 8 11 5.5Z M5.5 11 Q3 16 5.5 20 Q8 16 5.5 11Z" fill="#161616"/></symbol>
+  <symbol id="medal" viewBox="-11 -11 22 22"><polygon points="0,-10 2.9,-7 7.1,-7.1 7,-2.9 10,0 7,2.9 7.1,7.1 2.9,7 0,10 -2.9,7 -7.1,7.1 -7,2.9 -10,0 -7,-2.9 -7.1,-7.1 -2.9,-7" style="fill:var(--medfill,none);stroke:var(--medline,currentColor)" stroke-width="0.9"/></symbol>
+  <pattern id="lat" width="44" height="44" patternUnits="userSpaceOnUse" x="-22" y="-22"><rect width="44" height="44" fill="#1F2E52"/><path d="M0 0H44M0 0V44" stroke="#34497c" stroke-width="1"/><g transform="translate(22 22)" fill="none" stroke="#34497c" stroke-width="1"><rect x="-10" y="-10" width="20" height="20"/><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)"/></g><use href="#star8" x="-6" y="-6" width="12" height="12" fill="#C9A84C"/><use href="#star8" x="38" y="-6" width="12" height="12" fill="#C9A84C"/><use href="#star8" x="-6" y="38" width="12" height="12" fill="#C9A84C"/><use href="#star8" x="38" y="38" width="12" height="12" fill="#C9A84C"/></pattern>
+  <pattern id="chq" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0E1730"/><rect width="2" height="2" fill="#C9A84C"/><rect x="2" y="2" width="2" height="2" fill="#6B2424"/><rect x="4" y="4" width="2" height="2" fill="#C9A84C"/></pattern>
+  <pattern id="latS" width="44" height="44" patternUnits="userSpaceOnUse" x="-22" y="-22"><rect width="44" height="44" fill="#1B2A4A"/><path d="M0 0H44M0 0V44" stroke="#2E4068" stroke-width="1"/><g transform="translate(22 22)" fill="none" stroke="#2E4068" stroke-width="1"><rect x="-10" y="-10" width="20" height="20"/><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)"/></g><use href="#star8" x="-6" y="-6" width="12" height="12" fill="#C8912E"/><use href="#star8" x="38" y="-6" width="12" height="12" fill="#C8912E"/><use href="#star8" x="-6" y="38" width="12" height="12" fill="#C8912E"/><use href="#star8" x="38" y="38" width="12" height="12" fill="#C8912E"/></pattern>
+</defs></svg>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--cloth);color:var(--goldl);border-bottom:1px solid var(--gold);box-shadow:0 3px 0 var(--deep)}
+.bar{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;gap:14px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;flex:none;color:inherit}
+.brand svg{width:30px;height:30px;fill:var(--gold)}
+.brand .caps{color:var(--goldl);font-size:14px;letter-spacing:.26em}
+form.s{flex:1;display:flex;align-items:center;gap:8px;background:var(--deep);border:1px solid #3a4b77;border-radius:4px;padding:0 12px}
+form.s svg{width:17px;height:17px;flex:none;color:var(--gold)}
+form.s input{flex:1;border:0;background:none;outline:none;font-size:16px;padding:10px 0;color:var(--goldl)}
+form.s input::placeholder{color:#9aa5c2;font-style:italic}
+form.s:focus-within{border-color:var(--gold)}
+.nb{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid #3a4b77;border-radius:4px;color:var(--gold)}
+.nb svg{width:20px;height:20px}
+.nb.lg{font:600 14px/1 "Gentium Book Plus",serif;letter-spacing:.08em}
+.nb[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+@media(max-width:600px){.brand .caps{display:none}}
+</style>
+<header>
+  <div class="bar">
+    <button class="brand" id="home" aria-label="Contents">
+      <svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg>
+      <span class="caps">Manṭiq al-Fayḍa</span>
+    </button>
+    <form class="s" id="sform" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Find a verse: 2:255, Baqara 30, or Arabic" autocomplete="off" aria-label="Find a verse">
+    </form>
+    <button id="lang" class="nb lg" aria-label="Français">FR</button>
+    <button id="night" class="nb" aria-label="Night reading" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</header>
+
+<style>
+#results{max-width:1100px;margin:0 auto;padding:0 16px}
+.res{background:var(--paper);border:1px solid #b9ab86;outline:1px solid var(--ink);outline-offset:-5px;margin:16px 0;padding:10px 6px}
+.res h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon);margin:8px 16px;font-weight:400}
+.ri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid #d6c9a5}
+.ri .ref{font-weight:600;white-space:nowrap;color:var(--maroon)}
+.ri .ar{font-size:23px;line-height:1.9}
+.ri button{border:0;background:var(--cloth);color:var(--goldl);border-radius:3px;padding:0 16px;min-height:42px;white-space:nowrap}
+.ri .out{color:var(--mute);font-size:14px;font-style:italic;white-space:nowrap}
+@media(max-width:600px){.ri{grid-template-columns:1fr auto}.ri .ar{grid-column:1/-1;order:-1}}
+</style>
+<div id="results"></div>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px 16px 190px}
+.cover{position:relative;background:var(--cloth);padding:clamp(18px,4vw,34px);box-shadow:0 10px 30px rgba(14,23,48,.35)}
+.cover>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.cover .chq{position:relative;padding:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%230E1730'/%3E%3Crect width='2' height='2' fill='%23C9A84C'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%236B2424'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23C9A84C'/%3E%3C/svg%3E")}
+.cover .pan{background:var(--panel);outline:2px solid var(--gold);outline-offset:-10px;box-shadow:inset 0 0 0 13px var(--panel),inset 0 0 0 14px var(--gold);padding:clamp(30px,6vw,54px) 20px;text-align:center;color:var(--gold)}
+.cover .alk{font-size:clamp(40px,8vw,68px);line-height:1.5;color:var(--goldl)}
+.cover .am{font-size:19px;margin-top:2px}
+.cover .d{width:34px;height:30px;margin:12px auto}
+.cover .flood{display:block;width:min(240px,60%);height:34px;margin:16px auto 4px}
+.cover .en{color:var(--goldl);letter-spacing:.24em;font-size:clamp(15px,2.4vw,19px)}
+.cover .sub{font-style:italic;margin-top:4px;font-size:18px}
+.cover .go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--gold);color:var(--deep);border:0;border-radius:3px;padding:0 22px;min-height:50px;font-size:17px;font-weight:600;text-decoration:none}
+.cover .go svg{width:14px;height:14px;fill:var(--deep)}
+.page{position:relative;background:var(--paper);margin-top:22px;padding:clamp(26px,5vw,46px) clamp(18px,5vw,54px);box-shadow:0 6px 24px rgba(60,45,10,.18)}
+.page::before{content:"";position:absolute;inset:11px;border:2px solid var(--ink);pointer-events:none}
+.page::after{content:"";position:absolute;inset:16px;border:1px solid var(--ink);pointer-events:none}
+.page>.cn{position:absolute;width:22px;height:22px}
+.page>.cn.a{left:6px;top:6px}.page>.cn.b{right:6px;top:6px;transform:scaleX(-1)}.page>.cn.c{left:6px;bottom:6px;transform:scaleY(-1)}.page>.cn.e{right:6px;bottom:6px;transform:scale(-1,-1)}
+@media(max-width:600px){.page{padding:22px 14px}.page::before{inset:5px;border-width:1px}.page::after,.page>.cn{display:none}.blk{margin-inline:-6px;padding-inline:8px}}
+.rh{text-align:center;font-variant:small-caps;letter-spacing:.14em;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:4px;margin:0 0 18px}
+.toc{display:grid;gap:2px}
+.tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 6px;text-decoration:none;border-bottom:1px dotted #a99a72}
+.tr:last-child{border-bottom:0}
+.tr:hover{background:var(--paper2)}
+.med{position:relative;width:44px;height:44px;display:grid;place-items:center;font-size:16px}
+.med svg{position:absolute;inset:0;color:var(--maroon)}
+.tr h3{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.tr .m{font-size:15px;color:var(--mute)}
+.tr .m b{color:var(--maroon);font-weight:400}
+.tr .am{font-family:Alkalami,Harmattan,serif;font-size:19px;text-align:right;color:var(--maroon);line-height:1.4}
+.tr .du{font-size:14px;color:var(--mute);text-align:right;font-style:italic}
+@media(max-width:560px){.tr .am{display:none}}
+.cont{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--cloth);color:var(--goldl);padding:12px 16px;margin-top:22px;text-decoration:none;border-bottom:3px solid var(--gold)}
+.cont svg{width:28px;height:28px;fill:var(--gold)}
+.cont b{display:block;color:#fff;font-weight:600;font-size:18px}
+.cont span{color:var(--gold);font-size:15px}
+.cont i{font-style:normal;background:var(--gold);color:var(--deep);padding:8px 14px;border-radius:3px;font-weight:600}
+.note{color:var(--mute);font-size:14px;font-style:italic;margin:16px 4px 0;text-align:center}
+</style>
+<main id="view"></main>
+
+<style>
+.lt{text-align:center;margin:4px 0 6px}
+.lt .alk{font-size:clamp(30px,5vw,42px);line-height:1.5}
+.lt h1{font-weight:400;letter-spacing:.12em;font-size:clamp(19px,3vw,25px);line-height:1.3;margin:2px 0;text-transform:uppercase}
+.lt .r{color:var(--maroon);font-style:italic;font-size:18px}
+.lt .d{width:30px;height:26px;margin:10px auto 0}
+.seg{position:sticky;top:57px;z-index:3;display:flex;justify-content:center;padding:10px 0;margin:0 -8px;background:linear-gradient(var(--paper) 75%,transparent)}
+.seg div{display:inline-flex;gap:6px;align-items:center}
+.seg button{border:0;background:none;padding:0 12px;min-height:42px;font-variant:small-caps;letter-spacing:.14em;font-size:18px;color:var(--mute);border-bottom:2px solid transparent}
+.seg button+button::before{content:"·";color:var(--ink);margin-inline-end:18px;opacity:.5}
+.seg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--maroon)}
+.ab{max-width:640px;margin:0 auto}
+.ab h2{font-weight:400;font-variant:small-caps;letter-spacing:.14em;color:var(--maroon);font-size:18px;margin:22px 0 4px}
+.ab p{margin:0 0 .6em;text-align:justify;hyphens:auto}
+.ab .sig{text-align:center;font-style:italic;color:var(--mute);margin-top:24px}
+.blk{position:relative}
+.ay{grid-column:1/-1;direction:rtl;text-align:center;font-family:Harmattan,serif;font-size:24px;line-height:2;color:var(--maroon);border-top:1px solid #cbbd96;border-bottom:1px solid #cbbd96;padding:6px 40px 8px;margin:0 0 6px}
+.ay .an{font-size:.8em;white-space:nowrap}
+.ay .ar2{display:block;direction:ltr;font:italic 14px/1.2 "Gentium Book Plus",serif;color:var(--mute)}
+html[data-size="1"] .ay{font-size:27px}html[data-size="2"] .ay{font-size:30px}html[data-size="-1"] .ay{font-size:21px}
+.bm{position:absolute;top:8px;left:6px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--mute);opacity:.55}
+.bm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.bm:hover,.bm:focus-visible{opacity:1}
+.bm.on{color:var(--maroon);opacity:1}.bm.on svg{fill:currentColor}
+.blk:has(.ay) .bm{top:2px}
+.nt{grid-column:1/-1}.nt:empty{display:none}
+.nt textarea{width:100%;font:16px/1.5 "Gentium Book Plus",serif;background:var(--paper);color:var(--ink);border:1px solid #b9ab86;padding:8px 10px;resize:vertical}
+.nt button{margin-top:6px;border:1px solid var(--ink);background:none;min-height:40px;padding:0 14px;color:var(--ink)}
+.sv .svr{display:grid;gap:2px;padding:10px 6px;border-bottom:1px dotted #a99a72;text-decoration:none}
+.sv .svr:last-child{border-bottom:0}.sv .svr b{font-weight:600}.sv .svr span{color:var(--mute);font-size:15px}.sv .svr i{color:var(--maroon);font-size:15px}
+.mode-en .ay{font-size:21px}
+.noar{text-align:center;font-style:italic;color:var(--mute);max-width:52ch;margin:10px auto 4px}
+.mode-ar .blk:not(:has(p:not([hidden]))){display:none}
+.vl{max-width:760px;margin:6px auto 0;text-align:center}
+.vl summary{cursor:pointer;font-variant:small-caps;letter-spacing:.12em;color:var(--maroon);list-style:none;min-height:40px;display:inline-flex;align-items:center}
+.vl summary::-webkit-details-marker{display:none}
+.vl div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0 4px}
+.vl button{border:1px solid #b9ab86;background:none;border-radius:2px;min-height:36px;padding:0 10px;font-size:15px;color:var(--ink)}
+.vl button:hover{border-color:var(--maroon);color:var(--maroon)}
+.seg .aa{margin-inline-start:14px;border:1px solid var(--ink);border-radius:2px;min-width:44px;font-variant:normal;letter-spacing:0;color:var(--ink)}
+.seg .aa::before{content:none!important}
+html[data-size="1"] .arc p{font-size:27px}html[data-size="1"] .en p{font-size:19px}
+html[data-size="2"] .arc p{font-size:31px}html[data-size="2"] .en p{font-size:21px}
+html[data-size="-1"] .arc p{font-size:21px}html[data-size="-1"] .en p{font-size:15.5px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:8;background:var(--deep);color:var(--goldl);padding:10px 16px;border:1px solid var(--gold);font-size:15px;display:none;max-width:calc(100% - 24px);word-break:break-all}
+#toast.show{display:block}
+.blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:14px 12px;margin:4px -12px;scroll-margin-top:140px;border-left:3px solid transparent}
+.mode-ar .blk,.mode-en .blk{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
+.mode-ar .en,.mode-en .arc{display:none}
+@media(max-width:760px){.blk{grid-template-columns:1fr;gap:8px}}
+.blk.now{background:var(--paper2);border-left-color:var(--gold)}
+.arc p{margin:0 0 .4em;font-size:25px;line-height:1.95;text-align:justify}
+.en p{margin:0 0 .6em;text-align:justify;hyphens:auto}
+.t{display:inline-flex;align-items:center;gap:4px;font:italic 14px/1 "Gentium Book Plus",serif;color:var(--maroon);background:none;border:0;padding:6px 4px;margin-inline-end:6px;vertical-align:middle;direction:ltr}
+.t svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
+.t:hover{text-decoration:underline}
+.q,.en strong{color:var(--maroon)}
+.en strong{font-weight:400}
+.w{border-radius:3px;transition:background .12s}
+.w.on{background:var(--hl);box-shadow:0 0 0 2px var(--hl),inset 0 -2px 0 var(--maroon)}
+.w.found{background:#d9b2a6;box-shadow:0 0 0 2px #d9b2a6}
+</style>
+
+<style>
+#player{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none}
+#player.show{display:block}
+#player .strip{height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%230E1730'/%3E%3Crect width='2' height='2' fill='%23C9A84C'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%236B2424'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23C9A84C'/%3E%3C/svg%3E")}
+.pl{background:var(--cloth);color:var(--goldl);padding:8px 14px max(8px,env(safe-area-inset-bottom))}
+.pin{max-width:900px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center}
+#pp{grid-row:1/3;width:46px;height:46px;border-radius:50%;border:1px solid var(--goldl);background:var(--gold);color:var(--deep);display:grid;place-items:center}
+#pp svg{width:18px;height:18px;fill:var(--deep)}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.3}
+.lab b{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab span{color:var(--gold);white-space:nowrap}
+input[type=range]{width:100%;height:20px;-webkit-appearance:none;appearance:none;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#3a4b77 var(--p,0%))}
+input[type=range]::-moz-range-track{height:3px;background:#3a4b77}
+input[type=range]::-moz-range-progress{height:3px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;transform:rotate(45deg);background:var(--goldl);margin-top:-4.5px}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--goldl);border:0;border-radius:0}
+.pin .lab{grid-column:2;grid-row:1}.pin input[type=range]{grid-column:2;grid-row:2}
+.ctl{grid-row:1/3;grid-column:3;display:flex;gap:4px}
+.ctl button{background:none;border:0;color:var(--goldl);border-radius:3px;min-width:42px;min-height:44px;font-size:14px;padding:0 6px}
+.ctl button:hover{background:#2a3b64}
+@media(max-width:600px){.pin{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-row:3;grid-column:1/-1;justify-content:space-between;margin-top:2px}.status{grid-column:1/-1}#back2,#toast{bottom:130px}#card{bottom:128px}}
+.status{grid-column:2/4;grid-row:4;font-size:13px;font-style:italic;color:#aeb8d2;min-height:0}
+.status:empty{display:none}
+#back2{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:6;display:none;background:var(--maroon);color:var(--paper);border:0;border-radius:3px;padding:0 18px;min-height:44px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#back2.show{display:block}
+</style>
+<style>
+#card{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:7;width:min(560px,calc(100% - 20px));max-height:62vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;box-shadow:0 10px 34px rgba(14,23,48,.4);padding:20px 22px 18px;display:none}
+#card.show{display:block}
+#card .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--mute)}
+#card .wd{font-family:Harmattan,serif;font-size:38px;line-height:1.5;text-align:center;direction:rtl}
+#card .lm{text-align:center;color:var(--mute);font-size:15px}
+#card .lm .am{font-size:19px;color:var(--ink)}
+#card .gl{text-align:center;font-size:19px;margin:6px 0 10px}
+#card .gl small{display:block;font-size:13px;color:var(--mute);font-style:italic}
+#card .rt{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin:8px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+#card .rt .k{font-variant:small-caps;letter-spacing:.12em;color:var(--maroon)}
+#card .rt .r{font-family:Harmattan,serif;font-size:21px;direction:rtl;text-align:left}
+#card .rt .s small{color:var(--mute);font-style:italic}
+#card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#card .acts button,#card .acts a{flex:1;min-height:44px;display:grid;place-items:center;border:1px solid var(--ink);background:none;border-radius:2px;text-decoration:none;font-size:16px;padding:0 10px;color:var(--ink)}
+#card .acts .pri{background:var(--cloth);color:var(--goldl);border-color:var(--cloth)}
+#card .lane{margin-top:12px;font-size:15.5px;line-height:1.55;text-align:justify}
+#card .lane h4{margin:0 0 4px;font-variant:small-caps;letter-spacing:.12em;font-weight:400;color:var(--maroon)}
+.w{cursor:pointer}
+.w.pick{outline:2px solid var(--maroon);outline-offset:1px}
+</style>
+<div id="card" role="dialog" aria-label="Word"></div>
+<div id="toast" role="status"></div>
+<button id="back2">↓ Back to the voice</button>
+<div id="player" role="region" aria-label="Recording">
+  <div class="strip"></div>
+  <div class="pl"><div class="pin">
+    <button id="pp" aria-label="Play"><svg viewBox="0 0 20 20"><path id="ppi" d="M5 3l12 7-12 7z"/></svg></button>
+    <div class="lab"><b id="plab">Lesson</b><span id="ptime">0:00</span></div>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in lesson">
+    <div class="ctl">
+      <button id="back" aria-label="Back 15 seconds">−15</button>
+      <button id="fwd" aria-label="Forward 15 seconds">+15</button>
+      <button id="rate" aria-label="Speed">1×</button>
+      <button id="sleep" aria-label="Sleep timer: off" title="Sleep timer">☾</button>
+      <button id="share" aria-label="Share this moment" title="Share this moment"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg></button>
+    </div>
+    <div class="status" id="pstat"></div>
+  </div></div>
+</div>
+<audio id="au" preload="metadata"></audio>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,t|0);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
+const hm=t=>{const h=t/3600|0,m=Math.round(t%3600/60);return h?`${h} h ${m} min`:`${m} min`};
+const RUN=/[\u0621-\u064A\u0671\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]+/g, LET=/[\u0621-\u064A\u0671]/;
+const OFF=100000, CH=1800, DUR={1:2504.5,2:21116.4,3:9000};
+const norm=t=>t.normalize('NFC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g,'').replace(/[ۥۦ]/g,'').replace(/[آأإٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^ء-ي ]/g,' ').replace(/\s+/g,' ').trim();
+const latin=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ʿʾ'’‘-]/g,'').toLowerCase().replace(/^(al|an|ar|as|at|ad|ash|az)\s*/,'');
+const close=(a,b)=>{if(a===b)return true;const t=x=>x.replace(/^(و|ف|ل|ب)/,'');if(a.length>4&&b.length>4&&t(a)===t(b))return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
+const short=t=>t.replace(/\s*·\s*Q\..*$/,'');
+const rng=r=>r.replace(/^.*·\s*/,'');
+const PLAY='M5 3l12 7-12 7z', PAUSE='M5 3h3.5v14H5zM11.5 3H15v14h-3.5z';
+/* Arabic shown only where it has been checked against the 1964 recording */
+const HEARD={1:p=>p<65};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+const setNight=on=>{document.documentElement.classList.toggle('night',on);$('night').setAttribute('aria-pressed',on);store.set('mf-night',on)};
+setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
+const T={
+en:{contents:'Contents',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
+ sub:"Volume One, in Shaykh Ibrāhīm's own voice",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
+ stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
+ aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
+ versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
+ play:'Play',pause:'Pause',back:'Back 15 seconds',fwd:'Forward 15 seconds',speed:'Speed',sleep:'Sleep timer',sleepoff:'Sleep timer: off',sleepmin:n=>`Sleep timer: ${n} minutes`,
+ stops:n=>`Stops in ${n} minutes`,sleepoffT:'Sleep timer off',sleptT:'Sleep timer: paused',share:'Share this moment',copied:(n,t)=>`Link copied: Lesson ${n} at ${t}`,
+ backvoice:'↓ Back to the voice',loading:'Loading…',tapagain:'Tap play again to start',shared:t=>`Shared moment · ${t} · press play`,ready:t=>`Ready to resume at ${t}`,
+ versestat:(s,v)=>`${s} ${v} · press play to hear it`,playhere:'Play from here',position:'Position in lesson',
+ verse:'Verse',opening:'Opening of the sūra',containing:q=>`Verses containing “${q}”`,none:'No verse found',try:'Try 2:255, Baqara 30, or a few Arabic words.',
+ notdemo:n=>`Lesson ${n}, not in this demo`,notin:'Not in the lessons',go:n=>`Lesson ${n} ›`,searching:'Searching…',
+ gloss:'machine gloss',noreading:'No reading for this word yet',root:'Root',sense:'Sense',hear:'▶ Hear it',lane:"Lane's entry",laneH:'Lane, Arabic–English Lexicon',
+ lanemore:'… the entry continues in Lane.',nolane:'No Lane entry for this root.',close:'Close',word:'Word',
+ save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
+ about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
+fr:{contents:'Sommaire',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'English',
+ sub:"Volume un, de la voix même du Shaykh Ibrāhīm",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
+ stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
+ aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
+ versesin:n=>`Versets de cette leçon · ${n}`,noar:"Le texte arabe de cette leçon paraîtra ici une fois vérifié sur l'enregistrement.",
+ play:'Lecture',pause:'Pause',back:'Reculer de 15 secondes',fwd:'Avancer de 15 secondes',speed:'Vitesse',sleep:'Minuterie',sleepoff:'Minuterie : désactivée',sleepmin:n=>`Minuterie : ${n} minutes`,
+ stops:n=>`Arrêt dans ${n} minutes`,sleepoffT:'Minuterie désactivée',sleptT:'Minuterie : en pause',share:'Partager ce moment',copied:(n,t)=>`Lien copié : leçon ${n} à ${t}`,
+ backvoice:'↓ Revenir à la voix',loading:'Chargement…',tapagain:'Touchez de nouveau lecture',shared:t=>`Moment partagé · ${t} · appuyez sur lecture`,ready:t=>`Prêt à reprendre à ${t}`,
+ versestat:(s,v)=>`${s} ${v} · appuyez sur lecture pour l'entendre`,playhere:"Écouter à partir d'ici",position:'Position dans la leçon',
+ verse:'Verset',opening:'Début de la sourate',containing:q=>`Versets contenant « ${q} »`,none:'Aucun verset trouvé',try:'Essayez 2:255, Baqara 30, ou quelques mots arabes.',
+ notdemo:n=>`Leçon ${n}, pas dans cette démo`,notin:'Hors des leçons',go:n=>`Leçon ${n} ›`,searching:'Recherche…',
+ gloss:'glose automatique',noreading:'Pas encore de lecture pour ce mot',root:'Racine',sense:'Sens',hear:'▶ Écouter',lane:'Article de Lane',laneH:'Lane, Arabic–English Lexicon',
+ lanemore:"… l'article continue dans Lane.",nolane:'Pas d’article de Lane pour cette racine.',close:'Fermer',word:'Mot',
+ save:'Enregistrer ce passage',unsave:'Retirer des passages enregistrés',savedT:'Enregistré. Ajoutez une note si vous le souhaitez.',removedT:'Retiré',notePh:'Votre note (facultatif)',noteSave:'Enregistrer la note',open:'Ouvrir',
+ about:'À propos',pos:{noun:'nom',verb:'verbe',adj:'adjectif','proper noun':'nom propre'}}};
+let lang=store.get('mf-lang')||'en';
+document.documentElement.classList.add('sahel');try{localStorage.removeItem('mf-pal')}catch{}
+const t=(k,...a)=>{const v=(T[lang][k]??T.en[k]);return typeof v==='function'?v(...a):v};
+function applyStatic(){
+  document.documentElement.lang=lang;
+  $('q').placeholder=t('search');$('q').setAttribute('aria-label',t('findverse'));
+  $('home').setAttribute('aria-label',t('contents'));$('night').setAttribute('aria-label',t('night'));
+  $('lang').textContent=lang==='en'?'FR':'EN';$('lang').setAttribute('aria-label',t('lang'));
+  $('back2').textContent=t('backvoice');$('seek').setAttribute('aria-label',t('position'));
+  $('back').setAttribute('aria-label',t('back'));$('fwd').setAttribute('aria-label',t('fwd'));$('rate').setAttribute('aria-label',t('speed'));
+  $('sleep').title=t('sleep');$('share').title=t('share');$('share').setAttribute('aria-label',t('share'));
+  $('pp').setAttribute('aria-label',au.paused?t('play'):t('pause'));$('card').setAttribute('aria-label',t('word'));
+}
+let IDX=null, VERSES=null, L=null, mode=store.get('mf-mode')||'both';
+const cache={};
+const load=async n=>cache[n]||(cache[n]=await (await fetch(`/app/data/${n}.json`)).json());
+const corners='<svg class="cn a"><use href="#corner"/></svg><svg class="cn b"><use href="#corner"/></svg><svg class="cn c"><use href="#corner"/></svg><svg class="cn e"><use href="#corner"/></svg>';
+const relT=(l,t)=>t>=OFF?(DUR[l.sura]-l.pt[0])+(t-OFF):t-l.pt[0];
+
+/* ---------- contents ---------- */
+function home(){
+  cancelAnimationFrame(raf);
+  $('results').innerHTML='';
+  const pos=store.get('mf-pos'), pl=pos&&IDX.lessons.find(l=>l.id===pos.id);
+  $('view').innerHTML=`
+  <section class="cover">
+    <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#latS)"/></svg>
+    <div class="chq"><div class="pan">
+      <svg class="d"><use href="#dots3"/></svg>
+      <div class="alk">منطق الفيضة</div>
+      <div class="am">للشيخ إبراهيم إنياس</div>
+      <svg class="flood" viewBox="0 0 240 34" aria-hidden="true"><g fill="none" stroke="#C9A84C" stroke-linecap="round"><path d="M4 10c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke-width="1.6"/><path d="M4 19c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke-width="1.2" opacity=".8"/><path d="M4 28c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke-width=".9" opacity=".55"/></g></svg>
+      <div class="en">MANṬIQ AL-FAYḌA</div>
+      <div class="sub">${t('sub')}</div>
+      <a class="go" href="#l${pl?pl.id:1}"><svg viewBox="0 0 20 20"><path d="${PLAY}"/></svg>${pl?t('cont',pl.id):t('begin')}</a>
+    </div></div>
+  </section>
+  ${pl?`<a class="cont" href="#l${pl.id}"><svg viewBox="-10 -10 20 20"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg><div><b>${t('lesson',pl.id)} · ${esc(short(pl.title))}</b><span>${t('stopped',fmt(pos.rel||0),fmt(pl.dur))}</span></div><i>${t('resume')}</i></a>`:''}
+  <section class="page">${corners}
+    <div class="rh">${t('contents')}</div>
+    <div class="toc">${IDX.lessons.map(l=>`
+      <a class="tr" href="#l${l.id}">
+        <div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>${l.id}</div>
+        <div><h3>${esc(short(l.title))}</h3><div class="m"><b>${esc(rng(l.range))}</b></div></div>
+        <div><div class="am">${esc(l.arTitle)}</div><div class="du">${hm(l.dur)}</div></div>
+      </a>`).join('')}</div>
+  </section>
+  ${savedList()}
+  <p class="note">${t('note')} <a href="#about">${t('aboutlink')}</a></p>`;
+  scrollTo(0,0);
+}
+
+/* ---------- about ---------- */
+function about(){
+  $('results').innerHTML='';
+  $('view').innerHTML=`
+  <section class="page">${corners}
+    <div class="rh">About</div>
+    <div class="ab">
+      <h2>The source</h2>
+      <p>This edition is built on the audio: Shaykh Ibrāhīm Niasse's recorded tafsīr sessions of 1964, preserved on cassette. The recordings are the manuscript, and everything here is read from them.</p>
+      <h2>The audio</h2>
+      <p>The cassette transfers have been cleaned to reduce hiss and static, without changing their timing or content.</p>
+      <h2>The Arabic</h2>
+      <p>The Arabic is transcribed from the recordings, from the original and the cleaned audio, and checked against the two printed editions of the Arabic text, the 2010 edition and the 2022 Tunis edition (Majmaʿ al-Yamāma). Where the recording and the print differ, the recording governs. The Arabic appears lesson by lesson as each is checked against the recording; the other lessons play with the English alone.</p>
+      <h2>The English</h2>
+      <p>The English is a draft translation by Amadu Kunateh, still under revision.</p>
+      <h2>Permissions</h2>
+      <p>The recordings are used with the permission of Shaykh Ibrāhīm's family, and the text with the permission of its rights holders.</p>
+      <h2>The Qurʾān</h2>
+      <p>Verse search uses the Qurʾān in the reading of Warsh ʿan Nāfiʿ.</p>
+      <p class="sig">niassetafsir.org · Manṭiq al-Fayḍa</p>
+    </div>
+  </section>`;
+  scrollTo(0,0);
+}
+
+/* ---------- lesson ---------- */
+function deco(s){return esc(s).replace(/(«[^»]*»|﴿[^﴾]*﴾)/g,'<span class="q">$1</span>')}
+function wrapWords(p,times){
+  const runs=[];let m;RUN.lastIndex=0;while((m=RUN.exec(p))){if(LET.test(m[0]))runs.push(m)}
+  const n=runs.length,k=times?times.length:0;let out='',last=0,inQ=false;
+  const seg=s=>{let r='';for(const ch of s){if(ch==='«'||ch==='﴿'){r+=(inQ?'':'<span class="q">')+esc(ch);inQ=true}else if(ch==='»'||ch==='﴾'){r+=esc(ch)+(inQ?'</span>':'');inQ=false}else r+=esc(ch)}return r};
+  runs.forEach((m,j)=>{
+    out+=seg(p.slice(last,m.index));
+    const t=k?times[n===k?j:Math.round(j*(k-1)/Math.max(n-1,1))]:null;
+    const x=k?(n===k?j:Math.round(j*(k-1)/Math.max(n-1,1))):j;
+    out+=`<span class="w" data-x="${x}"${t!=null?` data-t="${t}"`:''}>${esc(m[0])}</span>`;
+    last=m.index+m[0].length;
+  });
+  out+=seg(p.slice(last));if(inQ)out+='</span>';
+  return out;
+}
+async function lesson(id,verse){
+  $('results').innerHTML='';
+  L=await load('l'+id);
+  const heard=HEARD[L.id]||(()=>false);L.anyAr=!!HEARD[L.id];
+  const tbtn=i=>`<button class="t" data-seek="${L.pt[i]}" aria-label="${t('playhere')}"><svg viewBox="-11 -11 22 22"><polygon points="0,-10 2.9,-7 7.1,-7.1 7,-2.9 10,0 7,2.9 7.1,7.1 2.9,7 0,10 -2.9,7 -7.1,7.1 -7,2.9 -10,0 -7,-2.9 -7.1,-7.1 -2.9,-7"/></svg>${fmt(relT(L,L.pt[i]))}</button>`;
+  $('view').innerHTML=`
+  <section class="page">${corners}
+    <div class="rh">${t('rh',L.id)}</div>
+    <div class="lt">
+      <div class="alk">${esc(L.arTitle)}</div>
+      <h1>${esc(short(L.title))}</h1>
+      <div class="r">${esc(rng(L.range))}</div>
+      <svg class="d"><use href="#dots3"/></svg>
+    </div>
+    ${vlist()}
+    ${offBtn()}
+    ${L.anyAr?'':`<p class="noar">${t('noar')}</p>`}
+    <div class="seg"${L.anyAr?'':' hidden'}><div role="group" aria-label="Show">
+      <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button>
+    </div></div>
+    <div id="text" class="mode-${mode}">${L.blocks.map((b,bi)=>`
+      <div class="blk" id="b${bi}">${ayat(b[0])}<button class="bm${isSaved(L.id,bi)?' on':''}" data-bm="${bi}" aria-pressed="${isSaved(L.id,bi)}" aria-label="${isSaved(L.id,bi)?t('unsave'):t('save')}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><div class="nt" id="nt${bi}">${noteHtml(L.id,bi)}</div>
+        <div class="arc ar" lang="ar">${b[0].map(i=>heard(i)?`<p id="p${i}">${tbtn(i)}${wrapWords(L.ar[i],L.words[i])}</p>`:`<p id="p${i}" hidden></p>`).join('')}</div>
+        <div class="en" lang="en">${b[1].map(i=>`<p>${L.en[i]}</p>`).join('')}</div>
+      </div>`).join('')}</div>
+  </section>`;
+  setMode(L.anyAr?mode:'en',!L.anyAr);
+  document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  $('aa').onclick=()=>{size=size>=2?-1:size+1;setSize()};
+  document.querySelectorAll('.vl button').forEach(b=>b.onclick=()=>goVerse(b.dataset.v));
+  PL.open(L);offInit(L);
+  if(JUMP!=null){const jt=JUMP;JUMP=null;await PL.at(jt);lastP=-1;tick(jt);showCurrent(true);stat(t('shared',fmt(relT(L,jt))))}
+  else if(verse){await goVerse(verse)}
+  else{scrollTo(0,0);const pos=store.get('mf-pos');if(pos&&pos.id===L.id&&pos.t>L.pt[0]+5){await PL.at(pos.t);showCurrent(true);stat(t('ready',fmt(relT(L,pos.t))))}}
+}
+function setMode(m,tmp){if(!tmp){mode=m;store.set('mf-mode',m)}const t=$('text');if(t)t.className='mode-'+m;document.querySelectorAll('.seg button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+let size=store.get('mf-size')||0;
+function setSize(){document.documentElement.dataset.size=size;store.set('mf-size',size)}
+setSize();
+function vlist(){
+  const vs=Object.keys(L.verses).map(k=>k.split(':').map(Number)).filter(([s,a])=>lessonFor(s,a)===L.id).sort(cmp);
+  if(!vs.length)return'';
+  return `<details class="vl"><summary>${t('versesin',vs.length)}</summary><div>${vs.map(([s,a])=>`<button data-v="${s}:${a}">${s}:${a}</button>`).join('')}</div></details>`;
+}
+
+/* the āyāt each passage takes up, in full, at its head */
+const AD='٠١٢٣٤٥٦٧٨٩',arn=n=>String(n).replace(/\d/g,d=>AD[d]);
+function ayat(arIdx){
+  const set=new Set(arIdx);
+  const vs=Object.entries(L.verses).filter(([v,p])=>set.has(p)&&L.vt[v]).map(([v])=>v.split(':').map(Number)).sort(cmp);
+  if(!vs.length)return'';
+  // label: runs of consecutive āyāt in one sūra, e.g. Q 2:6–7, 2:9
+  const runs=[];for(const [s2,a] of vs){const r=runs[runs.length-1];if(r&&r.s===s2&&a===r.b+1)r.b=a;else runs.push({s:s2,a,b:a})}
+  const lab='Q '+runs.map(r=>r.a===r.b?`${r.s}:${r.a}`:`${r.s}:${r.a}–${r.b}`).join(', ');
+  return `<div class="ay" lang="ar">${vs.map(([s2,a])=>`<span class="av">${esc(L.vt[s2+':'+a])} <span class="an">﴿${arn(a)}﴾</span></span>`).join(' ')}<span class="ar2" lang="en">${lab}</span></div>`;
+}
+
+/* saved passages and notes, kept on this phone */
+const bmAll=()=>store.get('mf-bm')||{};
+const isSaved=(l,bi)=>!!bmAll()[l+'-'+bi];
+function noteHtml(l,bi){const b=bmAll()[l+'-'+bi];if(!b)return'';
+  return `<textarea id="nta${bi}" rows="2" placeholder="${t('notePh')}" aria-label="${t('notePh')}">${esc(b.note||'')}</textarea><button data-nsave="${bi}">${t('noteSave')}</button>`}
+function toggleSave(bi){const all=bmAll(),k=L.id+'-'+bi,btn=document.querySelector(`[data-bm="${bi}"]`);
+  if(all[k]){delete all[k];toast(t('removedT'))}
+  else{const b=L.blocks[bi],first=b[0][0],en=(L.en[b[1][0]]||'').replace(/<[^>]+>/g,'');
+    all[k]={l:L.id,bi,t:Math.round(L.pt[first]),ex:en.slice(0,140),note:'',ts:Date.now()};toast(t('savedT'))}
+  store.set('mf-bm',all);const on=!!all[k];btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?t('unsave'):t('save'));
+  $('nt'+bi).innerHTML=noteHtml(L.id,bi);if(on)$('nta'+bi)?.focus()}
+function savedList(){const all=Object.values(bmAll()).sort((a,b)=>a.l-b.l||a.bi-b.bi);if(!all.length)return'';
+  return `<section class="page sv">${corners}<div class="rh">${t('saved')}</div>${all.map(b=>{const l=IDX.lessons.find(x=>x.id===b.l);
+    return `<a class="svr" href="#l${b.l}-t${b.t}"><b>${t('lesson',b.l)} · ${esc(short(l?.title||''))}</b><span>${esc(b.ex)}${b.ex.length>=140?'…':''}</span>${b.note?`<i>${esc(b.note)}</i>`:''}</a>`}).join('')}</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b){e.stopPropagation();toggleSave(+b.dataset.bm);return}
+  const n=e.target.closest('[data-nsave]');if(n){const bi=+n.dataset.nsave,all=bmAll(),k=L.id+'-'+bi;if(all[k]){all[k].note=$('nta'+bi).value.trim();store.set('mf-bm',all);toast(t('savedT').split('.')[0])}}},true);
+
+/* find the verse's own words inside its passage */
+async function goVerse(v){
+  const p=paraFor(L,v), el=$('p'+p);if(!el)return;
+  VERSES=VERSES||await load('verses');
+  const want=norm(VERSES[v]||'').split(' ').filter(Boolean);
+  const ws=[...el.querySelectorAll('.w')], got=ws.map(w=>norm(w.textContent));
+  // longest in-order chain of the verse's words, glosses of up to six words allowed between them
+  const best=new Map();let top={n:0,s:-1,e:-1};
+  for(let i=0;i<got.length;i++)for(let j=0;j<want.length;j++){
+    if(!close(got[i],want[j]))continue;
+    let cur={n:1,s:i};
+    for(let di=1;di<=7&&i-di>=0;di++)for(let dj=1;dj<=2&&j-dj>=0;dj++){const q=best.get((i-di)*4096+j-dj);if(q&&q.n+1>cur.n)cur={n:q.n+1,s:q.s}}
+    best.set(i*4096+j,cur);if(cur.n>top.n)top={n:cur.n,s:cur.s,e:i};
+  }
+  const ok=top.n>=Math.min(want.length,3);
+  if(mode==='en'&&L.anyAr&&!el.hidden)setMode('both');
+  let target=el;
+  if(ok){
+    const span=ws.slice(top.s,top.e+1);
+    span.forEach(w=>w.classList.add('found'));setTimeout(()=>span.forEach(w=>w.classList.remove('found')),5000);
+    target=span[0];
+    const t=+(span.find(w=>w.dataset.t)?.dataset.t??L.pt[p]);await PL.at(t);
+  }else await PL.at(L.pt[p]);
+  (target.hidden||!target.offsetParent?el.closest('.blk'):target).scrollIntoView({block:'center'});
+  stat(t('versestat',IDX.suras[v.split(':')[0]],v));
+}
+
+/* ---------- player ---------- */
+const au=$('au');
+function stat(s){$('pstat').textContent=s||''}
+const PL={cur:null,rec:0,chunk:-1,part:0,ri:1,rates:[0.8,1,1.2,1.5],
+  time(){return this.part*OFF+this.chunk*CH+au.currentTime},
+  async place(t){const c=this.cur,p=Math.floor(t/OFF),T=t-p*OFF,r=c.sura+p,k=Math.floor(T/CH);
+    if(k>=(IDX.rec[r]?.n??0))return false;
+    if(r!==this.rec||k!==this.chunk){this.rec=r;this.chunk=k;this.part=p;au.src=`/app/audio/r${r}_${k}.mp3`;
+      await new Promise(res=>{const f=()=>{au.removeEventListener('loadedmetadata',f);res()};au.addEventListener('loadedmetadata',f);au.load()});
+      au.playbackRate=this.rates[this.ri]}
+    au.currentTime=Math.max(0,T-k*CH);return true},
+  open(l){this.cur=l;this.rec=0;this.chunk=-1;lastP=-1;lastW=null;au.pause();au.removeAttribute('src');
+    $('player').classList.add('show');$('plab').textContent=`${t('lesson',l.id)} · ${short(l.title)}`;stat('');tick(l.pt[0]);meta()},
+  async at(tt,play){if(!this.cur)return;stat(t('loading'));const ok=await this.place(tt);stat('');if(ok&&play){try{await au.play()}catch{}}tick(tt)},
+  async toggle(){if(!this.cur)return;if(au.paused){if(this.chunk<0)await this.place(this.cur.pt[0]);try{await au.play()}catch{stat(t('tapagain'))}}else au.pause()},
+  skip(d){if(this.chunk>=0)this.at(this.time()+d,!au.paused)},
+  rate(){this.ri=(this.ri+1)%this.rates.length;au.playbackRate=this.rates[this.ri];$('rate').textContent=this.rates[this.ri]+'×'}
+};
+au.addEventListener('ended',async()=>{const c=PL.cur;if(!c)return;const t=PL.time();if(t>=c.end-1)return;
+  const p=Math.floor(t/OFF),T=t-p*OFF,k=Math.floor(T/CH)+1;
+  await PL.at(k<(IDX.rec[c.sura+p]?.n??0)?p*OFF+k*CH:(p+1)*OFF,true)});
+au.addEventListener('play',()=>{$('ppi').setAttribute('d',PAUSE);$('pp').setAttribute('aria-label',t('pause'));follow=true;$('back2').classList.remove('show');loop();ms('playing')});
+au.addEventListener('pause',()=>{$('ppi').setAttribute('d',PLAY);$('pp').setAttribute('aria-label',t('play'));save();ms('paused')});
+au.addEventListener('waiting',()=>stat(t('loading')));
+au.addEventListener('playing',()=>stat(''));
+$('pp').onclick=()=>PL.toggle();
+$('back').onclick=()=>PL.skip(-15);$('fwd').onclick=()=>PL.skip(15);$('rate').onclick=()=>PL.rate();
+
+/* share a moment */
+const BASE='https://niassetafsir.org/app';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),3500)}
+$('share').onclick=async()=>{const c=PL.cur;if(!c)return;const t=PL.chunk>=0?Math.round(PL.time()):Math.round(c.pt[0]);
+  const url=`${BASE}#l${c.id}-t${t}`;
+  try{await navigator.clipboard.writeText(url);toast(T[lang].copied(c.id,fmt(relT(c,t))))}catch{toast(url)}};
+
+/* sleep timer */
+const SLEEP=[0,15,30,60];let si=0,sleepAt=0;
+$('sleep').onclick=()=>{si=(si+1)%SLEEP.length;sleepAt=SLEEP[si]?Date.now()+SLEEP[si]*60000:0;
+  $('sleep').textContent=SLEEP[si]?`☾ ${SLEEP[si]}`:'☾';$('sleep').setAttribute('aria-label',SLEEP[si]?t('sleepmin',SLEEP[si]):t('sleepoff'));
+  toast(SLEEP[si]?t('stops',SLEEP[si]):t('sleepoffT'))};
+setInterval(()=>{if(sleepAt&&Date.now()>=sleepAt){sleepAt=0;si=0;$('sleep').textContent='☾';au.pause();toast(t('sleptT'))}},5000);
+
+/* warm the next piece of audio so the change-over is quick */
+let warmed='';
+au.addEventListener('timeupdate',()=>{if(PL.chunk<0||au.duration-au.currentTime>40)return;
+  const r=PL.rec,k=PL.chunk+1,n=IDX.rec[r]?.n??0,next=k<n?`/app/audio/r${r}_${k}.mp3`:(IDX.rec[r+1]?`/app/audio/r${r+1}_0.mp3`:'');
+  if(next&&next!==warmed){warmed=next;const a=new Audio();a.preload='auto';a.src=next;a.load()}});
+
+/* remember the place */
+function save(){const c=PL.cur;if(c&&PL.chunk>=0){const t=PL.time();store.set('mf-pos',{id:c.id,t:Math.round(t),rel:Math.round(prog(t)*total())})}}
+setInterval(()=>{if(!au.paused)save()},5000);
+addEventListener('pagehide',save);
+
+/* lock-screen and headphone controls */
+function meta(){if(!('mediaSession' in navigator)||!PL.cur)return;try{
+  navigator.mediaSession.metadata=new MediaMetadata({title:`Lesson ${PL.cur.id} · ${short(PL.cur.title)}`,artist:'Shaykh Ibrāhīm Niasse',album:'Manṭiq al-Fayḍa'});
+  const h={play:()=>PL.toggle(),pause:()=>au.pause(),seekbackward:()=>PL.skip(-15),seekforward:()=>PL.skip(15)};
+  for(const k in h)navigator.mediaSession.setActionHandler(k,h[k]);}catch{}}
+function ms(s){try{navigator.mediaSession.playbackState=s}catch{}}
+
+/* progress across the lesson's stretch of recording */
+function segs(c){const a=c.pt[0],b=c.end;return b<OFF?[[a,b]]:[[a,DUR[c.sura]],[OFF,b]]}
+function total(){return PL.cur?segs(PL.cur).reduce((s,[a,b])=>s+b-a,0):0}
+function prog(t){const S=segs(PL.cur);let x=0;for(const[a,b] of S){if(t>=b)x+=b-a;else if(t>=a)x+=t-a}return Math.max(0,Math.min(1,x/total()))}
+function fromProg(f){let x=f*total();for(const[a,b] of segs(PL.cur)){if(x<=b-a)return a+x;x-=b-a}return PL.cur.end}
+let dragging=false;
+const showT=f=>{const T=total();$('seek').style.setProperty('--p',(f*100).toFixed(2)+'%');$('ptime').textContent=fmt(f*T)+' / '+fmt(T)};
+$('seek').addEventListener('input',()=>{dragging=true;showT($('seek').value/1000)});
+$('seek').addEventListener('change',()=>{dragging=false;PL.at(fromProg($('seek').value/1000),!au.paused)});
+
+/* following the voice; the reader's own scrolling pauses it */
+let raf=0,lastP=-1,lastW=null,follow=true,auto=0;
+function loop(){cancelAnimationFrame(raf);const f=()=>{if(au.paused)return;tick(PL.time());raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const userScroll=()=>{if(!au.paused&&follow&&Date.now()-auto>700){follow=false;$('back2').classList.add('show')}};
+addEventListener('wheel',userScroll,{passive:true});addEventListener('touchmove',userScroll,{passive:true});
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&e.target===document.body)userScroll()});
+function showCurrent(now){const el=$('p'+lastP);if(!el)return;auto=Date.now();(mode==='en'||el.hidden||!L.anyAr?el.closest('.blk'):(lastW||el)).scrollIntoView({block:'center',behavior:now?'auto':'smooth'})}
+$('back2').onclick=()=>{follow=true;$('back2').classList.remove('show');showCurrent()};
+function tick(t){
+  const c=PL.cur;if(!c||!$('text'))return;
+  if(!dragging)$('seek').value=Math.round(prog(t)*1000),showT(prog(t));
+  let p=0;for(let i=0;i<c.pt.length;i++){if(c.pt[i]<=t+0.05)p=i;else break}
+  if(p!==lastP){document.querySelector('.blk.now')?.classList.remove('now');const el=$('p'+p);
+    if(el){el.closest('.blk').classList.add('now')}lastP=p;if(follow&&!au.paused)showCurrent()}
+  const el=$('p'+p);let on=null;
+  if(el&&c.words[p])for(const w of el.querySelectorAll('.w[data-t]')){if(+w.dataset.t<=t+0.05)on=w;else break}
+  if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){follow=true;$('back2').classList.remove('show');PL.at(+b.dataset.seek,true);return}
+  const w=e.target.closest('.w');if(w&&L){openCard(w);return}
+  if(!e.target.closest('#card')&&$('card').classList.contains('show'))closeCard()});
+
+/* ---------- word card ---------- */
+const NO_ROOT=new Set(['preposition','conjunction','pronoun','demonstrative','relative pronoun','question word','particle','negation','article','interjection','part_fut','part_voc','quantifier','abbreviation']);
+const BW={'ء':'A','ا':'A','أ':'A','إ':'A','آ':'A','ب':'b','ت':'t','ث':'v','ج':'j','ح':'H','خ':'x','د':'d','ذ':'*','ر':'r','ز':'z','س':'s','ش':'$','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'E','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'y','ؤ':'w','ئ':'y'};
+const POS={noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'};
+let picked=null;
+function closeCard(){$('card').classList.remove('show');picked?.classList.remove('pick');picked=null}
+async function openCard(w){
+  picked?.classList.remove('pick');picked=w;w.classList.add('pick');
+  const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
+  let rootKey=null;
+  if(fx)rootKey=fx[0]||fx[1];
+  else if(v&&v[1]&&!NO_ROOT.has(v[2])){const RM=await load('rootmap');const m=RM[v[1]+'|'+v[0]]||RM[v[1]];if(m)rootKey=m[0]||m[1]}
+  const RG=rootKey?await load('rootgloss'):{};const sense=rootKey&&RG[rootKey];
+  const bw=rootKey?[...rootKey].map(c=>BW[c]||'').join(''):'';
+  const t=w.dataset.t;
+  $('card').innerHTML=`<button class="x" aria-label="${t('close')}">×</button>
+    <div class="wd">${esc(w.textContent)}</div>
+    ${v?`<div class="lm"><span class="am">${esc(v[0])}</span> · ${esc(t('pos')[v[2]]||v[2])}</div><div class="gl">${esc(v[3])}<small>${t('gloss')}</small></div>`:`<div class="gl"><small>${t('noreading')}</small></div>`}
+    ${rootKey?`<div class="rt"><span class="k">${t('root')}</span><span class="r">${esc([...rootKey].join(' '))}</span>${sense?`<span class="k">${t('sense')}</span><span class="s">${esc(sense[0])} <small>— ${sense[1]==='lane'?'Lane':'checked'}</small></span>`:''}</div>`:''}
+    <div class="acts">${t?`<button class="pri" data-hear="${t}">${t('hear')}</button>`:''}${rootKey?`<button data-lane="${esc(rootKey)}">${t('lane')}</button>`:''}${bw?`<a href="http://ejtaal.net/aa/#bwq=${encodeURIComponent(bw)}" target="_blank" rel="noopener">Hans Wehr ↗</a>`:''}</div>
+    <div class="lane" id="lanebox"></div>`;
+  $('card').classList.add('show');
+}
+$('card').addEventListener('click',async e=>{
+  e.stopPropagation();
+  if(e.target.closest('.x')){closeCard();return}
+  const h=e.target.closest('[data-hear]');if(h){const t=+h.dataset.hear;closeCard();follow=true;$('back2').classList.remove('show');PL.at(t,true);return}
+  const b=e.target.closest('[data-lane]');if(b){const k=b.dataset.lane,box=$('lanebox');box.innerHTML=`<p><i>${t('loading')}</i></p>`;
+    const I=await load('lane/index'),n=I[k[0]],sh=n!=null?await load('lane/'+n):{},en=sh[k];
+    box.innerHTML=en?`<h4>${t('laneH')}</h4><p>${esc(en.t)}${en.f>en.t.length?` <i>${t('lanemore')}</i>`:''}</p>`:`<p><i>${t('nolane')}</i></p>`;b.remove()}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+
+/* ---------- verse search ---------- */
+const cmp=(a,b)=>a[0]-b[0]||a[1]-b[1];
+function lessonUrls(L){const nums=L.pt.filter(x=>x!=null);const a=Math.min(...nums),b=Math.max(L.end||0,...nums)+60;const u=new Set();
+  for(let x=a;x<=b;x+=300){const p=Math.floor(x/OFF),T=x-p*OFF,r=L.sura+p;if(DUR[r]&&T>DUR[r])continue;u.add(`/app/audio/r${r}_${Math.floor(T/CH)}.mp3`)}return[...u]}
+function offBtn(){if(!('caches' in window)||!navigator.serviceWorker)return'';return`<p class="off"><button id="offb" type="button">${lang==='fr'?'Garder cette leçon hors ligne':'Keep this lesson for offline'}</button> <span id="offs"></span></p>`}
+async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),c=await caches.open('mfa-audio');
+  const have=async()=>{for(const u of us)if(!await c.match(u))return false;return true};
+  const done=()=>{b.hidden=true;$('offs').textContent=lang==='fr'?'Cette leçon est gardée sur ce téléphone.':'This lesson is kept on this phone.'};
+  if(await have())return done();
+  b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':'Could not save. Try again when online.'}}}
+function lessonFor(s,a){for(const[k,[st,en]] of Object.entries(IDX.ranges)){if(cmp([s,a],st)>=0&&cmp([s,a],en)<=0)return+k}return null}
+function paraFor(l,v){
+  if(l.verses[v]!=null)return l.verses[v];
+  const t=v.split(':').map(Number);let best=0,bv=null;
+  for(const[k,p] of Object.entries(l.verses)){const x=k.split(':').map(Number);
+    if(lessonFor(...x)===l.id&&cmp(x,t)<=0&&(!bv||cmp(x,bv)>0)){bv=x;best=p}}
+  return best;
+}
+function suraByName(q){const t=latin(q);if(!t)return null;let hit=null;for(const[n,name] of Object.entries(IDX.suras)){const nm=latin(name);if(nm===t)return+n;if(!hit&&nm.startsWith(t))hit=+n}return hit}
+async function search(q){
+  q=q.trim();const box=$('results');if(!q){box.innerHTML='';return}
+  let refs=[],title='';
+  const m=q.match(/^(\d{1,3})\s*[:.\s]\s*(\d{1,3})$/), nm=q.match(/^([A-Za-zāīūḥṣḍṭẓʿʾ'’\- ]+?)\s*(\d{1,3})?$/);
+  if(m){refs=[[+m[1],+m[2]]];title=t('verse')}
+  else if(/^\d{1,3}$/.test(q)){refs=[[+q,1]];title=t('opening')}
+  else if(nm&&!/[ء-ي]/.test(q)){const s=suraByName(nm[1]);if(s){refs=[[s,+(nm[2]||1)]];title=nm[2]?t('verse'):t('opening')}}
+  if(!refs.length&&/[ء-ي]/.test(q)){
+    box.innerHTML=`<div class="res"><h2>${t('searching')}</h2></div>`;
+    VERSES=VERSES||await load('verses');
+    if(!VERSES._n){VERSES._n={};for(const k in VERSES)if(k!=='_n')VERSES._n[k]=norm(VERSES[k])}
+    const nq=norm(q);for(const k in VERSES._n){if(VERSES._n[k].includes(nq)){refs.push(k.split(':').map(Number));if(refs.length>=25)break}}
+    title=t('containing',q);
+  }
+  refs=refs.filter(([s,a])=>IDX.ayat[s]&&a>=1&&a<=IDX.ayat[s]);
+  if(!refs.length){box.innerHTML=`<div class="res"><h2>${t('none')}</h2><div class="ri"><span class="out">${t('try')}</span></div></div>`;return}
+  VERSES=VERSES||await load('verses');
+  box.innerHTML=`<div class="res"><h2>${esc(title)}</h2>${refs.map(([s,a])=>{const v=`${s}:${a}`,ln=lessonFor(s,a),inDemo=ln&&ln<=9;
+    return `<div class="ri"><span class="ref">${esc(IDX.suras[s])} ${v}</span><span class="ar">${esc(VERSES[v]||'')}</span>${
+      inDemo?`<button data-go="${ln}|${v}">${t('go',ln)}</button>`:`<span class="out">${ln?t('notdemo',ln):t('notin')}</span>`}</div>`}).join('')}</div>`;
+  box.scrollIntoView({block:'start'});
+}
+$('sform').addEventListener('submit',e=>{e.preventDefault();$('q').blur();search($('q').value)});
+$('results').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[ln,v]=b.dataset.go.split('|');GO=v;if(location.hash==='#l'+ln)route();else location.hash='l'+ln});
+$('home').onclick=()=>{if(location.hash)location.hash='';else home()};
+
+/* ---------- routing ---------- */
+let GO=null,JUMP=null;
+$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';store.set('mf-lang',lang);applyStatic();const y=scrollY;const keep=PL.cur&&!au.paused;if(location.hash.startsWith('#l')&&L){const t0=PL.chunk>=0?Math.round(PL.time()):null;const was=!au.paused;lesson(L.id).then(async()=>{if(t0!=null){await PL.at(t0,was)}scrollTo(0,y)})}else route()};
+function route(){const h=location.hash.slice(1);if(h==='about'){au.pause();$('player').classList.remove('show');about();return}
+  const m=h.match(/^l([1-9])(?:-t(\d+))?$/),vv=h.match(/^v(\d{1,3})-(\d{1,3})$/);
+  if(vv){const s=+vv[1],a=+vv[2],ln=lessonFor(s,a);if(ln&&ln<=9){GO=`${s}:${a}`;location.replace('#l'+ln);return}$('q').value=`${s}:${a}`;home();search(`${s}:${a}`);return}
+  if(m&&m[2]){const t=+m[2];JUMP=t;}
+  if(m){const v=GO;GO=null;lesson(+m[1],v)}else{save();au.pause();$('player').classList.remove('show');$('back2').classList.remove('show');home()}}
+addEventListener('hashchange',route);
+(async()=>{applyStatic();$('view').innerHTML=`<p class="note">${t('loading')}</p>`;IDX=await load('index');route()})();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/app/sw.js',{scope:'/app'}).catch(()=>{}));</script>
+</body>
+</html>

@@ -112,6 +112,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.hostname === 'utfs.io') { e.respondWith(savedAudio(req, req.url)); return; }
   if (url.origin !== self.location.origin) return;          // recordings and other hosts: untouched
+  if (url.pathname === '/app' || url.pathname.startsWith('/app/')) return; // the phone app has its own worker
   if (req.headers.has('range')) return;                     // audio seeking: untouched
   if (url.pathname.startsWith('/api/')) return;             // live endpoints: untouched
 

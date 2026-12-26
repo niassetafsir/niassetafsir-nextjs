@@ -1,0 +1,35 @@
+// Manṭiq al-Fayḍa app (/app). Text and data are kept as they are used;
+// audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
+// and range requests (which the audio player makes) are answered from it.
+const V='mfa-v1', AUDIO='mfa-audio';
+const SHELL=['/app','/app/fonts.css','/app/manifest.webmanifest','/app/data/index.json','/app/data/verses.json','/app/data/rootmap.json','/app/data/rootgloss.json','/app/data/lane/index.json',
+  '/app/f/alkalami-arabic-400-normal.woff2','/app/f/alkalami-extra-400-normal.woff2','/app/f/gentium-book-plus-latin-400-italic.woff2','/app/f/gentium-book-plus-latin-400-normal.woff2','/app/f/gentium-book-plus-latin-700-normal.woff2','/app/f/gentium-book-plus-latin-ext-400-italic.woff2','/app/f/gentium-book-plus-latin-ext-400-normal.woff2','/app/f/gentium-book-plus-latin-ext-700-normal.woff2','/app/f/harmattan-arabic-400-normal.woff2','/app/f/harmattan-arabic-700-normal.woff2','/app/f/harmattan-extra-400-normal.woff2','/app/f/harmattan-extra-700-normal.woff2','/app/data/l1.json','/app/data/l2.json','/app/data/l3.json','/app/data/l4.json','/app/data/l5.json','/app/data/l6.json','/app/data/l7.json','/app/data/l8.json','/app/data/l9.json'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mfa-v')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+async function audio(req){
+  const c=await caches.open(AUDIO), url=new URL(req.url).pathname;
+  let hit=await c.match(url);
+  if(!hit){
+    const range=req.headers.get('range');
+    try{const r=await fetch(url);if(r.ok&&r.status===200){c.put(url,r.clone());hit=r}else return fetch(req)}
+    catch{return new Response('',{status:504})}
+    if(!range)return hit;
+  }
+  const range=req.headers.get('range');
+  if(!range)return hit;
+  const buf=await hit.clone().arrayBuffer(), n=buf.byteLength;
+  const m=/bytes=(\d*)-(\d*)/.exec(range)||[];let s=m[1]?+m[1]:0,end=m[2]?+m[2]:n-1;if(!m[1]&&m[2]){s=n-+m[2];end=n-1}
+  end=Math.min(end,n-1);if(s>end)return new Response('',{status:416,headers:{'Content-Range':`bytes */${n}`}});
+  return new Response(buf.slice(s,end+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Length':String(end-s+1),'Content-Range':`bytes ${s}-${end}/${n}`,'Accept-Ranges':'bytes'}});
+}
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin||!u.pathname.startsWith('/app')||e.request.method!=='GET')return;
+  if(u.pathname.startsWith('/app/audio/')){e.respondWith(audio(e.request));return}
+  const key=e.request.mode==='navigate'?'/app':u.pathname;
+  e.respondWith(caches.open(V).then(async c=>{
+    const hit=await c.match(key);
+    const net=fetch(e.request).then(r=>{if(r.ok)c.put(key,r.clone());return r}).catch(()=>hit);
+    return hit||net;
+  }));
+});
