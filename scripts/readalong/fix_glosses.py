@@ -78,6 +78,27 @@ def analyse(w):
         if b.endswith(s) and b[:-len(s)] in FIX: return b[:-len(s)], g, t
     return None
 total = 0
+
+# AK's house renderings on every card (Dec 2026). "Allah", never "God": for Shaykh
+# Ibrāhīm, Allah is a personal Name. awliyāʾ are friends of Allah, ʿabd a slave,
+# insān a human, iẓhār "show", ʿārif "recognizer". Applied to the analyser's
+# English in place, so it holds however the glossary was built.
+HOUSE = [
+    (r'\b(?:Allah, God|God, Allah)\b', 'Allah (the personal Name)'),
+    (r'oh God!, dear God', 'O Allah!'),
+    (r'\bGod-fearing\b', 'Allah-fearing'),
+    (r'\bGod\b', 'Allah'),
+    (r'\bhuman beings\b', 'humans'), (r'\bhuman being\b', 'human'),
+    (r'\bsaints\b', 'friends of Allah'), (r'\bsaint\b', 'friend of Allah'),
+    (r'\bgnostics?\b', 'recognizer'),
+]
+ROOT_HOUSE = {'ع ب د': [(r'\bservants\b', 'slaves'), (r'\bservant\b', 'slave')],
+              'ظ ه ر': [(r'\bmanifest(ed|s|ing)?\b', lambda m: 'show' + {'ed': 'ed', 's': 's', 'ing': 'ing', None: ''}[m.group(1)])]}
+def house(v):
+    lem, root, pos, gl = v
+    for a, b in HOUSE + ROOT_HOUSE.get(root, []): gl = re.sub(a, b, gl)
+    return [lem, root, pos, gl]
+
 for L in range(1, 57):
     f = f'{R}/public/readalong/{L}.json'; d = json.load(open(f))
     les = json.load(open(f'{R}/src/data/lessons/{L:02d}.json'))
@@ -96,6 +117,9 @@ for L in range(1, 57):
             if list(v) == d['v'][ids[j]]: continue
             if v not in idx: idx[v] = len(d['v']); d['v'].append(list(v))
             ids[j] = idx[v]; n += 1
+    for k, v in enumerate(d['v']):
+        h = house(v)
+        if h != v: d['v'][k] = h; n += 1
     if n: json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     total += n
 print('corrected', total, 'words')

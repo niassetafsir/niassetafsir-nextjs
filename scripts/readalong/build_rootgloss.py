@@ -41,6 +41,7 @@ def keys(r):
 def clean(s):
     s = re.sub(r'\(\s*[,;]?\s*\)', '', s); s = re.sub(r'\s+([,.;])', r'\1', s); s = re.sub(r',\s*,', ',', s)
     s = re.sub(r'\s+', ' ', s).strip(' ,;')
+    s = re.sub(r'\bGod\b', 'Allah', s)   # AK: Allah, never God, on his site
     if len(s) > 110: s = s[:s.rfind(' ', 0, 110)].rstrip(' ,;') + ' …'
     return s
 roots = {r for v in rm.values() for r in v if r}
