@@ -56,13 +56,24 @@ def terms(t, ar):
     t = re.sub(r'\bGod\b', 'Allah', t)
     t = re.sub(r'\bthe saints\b', 'the friends of Allah', t)
     t = t.replace('None manifests it at its time', 'None makes it appear at its time')   # Q 7:187 lā yujallīhā
-    return manifest(t, ar)
+    t = manifest(t, ar)
+    # AK: ẓahara is "show", jalā is "appear". Where the Arabic has ẓ-h-r and neither jalā nor badā, the draft's "appear" is ẓahara.
+    if re.search(r'ظهر|ظهور|ظاهر|أظهر|تظهر|يظهر', ar) and not re.search(r'تجل|يجلي|انجل|جلاء|جلاه|جلوة|بدا|يبدو|تبدو|بدت|يبدي', ar):
+        t = re.sub(r'\bbecame apparent\b', 'showed', t); t = re.sub(r'\bbecome apparent\b', 'show', t)
+        t = re.sub(r'\bapparent sense\b', 'outward sense', t)
+        t = re.sub(r'\bmade to appear\b', 'made to show', t)
+        for a, b in (('appearing', 'showing'), ('appeared', 'showed'), ('appears', 'shows'), ('appear', 'show')):
+            t = re.sub(r'\b' + a + r'\b', b, t)
+    t = re.sub(r'\b(has|have|had)( not| not yet| yet)? showed\b', r'\1\2 shown', t)
+    t = t.replace('as shows in the verse', 'as is shown in the verse')
+    t = t.replace('her innocence would never have appeared', 'her innocence would never have shown')
+    return t
 
 def clean(t):
     p = fix_para('<p>' + t.replace('<', '\x01') + '</p>')
     t = p[3:-4].replace('\x01', '<').strip()
     t = re.sub(r'^[\s,.;:]+', '', t)
-    t = re.sub(r'(^|[.!?]\s+|[.!?]\s*[«⟨]\s*)al-', lambda m: m.group(1) + 'Al-', t)
+    t = re.sub(r'(^|(?<![\s(]b)(?<![\s(]bt)(?<!\bi\.e)[.!?]\s+|(?<![\s(]b)[.!?]\s*[«⟨]\s*)al-', lambda m: m.group(1) + 'Al-', t)
     t = re.sub(r',\s*»', '»', t); t = re.sub(r'\s+,', ',', t)
     t = re.sub(r'\b(had|has|have) showed\b', r'\1 shown', t)
     t = t.replace('nothing more. and I see', 'nothing more. And I see')
