@@ -982,3 +982,17 @@ from localStorage, defaulting to light, so a single page cannot diverge — unle
 the client component paints before the theme script, or the `/clips` redirect
 flashes the unthemed default. Needs reproducing in a browser with the theme set
 to light.
+
+## Word cards: al-Mufradāt and Lisān al-ʿArab — added 26 December
+
+The read-along word card (`src/components/reader/ReadAlong.tsx`) now shows, under
+the analyser's gloss, the root's entry in al-Rāghib's *al-Mufradāt*
+(`public/data/lex/<root>.json`, the same files RootPanel uses) and in Ibn Manẓūr's
+*Lisān al-ʿArab* (`public/data/lisan/<root>.json`, 2,238 roots, from the OpenITI
+text `0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1`, entries capped at 12,000
+characters with the full length recorded). The card's roots come from camel-tools,
+which writes every weak letter or hamza as ء (كان → ك ء ن); `public/data/rootmap.json`
+maps each to the real root, preferring the Qurʾānic-corpus root by frequency (so
+ج ء ء → جيأ, ع ل ء → علو) and then Lisān's own headword spelling (علا, دعا).
+Particles, pronouns and the like get no entry — a root entry would mislead there.
+Hans Wehr is copyrighted and stays a link (Arabic Almanac, ejtaal.net), not text.

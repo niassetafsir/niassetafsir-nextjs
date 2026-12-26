@@ -58,6 +58,50 @@ function wrap(div: HTMLElement, d: Data) {
 const BW: Record<string, string> = { 'ء': 'A', 'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A', 'ب': 'b', 'ت': 't', 'ث': 'v', 'ج': 'j', 'ح': 'H', 'خ': 'x', 'د': 'd', 'ذ': '*', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': '$', 'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'E', 'غ': 'g', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'y', 'ؤ': 'w', 'ئ': 'y' };
 const rootBW = (r: string) => Array.from(r.replace(/\s+/g, '')).map(c => BW[c] || '').join('');
 
+// Words with a lexical root get the classical entries for that root: al-Rāghib's
+// al-Mufradāt (public/data/lex, the Qurʾānic roots) and Ibn Manẓūr's Lisān al-ʿArab
+// (public/data/lisan, from the OpenITI text of the Shamela edition). The card's roots
+// write every weak letter or hamza as ء; public/data/rootmap.json gives the real root.
+// Particles, pronouns and the like get none: a root entry would mislead there.
+const NO_ROOT_ENTRY = new Set(['preposition', 'conjunction', 'pronoun', 'demonstrative', 'relative pronoun', 'question word', 'particle', 'negation', 'article', 'interjection', 'part_fut', 'part_voc', 'quantifier', 'abbreviation']);
+let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
+const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+
+function Entry({ title, text }: { title: string; text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 420;
+  return (
+    <details className="ra-lex" open>
+      <summary>{title}</summary>
+      <p dir="rtl" lang="ar">{(open || !long ? text : text.slice(0, text.lastIndexOf(' ', 420)) + ' …').split(/\[\[|\]\]/).map((x, i) => (i % 2 ? <span key={i} className="ra-lex-note">[{x}]</span> : x))}</p>
+      {long && <button type="button" onClick={() => setOpen(o => !o)}>{open ? 'Less' : 'Read the whole entry'}</button>}
+    </details>
+  );
+}
+
+function Lexicons({ root, pos }: { root: string; pos: string }) {
+  const [got, setGot] = useState<{ root: string; muf: string | null; lis: string | null; cut: boolean } | null>(null);
+  useEffect(() => {
+    let live = true; setGot(null);
+    if (!root || NO_ROOT_ENTRY.has(pos)) return;
+    rootMap ||= getJSON('/data/rootmap.json').then(j => j || {});
+    rootMap.then(async m => {
+      const [lx, ls] = m[root] || [null, null];
+      if (!lx && !ls) return;
+      const [a, b] = await Promise.all([lx ? getJSON(`/data/lex/${lx}.json`) : null, ls ? getJSON(`/data/lisan/${ls}.json`) : null]);
+      if (live) setGot({ root: lx || ls || '', muf: a?.mufradat?.gloss || null, lis: b?.text || null, cut: !!b && b.full > b.text.length });
+    });
+    return () => { live = false; };
+  }, [root, pos]);
+  if (!got || (!got.muf && !got.lis)) return null;
+  return (
+    <div className="ra-lexs">
+      {got.muf && <Entry title={`al-Rāghib, al-Mufradāt · ${got.root}`} text={got.muf} />}
+      {got.lis && <Entry title={`Ibn Manẓūr, Lisān al-ʿArab · ${got.root}`} text={got.lis + (got.cut ? ' … (the entry continues in the full Lisān)' : '')} />}
+    </div>
+  );
+}
+
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
   const [data, setData] = useState<Data | null>(null);
   const [card, setCard] = useState<{ word: string; v: [string, string, string, string] | null; t: number | null } | null>(null);
@@ -158,6 +202,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
         <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{root || '—'}</dd>
         <dt>Part of speech</dt><dd>{pos || '—'}</dd>
       </dl>
+      <Lexicons root={root} pos={pos} />
       <div className="ra-card-row">
         {card.t !== null && (
           <button type="button" onClick={() => { const t = card.t as number; close(); window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: Math.max(0, t - 0.3) })); }}>
@@ -169,7 +214,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
         )}
         <button type="button" onClick={close}>Close</button>
       </div>
-      <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context. “Hans Wehr · Lane” opens the root in both dictionaries (Arabic Almanac, ejtaal.net).</small>
+      <small>The short meaning comes from an automatic Arabic analyser and can miss the sense in context; the root is matched to its entry in al-Mufradāt and Lisān al-ʿArab the same way. “Hans Wehr · Lane” opens the root in those dictionaries at the Arabic Almanac (ejtaal.net).</small>
     </div>
   );
 }
