@@ -22,6 +22,10 @@ def manifest(t, ar):
     s = re.sub(r'\bmanifest (Himself|itself|themselves)\b', lambda m: A[2] if R == 'appear' else 'show ' + m.group(1), s)
     # transitive iẓhār: make X manifest -> show X
     obj = r'((?:it|them|that|this|him|her|his \w+|the \w+) )?'
+    s = re.sub(r'\b(is|are|was|were|be|been|being) made manifest\b', lambda m: m.group(1) + (' made to appear' if R == 'appear' else ' shown'), s)
+    s = re.sub(r'\b(had|has|have) (?:become|became) manifest\b', lambda m: m.group(1) + (' appeared' if R == 'appear' else ' shown'), s)
+    s = re.sub(r'\b(had|has|have) made ((?:it|them|that|this|him|her|his \w+|the \w+) )?manifest\b',
+               lambda m: m.group(1) + ' ' + ('made ' + (m.group(2) or 'it ') + 'appear' if R == 'appear' else 'shown' + (' ' + m.group(2).strip() if m.group(2) else '')), s)
     if R == 'appear':
         V = {'makes': 'makes', 'making': 'making', 'made': 'made', 'make': 'make'}
         for v in V:
@@ -56,7 +60,16 @@ def terms(t, ar):
 
 def clean(t):
     p = fix_para('<p>' + t.replace('<', '\x01') + '</p>')
-    return p[3:-4].replace('\x01', '<').strip()
+    t = p[3:-4].replace('\x01', '<').strip()
+    t = re.sub(r'^[\s,.;:]+', '', t)
+    t = re.sub(r'(^|[.!?]\s+|[.!?]\s*[«⟨]\s*)al-', lambda m: m.group(1) + 'Al-', t)
+    t = re.sub(r',\s*»', '»', t); t = re.sub(r'\s+,', ',', t)
+    t = re.sub(r'\b(had|has|have) showed\b', r'\1 shown', t)
+    t = t.replace('nothing more. and I see', 'nothing more. And I see')
+    t = re.sub(r'\bbecame not found\b', 'were no longer found', t)
+    t = re.sub(r'\bbecome not found\b', 'be found no longer', t)
+    if t[:1].islower(): pass   # paragraph continuing a sentence from the one before: left as drafted
+    return t
 
 os.makedirs('/home/claude/rekey/out', exist_ok=True)
 rep = ['# English drafts 19–56, re-keyed to the site text (26 Dec 2026)', '',
