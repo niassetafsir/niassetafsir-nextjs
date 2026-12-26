@@ -47,7 +47,7 @@ FIX = {
  'شديد': ('شَدِيد', 'ش د د', 'adjective', 'severe, intense, strong', None),
  'بيت': ('بَيْت', 'ب ء ت', 'noun', 'house', None),
  'دون': ('دُون', 'د ء ن', 'adverb', 'below; other than; without', {'دُون'}),
- 'مبين': ('مُبِين', 'ب ء ن', 'adjective', 'clear, manifest', None),
+ 'مبين': ('مُبِين', 'ب ء ن', 'adjective', 'clear, plain', None),
  'ولدا': ('وَلَد', 'ء ل د', 'noun', 'child, son', None),
  'ليس': ('لَيْسَ', 'ل ء س', 'verb', 'is not, are not', None),
  'ليست': ('لَيْسَ', 'ل ء س', 'verb', 'is not (she, it)', None), 'ليسوا': ('لَيْسَ', 'ل ء س', 'verb', 'are not (they)', None),
@@ -90,20 +90,27 @@ HOUSE = [
     (r'\bGod\b', 'Allah'),
     (r'\bhuman beings\b', 'humans'), (r'\bhuman being\b', 'human'),
     (r'\bsaints\b', 'friends of Allah'), (r'\bsaint\b', 'friend of Allah'),
+    # AK: no "manifestation" either — tajallī is an appearing (jalā = appear),
+    # maẓhar a place of showing (ẓahara = show), ibdāʾ a showing.
+    (r'\brevelations?, manifestations\b', 'appearings'), (r'\brevelation, manifestation\b', 'appearing, disclosure'),
+    (r'\bfeatures, manifestations\b', 'places of showing, outward forms'),
+    (r'\bexpression, manifestation\b', 'showing, expression'),
     (r'\bgnostics?\b', 'recognizer'),
+    (r',\s*manifest\b|\bmanifest,\s*', ''), (r'\bmanifest\b', 'clear'),   # AK: no "manifest"
 ]
 ROOT_HOUSE = {'ع ب د': [(r'\bservants\b', 'slaves'), (r'\bservant\b', 'slave')],
               # tajallī: جلا الأمر كشفه وأظهره، وقد انجلى وتجلّى (Lisān) — it appears, uncovered
               'ج ل ء': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')],
               'ج ل و': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')]}
 def zhr(lem, gl):
-    # iẓhār (أظهر) is "show"; ẓahara and ẓāhir are "appear" / "apparent"
-    if lem.startswith('أَظْهَر') or lem.startswith('أظهر'):
-        gl = re.sub(r'\bmanifest(ed|s|ing)?\b', lambda m: 'show' + (m.group(1) or ''), gl)
-        return re.sub(r'\bbe show\b', 'be shown', gl)
-    gl = re.sub(r'\bbe manifest\b', 'appear', gl)
-    gl = re.sub(r',?\s*\bshow\b(?=,|$| \+)', '', gl)       # undo an earlier show on ẓāhir
-    return re.sub(r'\bmanifest\b', 'apparent', gl)
+    # AK: ẓahara is "to show" — iẓhār (أظهر) shows something, ẓahara shows itself,
+    # ẓāhir is what shows, the outward. Never "manifest", never "appear" (that is jalā).
+    gl = re.sub(r'\bmanifest(ed|s|ing)?\b', lambda m: 'show' + (m.group(1) or ''), gl)
+    gl = re.sub(r'\bbe show\b', 'be shown', gl)
+    gl = re.sub(r'\bappearance\b', 'showing', gl)
+    gl = re.sub(r'\bappear(s|ed|ing)?\b', lambda m: 'show' + (m.group(1) or ''), gl)
+    gl = re.sub(r'\bapparent\b', 'outward', gl)
+    return gl
 def dedupe(gl):
     out = []
     for part in gl.split(' + '):
