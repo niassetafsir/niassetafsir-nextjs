@@ -7,9 +7,7 @@ export const AUDIO_MAP: Record<number, { url: string; sura: string; original?: s
   1:  { sura: 'Al-Fātiḥa',  url: 'https://utfs.io/f/0fMqDcCMURgcneTSRnL4miPvTrgLktfZwYp3I6sSlGuR75WC', original: 'https://utfs.io/f/THPX9CeGNWHPACdXBreV93UpyHCMSiXGWm2Re56A7EPDQaYq' },
   2:  { sura: 'Al-Baqara',  url: 'https://utfs.io/f/0fMqDcCMURgcTAUcXXmnWahE3zsJOt6ScZpmU5Q2Hv0e9LDA', original: 'https://utfs.io/f/THPX9CeGNWHP8XTnZi1DwNtXcWkpMe1QlGT5bv4SIjuLdP0J' },
   3:  { sura: 'Āl ʿImrān',  url: 'https://utfs.io/f/0fMqDcCMURgc5i8uYCmn6rOlbUt8MGTg0RqzXmHviS1ALZfW', original: 'https://utfs.io/f/THPX9CeGNWHPrXb9dfIQxpZ8KhVH5LnENzy2ObW1lfseMI0J' },
-  // Untouched transfer: the uploaded noise-reduced file (…/0fMqDcCMURgc0YJWNuCMURgcJVBwo5u8ZjsYmlIOe1GNXCDL) is
-  // all zero bytes from 36,700,160 to 65,798,144, so it falls silent from about 1:42 to 3:03. Re-upload it before switching back.
-  4:  { sura: 'Al-Nisāʾ',   url: 'https://utfs.io/f/THPX9CeGNWHP9aJxlAfu0eHjkMoaC4hwRrJZEbPq257Im1Fi' },
+  4:  { sura: 'Al-Nisāʾ',   url: 'https://utfs.io/f/0fMqDcCMURgcgcCBPutZ5PTRp1LtM4mSX8DbVBKYxzIQWAHF', original: 'https://utfs.io/f/THPX9CeGNWHP9aJxlAfu0eHjkMoaC4hwRrJZEbPq257Im1Fi' },
   5:  { sura: 'Al-Māʾida',  url: 'https://utfs.io/f/0fMqDcCMURgcmv1YpLbpx3yfQo7ZWG8TwAIcYzMrhUKHRjei', original: 'https://utfs.io/f/THPX9CeGNWHPKDQy3a7PCISGTWrmXiwpyEQtRnuAPY5lcBdb' },
   6:  { sura: 'Al-Anʿām',   url: 'https://utfs.io/f/0fMqDcCMURgcg0rNTdZ5PTRp1LtM4mSX8DbVBKYxzIQWAHFl', original: 'https://utfs.io/f/THPX9CeGNWHPuOttgKN7bwk98PrHLdeUhZXnAvyqof0c63BC' },
   7:  { sura: 'Al-Aʿrāf',   url: 'https://utfs.io/f/0fMqDcCMURgc1pgnBCRJBjgcRLeTAuEyQlXa6FNqvS1fVm3p', original: 'https://utfs.io/f/THPX9CeGNWHPqHd0JyDeBWwAQPZRqHtG2SaJ0XOckK8gbf39' },

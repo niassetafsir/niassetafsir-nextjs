@@ -97,7 +97,7 @@ function Lexicons({ root, lemma, pos }: { root: string; lemma: string; pos: stri
   if (!got || (!got.muf && !got.lis)) return null;
   return (
     <div className="ra-lexs">
-      {got.muf && <Entry title={`al-Rāghib, al-Mufradāt · ${got.root}`} text={got.muf} />}
+      {got.muf && <Entry title={`al-Rāghib, al-Mufradāt · ${got.root}`} text={/[.،؛:\]﴾»)]\s*$/.test(got.muf) ? got.muf : got.muf.replace(/\s*\S*$/, '') + ' … (opening of the entry)'} />}
       {got.lis && <Entry title={`Ibn Manẓūr, Lisān al-ʿArab · ${got.root}`} text={got.lis + (got.cut ? ' … (the entry continues in the full Lisān)' : '')} />}
     </div>
   );
