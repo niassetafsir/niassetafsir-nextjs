@@ -309,7 +309,7 @@ const setNight=on=>{document.documentElement.classList.toggle('night',on);$('nig
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
 en:{contents:'Contents',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
- sub:"Tafsīr · Volume One, in Shaykh Ibrāhīm's own voice",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
+ sub:"Tafsir of Sheikh Ibrahim Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
  versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
@@ -324,7 +324,7 @@ en:{contents:'Contents',search:'Find a verse: 2:255, Baqara 30, or Arabic',findv
  save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
  about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
 fr:{contents:'Sommaire',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'English',
- sub:"Tafsīr · Volume un, de la voix même du Shaykh Ibrāhīm",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
+ sub:"Tafsir de Cheikh Ibrahima Niass",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
  versesin:n=>`Versets de cette leçon · ${n}`,noar:"Le texte arabe de cette leçon paraîtra ici une fois vérifié sur l'enregistrement.",
