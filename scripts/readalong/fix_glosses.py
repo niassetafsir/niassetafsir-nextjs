@@ -101,7 +101,17 @@ HOUSE = [
 ROOT_HOUSE = {'ع ب د': [(r'\bservants\b', 'slaves'), (r'\bservant\b', 'slave')],
               # tajallī: جلا الأمر كشفه وأظهره، وقد انجلى وتجلّى (Lisān) — it appears, uncovered
               'ج ل ء': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')],
-              'ج ل و': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')]}
+              'ج ل و': [(r'\bbe manifest\b', 'appear'), (r'\bmanifest\b', 'appear')],
+              # AK 26 Dec, by root and English etymology (scripts/apply-root-renderings.py)
+              'و ق ي': [(r'\bpiety\b', 'wariness'), (r'\bgod-?fearing\b', 'wary'), (r'\bdevoutness\b', 'wariness')],
+              'خ ل ف': [(r'\bcaliphs\b', 'vicegerents'), (r'\bcaliphate\b', 'vicegerency'), (r'\bcaliph\b', 'vicegerent'), (r'\bdeputy\b', 'vicegerent')],
+              'ن ف س': [(r'\bsouls\b', 'selves'), (r'\bsoul\b', 'self')],
+              'ر و ح': [(r'\bsouls\b', 'spirits'), (r'\bsoul\b', 'spirit')],
+              'ف ن ي': [(r'\bannihilation\b', 'passing away'), (r'\bannihilate\b', 'pass away')],
+              'ع ج ز': [(r'\bmiracles\b', 'inimitable signs'), (r'\bmiracle\b', 'inimitable sign')],
+              'ح س ن': [(r'\bexcellence\b', 'beautiful-doing')],
+              'و ج د': [(r'\bexistence\b', 'finding'), (r'\bexistent\b', 'found')],
+              'ء ي ي': [(r'\bverses\b', 'āyāt'), (r'\bverse\b', 'āyah')]}
 def zhr(lem, gl):
     # AK: ẓahara is "to show" — iẓhār (أظهر) shows something, ẓahara shows itself,
     # ẓāhir is what shows, the outward. Never "manifest", never "appear" (that is jalā).

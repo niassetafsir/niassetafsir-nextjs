@@ -1089,3 +1089,13 @@ readable .md, and REKEY-REPORT.md). **Published 26 December at AK's word**, mark
 `src/data/englishPairing.json` (indices only). Five lessons (22, 30, 42, 43, 45) pass
 alignment on their Qurʾānic references rather than names (`refAudit`), with the same
 shifted control. **Never commit unpublished draft text to this repo: it is public.**
+
+## Renderings by root and English etymology — AK, 26 December
+
+`scripts/apply-root-renderings.py` (header lists each rule and why): ʿabd slave, wujūd
+finding, dhāt Entity, al-ghanī the Unneeding, kunh full extent, taqwā wariness, khalīfa
+vicegerent, nafs self, rūḥ spirit, fanāʾ passing away, iḥsān beautiful-doing, muʿjiza
+inimitable sign, karāma honouring, āya āyah/āyāt. Each fires only where the aligned Arabic
+paragraph has the root; the Arabic is glossed in parentheses at first occurrence per lesson.
+AK's rule: check every rendering against the Arabic root and classical usage (Lisān,
+al-Mufradāt) and the English word's own etymology (etymonline), not common modern renderings.
