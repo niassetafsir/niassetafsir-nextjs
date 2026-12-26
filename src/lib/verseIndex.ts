@@ -97,9 +97,9 @@ const FATIHA_LESSON_1: VerseIndexEntry[] = [
 // The āya they match is quoted inside the ḥadīth, so a verse card built from
 // them shows a takhrīj, not the Shaykh's commentary. "lesson:paragraph".
 const APPARATUS_PARAS = new Set([
-  '18:73', '20:6', '22:112', '23:44', '24:73', '26:121', '28:98', '29:7',
+  '18:73', '20:6', '22:112', '23:44', '24:73', '26:121', '28:97', '29:7',
   '29:141', '30:98', '32:61', '33:87', '34:68', '34:154', '36:59', '44:160',
-  '45:129', '46:86', '48:122', '50:120', '51:103',
+  '45:128', '46:86', '48:122', '50:118', '51:101',
 ]);
 
 export const VERSE_INDEX: Record<number, VerseIndexEntry[]> = Object.fromEntries(

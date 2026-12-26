@@ -1051,3 +1051,18 @@ the word, a grey line with base form and part of speech, Meaning, Root with Lane
 one-line sense, then ONE closed "Dictionaries" fold holding Lane / al-Mufradāt / Lisān
 as tabs (each entry fetched only when its tab is shown) and the Hans Wehr link. The
 note is behind an ⓘ button. Buttons: Play from this word, Close. Keep it that lean.
+
+## Misread brackets, stray marks and split words — cleaned 26 December (AK: "do all")
+
+Run in this order, each a dry run without `--write`:
+`repair-quotation-brackets.py --convert --write` (29 `{X)` spans), then
+`repair-brace-openers.py` (34 doubled `{(`, 26 `{X}` pairs, 227 openers closed after
+the last fully vowelled word — the Warsh lemma — before the unvowelled gloss, 2 bare),
+then `clean-stray-delimiters.py` (30 empty `()`, 6 `*`/`}` that close an open `(`,
+29 that close nothing dropped). One `{` is left, its next paren a `)`.
+`join-split-fragments.py` rejoined 11 words the import put on lines of their own and
+dropped 2 running heads (الختم, L56) and a lone `.`, re-keying the read-along word data
+and audio starts in the same step; `verseIndexLocated.json` and `APPARATUS_PARAS` were
+re-keyed by hand (`/tmp/removed.json` held the map). **Lessons 12 and 17 keep their
+splits**: their English pairs a paragraph with each fragment. After any of these, run
+the citation pipeline, `build-bilingual-alignment.js --write` and `quran_roots.py`.
