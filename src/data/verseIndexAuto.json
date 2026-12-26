@@ -3593,6 +3593,11 @@
   ],
   "12": [
     {
+      "verse": "30:14",
+      "paraIndex": 0,
+      "editorial": true
+    },
+    {
       "verse": "4:87",
       "paraIndex": 0,
       "uncertain": true
@@ -3604,11 +3609,6 @@
     },
     {
       "verse": "54:55",
-      "paraIndex": 0,
-      "editorial": true
-    },
-    {
-      "verse": "30:14",
       "paraIndex": 0,
       "editorial": true
     },
@@ -3653,17 +3653,17 @@
       "editorial": true
     },
     {
+      "verse": "25:70",
+      "paraIndex": 11,
+      "uncertain": true
+    },
+    {
       "verse": "4:93",
       "paraIndex": 11,
       "uncertain": true
     },
     {
       "verse": "4:94",
-      "paraIndex": 11,
-      "uncertain": true
-    },
-    {
-      "verse": "25:70",
       "paraIndex": 11,
       "uncertain": true
     },
@@ -4066,7 +4066,7 @@
     },
     {
       "verse": "4:164",
-      "paraIndex": 28,
+      "paraIndex": 25,
       "uncertain": true
     },
     {
@@ -4347,12 +4347,12 @@
       "uncertain": true
     },
     {
-      "verse": "5:32",
+      "verse": "4:93",
       "paraIndex": 15,
       "uncertain": true
     },
     {
-      "verse": "4:93",
+      "verse": "5:32",
       "paraIndex": 15,
       "uncertain": true
     },
@@ -4670,7 +4670,7 @@
     },
     {
       "verse": "5:93",
-      "paraIndex": 25,
+      "paraIndex": 23,
       "uncertain": true
     },
     {
