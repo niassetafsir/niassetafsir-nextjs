@@ -1044,7 +1044,7 @@ Arabic is turned back into script, and Lane's source lists "(S, Msb, K)" are dro
 root is filed by two letters (ربب under `rb`), and a short cross-reference div
 ("qwE qwf qwl qwm qwY: see …") can name a root that has its own entry — the longest div
 wins. No analyser guess is shown; `rootgloss_checked.json` (empty) would override Lane
-if AK ever checks a sense, and `rootgloss_draft.json` and the review Sheet are superseded.
+if AK ever checks a sense, and `rootgloss_draft.json` is superseded; the review Sheet was deleted at AK's word.
 
 **Card layout, simplified 26 December (AK: "too many dictionaries?").** The card shows
 the word, a grey line with base form and part of speech, Meaning, Root with Lane's
