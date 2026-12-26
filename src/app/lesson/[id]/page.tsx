@@ -32,6 +32,7 @@ import { injectFootnoteLinks, injectVerseNumbers, highlightEnVerses, stripEnFoot
 import { getNiasseVerseExcerpts, getNiasseUnits } from '@/lib/niasseVerseExcerpt';
 import { citePassage } from '@/lib/cite';
 import { hasRecording } from '@/lib/hasRecording';
+import SaveLessonAudio from '@/components/SaveLessonAudio';
 
 export async function generateStaticParams() {
   const lessons = await getAllLessons();
@@ -293,6 +294,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
     <LessonExperience
       hasTranslation={!!lesson.hasEnglish}
       tafsir={<>
+        <SaveLessonAudio lessonId={lesson.id} starts={(audioTimings as Record<string, { starts: Record<string, number> }>)[String(lesson.id)]?.starts} />
         {lesson.openingInvocation && (
           <OpeningInvocation html={(lesson as any).openingInvocation} />
         )}
