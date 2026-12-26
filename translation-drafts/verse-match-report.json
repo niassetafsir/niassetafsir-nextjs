@@ -79024,7 +79024,7 @@
       16,
       17
     ],
-    "spanCount": 391,
+    "spanCount": 392,
     "spans": [
       {
         "paraIndex": 0,
@@ -79334,6 +79334,12 @@
       {
         "paraIndex": 19,
         "spanIndex": 0,
+        "text": "هكذا علمنيه جبريل عن اللوح عن القلم عن رب العزة تبارك وتعالى",
+        "match": null
+      },
+      {
+        "paraIndex": 19,
+        "spanIndex": 1,
         "text": "إِنَّمَآ أَنتَ مُفْتَرِۢۖ",
         "match": {
           "verse": "16:101",
