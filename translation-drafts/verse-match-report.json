@@ -80253,7 +80253,7 @@
       16,
       17
     ],
-    "spanCount": 416,
+    "spanCount": 419,
     "spans": [
       {
         "paraIndex": 0,
@@ -80711,12 +80711,50 @@
       {
         "paraIndex": 22,
         "spanIndex": 0,
+        "text": "وَهَٰذَا",
+        "match": null
+      },
+      {
+        "paraIndex": 22,
+        "spanIndex": 1,
         "text": "لِسَانٌ عَرَبِيࣱّ مُّبِينٌۖ",
         "match": {
           "verse": "16:103",
           "score": 0.17,
           "type": "enclosed",
           "scope": "none"
+        }
+      },
+      {
+        "paraIndex": 22,
+        "spanIndex": 2,
+        "text": "اِنَّ اَ۬لذِينَ لَا يُومِنُونَ بِـَٔايَٰتِ اِ۬للَّهِ لَا يَهْدِيهِمُ اُ۬للَّهُۖ وَلَهُمْ عَذَابٌ اَلِيمٌۖ",
+        "attests": [
+          {
+            "verse": "16:104",
+            "rule": "align",
+            "mode": "plain",
+            "run": 12
+          }
+        ],
+        "match": {
+          "verse": "16:104",
+          "score": 1,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
+        }
+      },
+      {
+        "paraIndex": 22,
+        "spanIndex": 3,
+        "text": "اِنَّمَا يَفْتَرِے اِ۬لْكَذِبَ اَ۬لذِينَ لَا يُومِنُونَ بِـَٔايَٰتِ اِ۬للَّهِۖ",
+        "match": {
+          "verse": "16:105",
+          "score": 0.7,
+          "type": "substring",
+          "scope": "none",
+          "within": "clause"
         }
       },
       {
@@ -84236,14 +84274,6 @@
           "rule": "align",
           "mode": "plain",
           "run": 3
-        }
-      ],
-      "22": [
-        {
-          "verse": "16:104",
-          "rule": "align",
-          "mode": "lamnun",
-          "run": 12
         }
       ],
       "38": [
