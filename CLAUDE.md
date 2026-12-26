@@ -996,3 +996,21 @@ maps each to the real root, preferring the Qurʾānic-corpus root by frequency (
 ج ء ء → جيأ, ع ل ء → علو) and then Lisān's own headword spelling (علا, دعا).
 Particles, pronouns and the like get no entry — a root entry would mislead there.
 Hans Wehr is copyrighted and stays a link (Arabic Almanac, ejtaal.net), not text.
+
+Two scripts, both re-runnable, in `scripts/readalong/`:
+- `fix_glosses.py` corrects the analyser where it reads a frequent word wrongly in
+  this text — بعض as بِ + عَضّ "biting", أبدا as بَدَأ "began", الجن as "I adhere",
+  بسم as "with poison", كفار as "like a mouse", ليس as "be valiant", and the Warsh
+  spellings it cannot parse (السموت, ءامنوا, يومنون). 16,000 words on 26 December.
+  Run it after `build_readalong.py` rebuilds any glossary. Lemmas are compared after
+  NFC: the analyser stores shadda and vowel in the other order from typed text.
+- `build_rootmap.py` writes `public/data/rootmap.json`, keyed by root or by
+  `root|lemma` where the word's own spelling settles a weak letter (دِين → دين, not
+  دون; بَدَأ → بدأ). A short list maps words whose root their letters do not show
+  (ماء → موه, ابن → بني). Names with no Qurʾānic root get no entry. With
+  `LISAN=…/lisan_raw.json` it also writes missing Lisān files.
+
+Measured on 26 December: 99% of content words in every lesson have an entry, and
+672 words sampled in the browser across all 56 lessons each opened one. The
+analyser's English gloss is still automatic and can miss the sense (فظهر given as
+"noon"); the card says so.

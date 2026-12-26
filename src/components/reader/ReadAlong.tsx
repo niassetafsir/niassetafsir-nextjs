@@ -61,7 +61,8 @@ const rootBW = (r: string) => Array.from(r.replace(/\s+/g, '')).map(c => BW[c] |
 // Words with a lexical root get the classical entries for that root: al-Rāghib's
 // al-Mufradāt (public/data/lex, the Qurʾānic roots) and Ibn Manẓūr's Lisān al-ʿArab
 // (public/data/lisan, from the OpenITI text of the Shamela edition). The card's roots
-// write every weak letter or hamza as ء; public/data/rootmap.json gives the real root.
+// write every weak letter or hamza as ء; public/data/rootmap.json gives the real root,
+// keyed by root, or by root|lemma where the word's own spelling settles it.
 // Particles, pronouns and the like get none: a root entry would mislead there.
 const NO_ROOT_ENTRY = new Set(['preposition', 'conjunction', 'pronoun', 'demonstrative', 'relative pronoun', 'question word', 'particle', 'negation', 'article', 'interjection', 'part_fut', 'part_voc', 'quantifier', 'abbreviation']);
 let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
@@ -79,20 +80,20 @@ function Entry({ title, text }: { title: string; text: string }) {
   );
 }
 
-function Lexicons({ root, pos }: { root: string; pos: string }) {
+function Lexicons({ root, lemma, pos }: { root: string; lemma: string; pos: string }) {
   const [got, setGot] = useState<{ root: string; muf: string | null; lis: string | null; cut: boolean } | null>(null);
   useEffect(() => {
     let live = true; setGot(null);
     if (!root || NO_ROOT_ENTRY.has(pos)) return;
     rootMap ||= getJSON('/data/rootmap.json').then(j => j || {});
     rootMap.then(async m => {
-      const [lx, ls] = m[root] || [null, null];
+      const [lx, ls] = m[`${root}|${lemma}`] || m[root] || [null, null];
       if (!lx && !ls) return;
       const [a, b] = await Promise.all([lx ? getJSON(`/data/lex/${lx}.json`) : null, ls ? getJSON(`/data/lisan/${ls}.json`) : null]);
       if (live) setGot({ root: lx || ls || '', muf: a?.mufradat?.gloss || null, lis: b?.text || null, cut: !!b && b.full > b.text.length });
     });
     return () => { live = false; };
-  }, [root, pos]);
+  }, [root, lemma, pos]);
   if (!got || (!got.muf && !got.lis)) return null;
   return (
     <div className="ra-lexs">
@@ -202,7 +203,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
         <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem">{root || '—'}</dd>
         <dt>Part of speech</dt><dd>{pos || '—'}</dd>
       </dl>
-      <Lexicons root={root} pos={pos} />
+      <Lexicons root={root} lemma={lemma} pos={pos} />
       <div className="ra-card-row">
         {card.t !== null && (
           <button type="button" onClick={() => { const t = card.t as number; close(); window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: Math.max(0, t - 0.3) })); }}>
