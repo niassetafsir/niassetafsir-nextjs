@@ -1031,3 +1031,10 @@ says the automatic meaning is not this word's and opens al-Mufradāt instead.
 "lord, master + our" as "our lord, master", "with + it, him" as "with him", and "say +
 you" as "say!" where the word has no -ta. It only reorders the pieces and picks one
 pronoun reading; it adds no sense the analyser did not give.
+
+`scripts/readalong/build_rootgloss.py` writes `public/data/rootgloss.json` (2,300 roots,
+59 KB), the short English sense shown under the root (ك ف ر — "cover; disbelieve"). It
+takes the analyser's gloss for the root's commonest plain form-I verb, else its commonest
+noun; the 190 commonest roots are set by hand in `rootgloss_override.json`, because the
+analyser's commonest gloss for them was often a rare or wrong sense (أمن "insure", نبأ
+"be remote"). Run after `build_rootmap.py`.

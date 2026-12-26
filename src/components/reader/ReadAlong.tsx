@@ -68,6 +68,8 @@ const rootBW = (r: string) => Array.from(r.replace(/\s+/g, '')).map(c => BW[c] |
 // keyed by root, or by root|lemma where the word's own spelling settles it.
 // Particles, pronouns and the like get none: a root entry would mislead there.
 const NO_ROOT_ENTRY = new Set(['preposition', 'conjunction', 'pronoun', 'demonstrative', 'relative pronoun', 'question word', 'particle', 'negation', 'article', 'interjection', 'part_fut', 'part_voc', 'quantifier', 'abbreviation']);
+// A short English sense for each root (scripts/readalong/build_rootgloss.py).
+let rootGloss: Promise<Record<string, string>> | null = null;
 let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
 const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -119,12 +121,17 @@ function Lexicons({ root, lemma, pos, fixed }: { root: string; lemma: string; po
 // The root as the lexicons file it (ق و ل, not the analyser's ق ء ل).
 function Root({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: string; fixed?: Fixed | null }) {
   const [r, setR] = useState<string | null>(null);
+  const [sense, setSense] = useState<string | null>(null);
   useEffect(() => {
-    let live = true; setR(null);
-    if (fixed || (root && !NO_ROOT_ENTRY.has(pos))) realRoot(root, lemma, fixed).then(([lx, ls]) => { const k = lx || ls; if (live && k) setR(Array.from(k).join(' ')); });
+    let live = true; setR(null); setSense(null);
+    if (fixed || (root && !NO_ROOT_ENTRY.has(pos))) realRoot(root, lemma, fixed).then(([lx, ls]) => {
+      const k = lx || ls; if (!live || !k) return;
+      setR(Array.from(k).join(' '));
+      (rootGloss ||= getJSON('/data/rootgloss.json').then(j => j || {})).then(g => { if (live && g[k]) setSense(g[k]); });
+    });
     return () => { live = false; };
   }, [root, lemma, pos, fixed]);
-  return <>{r || root || '—'}</>;
+  return <>{r || root || '—'}{sense && <span className="ra-card-sense" dir="ltr" lang="en">{sense}</span>}</>;
 }
 
 export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
@@ -238,7 +245,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       <div className="ra-card-row">
         {card.t !== null && (
           <button type="button" onClick={() => { const t = card.t as number; close(); window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: Math.max(0, t - 0.3) })); }}>
-            ▶ Hear from this word
+            ▶ Play from this word
           </button>
         )}
         {rootBW(card.q?.[0] || root) && (
