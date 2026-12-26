@@ -27,7 +27,7 @@ Dry run by default. --write applies. A lesson id limits it to that lesson.
 import json, io, os, re, sys, unicodedata
 from collections import defaultdict
 
-REPO = os.environ['HOME'] + '/mnt/Documents/GitHub/niassetafsir-nextjs'
+REPO = os.environ.get('FIR_REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKS = set(range(0x0610, 0x0620)) | set(range(0x064B, 0x0660)) | set(range(0x06D6, 0x06ED + 1)) | {0x0670}
 STRIP_FROM_SLICE = {0x06DE, 0x200E, 0x200F, 0x061C}          # ۞ and the bidi marks
 ARABIC = lambda ch: 0x0620 <= ord(ch) <= 0x064A or ch in 'ءآأؤإئا'
@@ -287,6 +287,7 @@ MARGIN_JUMP = 0.18
 CTX_REACH = 300        # words
 
 def skippable(inner):
+    if '\n' in inner: return 'crosses a paragraph break'   # rewriting it would join two paragraphs
     if any(ch in FORBIDDEN_IN_SPAN for ch in inner): return 'stray delimiter or digit'
     if re.search(r'[A-Za-z]', inner): return 'latin script'
     if '\ufffd' in inner: return 'replacement character'

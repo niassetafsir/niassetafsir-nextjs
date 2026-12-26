@@ -1066,3 +1066,11 @@ and audio starts in the same step; `verseIndexLocated.json` and `APPARATUS_PARAS
 re-keyed by hand (`/tmp/removed.json` held the map). **Lessons 12 and 17 keep their
 splits**: their English pairs a paragraph with each fragment. After any of these, run
 the citation pipeline, `build-bilingual-alignment.js --write` and `quran_roots.py`.
+
+Then the same day: `repair-quranic-citations.py --write` re-run over the newly closed
+spans (169 rewritten; it now refuses a span that crosses a paragraph break, which
+would have joined two paragraphs), and `repair-stranded-letters.py` — the 268 stranded
+ه ن ا ل were down to 95, and 64 were read and repaired one by one (misread brackets,
+broken words the āya settles, noise); the rest are named letters, ضمير الشأن, or lines
+the OCR wrecked past repair. `readalong/resync_changed_paragraphs.py <ref>` carries
+word times and glosses across any in-paragraph edit (`:` = the staged index).
