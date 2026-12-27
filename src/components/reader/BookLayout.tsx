@@ -67,7 +67,7 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
         <aside className="bp-aside" aria-label="Contents">
           <PanelTools hasCompare={hasCompare} hasCitations={hasCitations} hasHeadnote={!!headnote} />
           <p className="bp-label" style={{ margin: '1.1rem 0 .2rem 4px' }}>Contents</p>
-          <p style={{ margin: '0 0 .5rem 4px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--bp-sub)' }}>Volume and page numbers follow the 2022 printing</p>
+          <p style={{ margin: '0 0 .5rem 4px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--bp-sub)' }}>Volume and page numbers follow the ten-volume printing</p>
           <VolumeLessonTree volumes={volumes} currentLessonId={lesson.id} density="comfortable" />
           {jumpVerses.length > 1 && (
             <details open={jumpVerses.length <= 12} style={{ marginTop: '1rem', borderTop: '1px solid var(--bp-rule)', paddingTop: '.5rem' }}>

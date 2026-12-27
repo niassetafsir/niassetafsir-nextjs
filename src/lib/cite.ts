@@ -1,7 +1,7 @@
 // How this site cites its own text of Fī Riyāḍ al-Tafsīr.
 //
-// The text here is Amadu Kunateh's edition, made from the Tunis printings of
-// 2010 and 2022 and being collated with the 1964 recordings (AK, 25 Dec 2026).
+// The text here is Amadu Kunateh's edition, made from the 1964 recordings
+// with the help of the first printed edition (AK, 27 Dec 2026).
 // A citation therefore names this edition. The 2022 printing is named only as
 // what the volume and page numbers refer to.
 const COMPILER = 'Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī';

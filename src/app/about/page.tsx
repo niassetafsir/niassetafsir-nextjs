@@ -78,7 +78,8 @@ export default async function AboutPage() {
           </p>
           <p className="leading-6 mt-3">
             The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is edited by Amadu Kunateh
-            from the Tunis printings of 2010 and 2022 and is being collated with the 1964 recordings.
+            from the 1964 recordings, which are treated as its manuscript, with the help of the first printed edition
+            (Tunis, 2010). Where the two differ, the recording governs. The comparison with the recordings is still in progress.
             {facts.translatedCount > 0 && (
               <> The English translation currently covers Lesson{facts.translatedCount > 1 ? 's' : ''} {facts.translatedFirst}
               {facts.translatedCount > 1 ? `–${facts.translatedLast}` : ''}.</>

@@ -6,6 +6,10 @@ footnotes by Muḥammad ibn Shaykh ʿAbd Allāh al-Tijānī al-Ibrāhīmī. Next
 App Router, deployed on Vercel, no backend database — content lives in
 `src/data/*.json`, generated at build time or by one-off scripts in `scripts/`.
 
+**How the site describes its text (AK, 27 Dec 2026):** the 1964 recordings are the manuscript and govern;
+the first printed edition (Tunis, 2010) is the aid. Do not describe the site as based on the 2022 printing.
+Volume and page numbers still refer to that ten-volume printing, and citations may name it for that reason.
+
 ## Stack facts worth not re-discovering
 
 - `next.config.mjs` has no `output: 'export'` — dynamic Route Handlers

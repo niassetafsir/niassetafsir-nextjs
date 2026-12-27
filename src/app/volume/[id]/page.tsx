@@ -49,7 +49,7 @@ export default async function VolumePage({ params }: { params: { id: string } })
           {volume.rangeLabel}
         </p>
         <p className="font-english text-[10px] mt-1 uppercase tracking-wide" style={{color:'var(--body-faint, rgba(255,255,255,0.35))'}}>
-          Volumes follow the 2022 printing (Majmaʿ al-Yamāma, Tunis)
+          Volumes follow the ten-volume printing (Majmaʿ al-Yamāma, Tunis)
         </p>
       </div>
 

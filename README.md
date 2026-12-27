@@ -1,8 +1,9 @@
 # Fī Riyāḍ al-Tafsīr — niassetafsir.org
 
-Digital edition of Shaykh Ibrāhīm Niasse's *Fī Riyāḍ Tafsīr al-Qurʾān al-Karīm*, set from
-the ten-volume Majmaʿ al-Yamāma printing (Tunis, December 2022), compiled with footnotes by
-Muḥammad ibn Shaykh ʿAbd Allāh al-Tijānī al-Ibrāhīmī. Fifty-six lessons of Arabic text, a
+Digital edition of Shaykh Ibrāhīm Niasse's *Fī Riyāḍ Tafsīr al-Qurʾān al-Karīm*, edited
+from the 1964 recordings, which are treated as its manuscript, with the help of the first printed
+edition (Majmaʿ al-Yamāma, Tunis, 2010), compiled with footnotes by Muḥammad ibn Shaykh ʿAbd Allāh
+al-Tijānī al-Ibrāhīmī. The comparison with the recordings is still in progress. Fifty-six lessons of Arabic text, a
 partial English translation, the compiler's apparatus, and the research layers built on
 them: a verse concordance, a glossary, a scholar and source index, full-text search.
 
