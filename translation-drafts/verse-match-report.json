@@ -128274,7 +128274,7 @@
       24,
       25
     ],
-    "spanCount": 346,
+    "spanCount": 347,
     "spans": [
       {
         "paraIndex": 0,
@@ -128820,6 +128820,12 @@
       {
         "paraIndex": 21,
         "spanIndex": 1,
+        "text": "أنت ومالك لأبيك",
+        "match": null
+      },
+      {
+        "paraIndex": 21,
+        "spanIndex": 2,
         "text": "أَوْ بُيُوتِ ءَابَآئِكُمُۥٓ",
         "match": {
           "verse": "24:61",
