@@ -42,17 +42,37 @@ export default async function AboutPage() {
         <div className="font-wordmark text-gold text-4xl" dir="rtl" translate="no">منطق الفيضة</div>
         <h1 className="font-english text-gold text-xl font-semibold mt-1">Manṭiq al-Fayḍa</h1>
         <div className="font-english text-white/40 text-sm mt-2 italic">
-          Shaykh Ibrāhīm Niasse and His Students on the Qurʾān
+          The Speech of the Flood
         </div>
       </div>
       <VerseMarker className="mb-8" />
 
       <div className="space-y-8 font-english text-white/70 leading-relaxed text-sm">
 
-        <Fold group="about" defaultOpen summary={<span className="font-english text-gold text-base font-semibold">What This Site Is</span>}>
+        <Fold group="about" defaultOpen summary={<span className="font-english text-gold text-base font-semibold">The Meaning of the Name</span>}>
+          <p className="leading-6">
+            <em>Manṭiq</em> means speech. In the Qurʾān, Sulaymān says, &ldquo;We have been taught the speech
+            of the birds&rdquo; (<em>ʿullimnā manṭiq al-ṭayr</em>, Q. 27:16). In the Sufi tradition, the speech
+            of the birds came to represent a language beyond ordinary words: the language of spiritual
+            knowledge, understood by those whom Allah has taught. Farīd al-Dīn ʿAṭṭār took this expression
+            as the title of his Persian poem, <em>Manṭiq al-ṭayr</em>, which recounts the soul&rsquo;s journey
+            to its Lord.
+          </p>
+          <p className="leading-6 mt-3">
+            <em>Al-Fayḍa</em> means the flood or overflowing. It refers to the outpouring of divine knowledge
+            (<em>maʿrifa</em>) associated with Shaykh Ibrāhīm Niasse, through whom great numbers of people
+            came to know Allah.
+          </p>
+          <p className="leading-6 mt-3">
+            <em>Manṭiq al-Fayḍa</em>, then, is the speech of that outpouring: the Qurʾān explained through the
+            words of a knower of Allah, whose exposition opens the meanings of its verses onto deeper
+            spiritual insights.
+          </p>
+        </Fold>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">What This Site Is</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> brings together the Qurʾānic explanations of Shaykh Ibrāhīm Niasse
-            (d. 1975) and scholars of the Fayḍa in one searchable collection of Qurʾānic commentary. Each
+            and scholars of the Fayḍa in one searchable collection of Qurʾānic commentary. Each
             passage explains a verse: what the verse means, or how it is to be read.
             The collection follows three paths.
           </p>

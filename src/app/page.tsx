@@ -45,12 +45,16 @@ export default async function HomePage() {
       <section className="folio-title">
         <h1 className="folio-title-ar" dir="rtl">منطق الفيضة</h1>
         <p className="folio-title-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
-        <p className="folio-title-en">Manṭiq al-Fayḍa · Shaykh Ibrāhīm Niasse and His Students on the Qurʾān</p>
+        <p className="folio-title-en">Manṭiq al-Fayḍa · The Speech of the Flood</p>
+        <p className="folio-title-en" style={{ marginTop: 2 }}>The tafsīr of Shaykh Ibrāhīm Niasse, in his own voice.</p>
+        <p className="folio-title-en" style={{ marginTop: 6, fontStyle: 'normal', fontSize: 13.5 }}>
+          <Link href="/about" className="hover:text-gold underline underline-offset-4 decoration-1">About this site and its name</Link>
+        </p>
       </section>
 
       <section className="folio-home max-w-3xl mx-auto px-5 pt-6 pb-9 text-center">
         <p className="font-english text-[15px] sm:text-lg leading-relaxed mb-5" style={{ color: TEXT }}>
-          Shaykh Ibrāhīm Niasse (1900–1975) explained the Qurʾān throughout his life: in the Ramaḍān
+          Shaykh Ibrāhīm Niasse explained the Qurʾān throughout his life: in the Ramaḍān
           lessons of 1964, which cover the whole Qurʾān, and in sermons, letters, treatises and answers
           to questions. <em>Manṭiq al-Fayḍa</em> gathers these explanations, with the commentaries of his
           students, verse by verse. Every passage here explains a verse: what it means, or how it is to
