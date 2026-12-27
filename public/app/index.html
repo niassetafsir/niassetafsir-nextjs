@@ -66,6 +66,29 @@ main{padding-bottom:280px!important}
 .more .opts button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .empty{color:var(--mute);font-style:italic;text-align:center;padding:20px}
 html[lang=ar] #tabs a,html[lang=ar] .more .mrow{font-family:'Harmattan',serif;font-size:15px;letter-spacing:0}html[lang=ar] .more .mrow{font-size:20px}
+
+.srch form.big{display:flex;gap:8px;margin:4px 0 12px}
+.srch form.big input{flex:1;min-width:0;min-height:48px;font:inherit;font-size:18px;padding:0 12px;border:1px solid var(--ink);background:#fff8;color:var(--ink);border-radius:3px}
+.srch form.big button{min-height:48px;padding:0 16px;border:0;background:var(--maroon);color:var(--paper);border-radius:3px;font:inherit}
+.srch .sh{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);font-weight:400;margin:18px 0 8px}
+.srch .chips{display:flex;flex-wrap:wrap;gap:6px}
+.srch .chips button{min-height:40px;padding:0 12px;border:1px solid #b9ab86;background:var(--paper);color:var(--ink);border-radius:20px;font:inherit;font-size:15px}
+.srch .chips .clr{border:0;color:var(--mute);font-style:italic}
+.bs{border-top:1px solid #d6c9a5}
+.bs summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}
+.bs summary::-webkit-details-marker{display:none}
+.bs summary span{color:var(--mute);font-size:14px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:4px 0 14px}
+.vg a{display:grid;place-items:center;min-height:44px;border:1px solid #d6c9a5;border-radius:3px;color:var(--ink);text-decoration:none;font-size:15px}
+.vg a:focus-visible,.vg a:hover{background:var(--paper2);border-color:var(--maroon)}
+#results2 .res{margin:0 -6px 8px}
+html[lang=ar] .srch .sh{font-family:'Harmattan',serif;letter-spacing:0;font-size:18px}
+
+h1.rh,h2.rh{font-weight:400;font-size:15px;line-height:inherit}
+html[lang=ar] h1.rh{font-size:19px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.sahel .cover .sub{color:var(--goldl)}
+html.sahel:not(.night){--mute:#5A4836}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <meta name="theme-color" content="#3A2416">
@@ -258,8 +281,8 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--gold
 .ctl{grid-row:1/3;grid-column:3;display:flex;gap:4px}
 .ctl button{background:none;border:0;color:var(--goldl);border-radius:3px;min-width:42px;min-height:44px;font-size:14px;padding:0 6px}
 .ctl button:hover{background:#2a3b64}
-@media(max-width:600px){.pin{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-row:3;grid-column:1/-1;justify-content:space-between;margin-top:2px}.status{grid-column:1/-1}#back2,#toast{bottom:130px}#card{bottom:128px}}
-.status{grid-column:2/4;grid-row:4;font-size:13px;font-style:italic;color:#aeb8d2;min-height:0}
+@media(max-width:600px){.pin{grid-template-columns:auto minmax(0,1fr)}.lab{font-size:13px;gap:8px}.ctl{grid-row:3;grid-column:1/-1;justify-content:space-between;margin-top:2px}.status{grid-column:1/-1}#back2,#toast{bottom:130px}#card{bottom:128px}}
+.status{grid-column:2/-1;grid-row:4;font-size:13px;font-style:italic;color:#aeb8d2;min-height:0}
 .status:empty{display:none}
 #back2{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:6;display:none;background:var(--maroon);color:var(--paper);border:0;border-radius:3px;padding:0 18px;min-height:44px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #back2.show{display:block}
@@ -301,7 +324,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--gold
       <button id="sleep" aria-label="Sleep timer: off" title="Sleep timer">☾</button>
       <button id="share" aria-label="Share this moment" title="Share this moment"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg></button>
     </div>
-    <div class="status" id="pstat"></div>
+    <div class="status" id="pstat" role="status" aria-live="polite"></div>
   </div></div>
 </div>
 <audio id="au" preload="metadata"></audio>
@@ -327,7 +350,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 const setNight=on=>{document.documentElement.classList.toggle('night',on);$('night').setAttribute('aria-pressed',on);store.set('mf-night',on)};
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
-en:{contents:'Contents',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Lessons',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
+en:{contents:'Contents',sofar:'to 170 in this volume',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Lessons',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
  sub:"Tafsir of Sheikh Ibrahim Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
@@ -342,7 +365,7 @@ en:{contents:'Contents',nosavedyet:'Nothing saved yet. Tap the ribbon beside any
  lanemore:'… the entry continues in Lane.',nolane:'No Lane entry for this root.',close:'Close',word:'Word',
  save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
  about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
-fr:{contents:'Sommaire',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Plus',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Leçons',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
+fr:{contents:'Sommaire',sofar:'jusqu’à 170 dans ce volume',ayat:'versets',bysura:'Parcourir par sourate',clear:'Effacer',recent:'Récents',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Plus',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Leçons',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
  sub:"Tafsir de Cheikh Ibrahima Niass",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
@@ -357,7 +380,7 @@ fr:{contents:'Sommaire',nosavedyet:'Rien d’enregistré pour l’instant. Touch
  lanemore:"… l'article continue dans Lane.",nolane:'Pas d’article de Lane pour cette racine.',close:'Fermer',word:'Mot',
  save:'Enregistrer ce passage',unsave:'Retirer des passages enregistrés',savedT:'Enregistré. Ajoutez une note si vous le souhaitez.',removedT:'Retiré',notePh:'Votre note (facultatif)',noteSave:'Enregistrer la note',open:'Ouvrir',
  about:'À propos',pos:{noun:'nom',verb:'verbe',adj:'adjectif','proper noun':'nom propre'}},
-ar:{contents:'الفهرس',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'المزيد',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'الدروس',search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
+ar:{contents:'الفهرس',sofar:'حتى ١٧٠ في هذا المجلد',ayat:'آية',bysura:'تصفّح حسب السورة',clear:'مسح',recent:'عمليات البحث الأخيرة',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'المزيد',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'الدروس',search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
  sub:"بصوته، من تسجيلات سنة ١٩٦٤",begin:'ابدأ بالدرس الأول',cont:n=>`تابع الدرس ${n}`,lesson:n=>`الدرس ${n}`,
  stopped:(a,b)=>`توقفتَ عند ${a} من ${b}`,resume:'تابِع',note:'تسجيلات سنة ١٩٦٤، مُنقّاة من الضجيج ومضغوطة للهاتف. الترجمة الإنجليزية مسودة. يظهر النص العربي درسًا درسًا كلما قوبل بالتسجيل.',
  aboutlink:'عن هذه النشرة',saved:'المقاطع المحفوظة',rh:n=>`منطق الفيضة · الدرس ${n}`,both:'كلاهما',ar:'العربية',en:'الإنجليزية',size:'حجم الخط',
@@ -377,14 +400,16 @@ let lang=store.get('mf-lang')||'en';
 let trOn=!!store.get('mf-tr');
 document.documentElement.classList.add('sahel');try{localStorage.removeItem('mf-pal')}catch{}
 const t=(k,...a)=>{const v=(T[lang][k]??T.en[k]);return typeof v==='function'?v(...a):v};
+function plabel(){const l=PL.cur;if(!l)return;const sh=lang==='ar'?arT(l):(l.range||'').replace(/^.*?·\s*/,'').replace(/^Q\.\s*/,'Q ');$('plab').textContent=`${t('lesson',l.id)} · ${sh}`;$('plab').title=lang==='ar'?arT(l):short(l.title)}
 function applyStatic(){
+  if(typeof PL!=='undefined')plabel();
   document.querySelectorAll('#tabs [data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('q').placeholder=t('search');$('q').setAttribute('aria-label',t('findverse'));
   $('home').setAttribute('aria-label',t('contents'));$('night').setAttribute('aria-label',t('night'));
   $('lang').textContent=lang==='en'?'FR':lang==='fr'?'ع':'EN';$('lang').setAttribute('aria-label',t('lang'));
   $('back2').textContent=t('backvoice');$('seek').setAttribute('aria-label',t('position'));
-  $('back').setAttribute('aria-label',t('back'));$('fwd').setAttribute('aria-label',t('fwd'));$('rate').setAttribute('aria-label',t('speed'));
+  $('back').setAttribute('aria-label','−15, '+t('back'));$('fwd').setAttribute('aria-label','+15, '+t('fwd'));$('rate').setAttribute('aria-label',$('rate').textContent+', '+t('speed'));
   $('sleep').title=t('sleep');$('share').title=t('share');$('share').setAttribute('aria-label',t('share'));
   $('pp').setAttribute('aria-label',au.paused?t('play'):t('pause'));$('card').setAttribute('aria-label',t('word'));
 }
@@ -396,7 +421,7 @@ const relT=(l,t)=>t>=OFF?(DUR[l.sura]-l.pt[0])+(t-OFF):t-l.pt[0];
 
 /* ---------- contents ---------- */
 function home(){
-  cancelAnimationFrame(raf);
+  cancelAnimationFrame(raf);setTimeout(()=>{if(!document.querySelector('#view h1'))$('view').insertAdjacentHTML('afterbegin','<h1 class="sr">Manṭiq al-Fayḍa · '+esc(t('sub'))+'</h1>')},0);
   $('results').innerHTML='';
   const pos=store.get('mf-pos'), pl=pos&&IDX.lessons.find(l=>l.id===pos.id);
   $('view').innerHTML=`
@@ -414,7 +439,7 @@ function home(){
   </section>
   ${pl?`<a class="cont" href="#l${pl.id}"><svg viewBox="-10 -10 20 20"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg><div><b>${t('lesson',pl.id)} · ${esc(short(pl.title))}</b><span>${t('stopped',fmt(pos.rel||0),fmt(pl.dur))}</span></div><i>${t('resume')}</i></a>`:''}
   <section class="page">${corners}
-    <div class="rh">${t('contents')}</div>
+    <h2 class="rh">${t('contents')}</h2>
     <div class="toc">${IDX.lessons.map(l=>`
       <a class="tr" href="#l${l.id}">
         <div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>${l.id}</div>
@@ -472,7 +497,7 @@ async function lesson(id,verse){
   $('results').innerHTML='';
   L=await load('l'+id);
   const heard=HEARD[L.id]||(()=>false);L.anyAr=!!HEARD[L.id];
-  const tbtn=i=>`<button class="t" data-seek="${L.pt[i]}" aria-label="${t('playhere')}"><svg viewBox="-11 -11 22 22"><polygon points="0,-10 2.9,-7 7.1,-7.1 7,-2.9 10,0 7,2.9 7.1,7.1 2.9,7 0,10 -2.9,7 -7.1,7.1 -7,2.9 -10,0 -7,-2.9 -7.1,-7.1 -2.9,-7"/></svg>${fmt(relT(L,L.pt[i]))}</button>`;
+  const tbtn=i=>`<button class="t" data-seek="${L.pt[i]}" aria-label="${fmt(relT(L,L.pt[i]))}, ${t('playhere')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor" stroke="none"/></svg>${fmt(relT(L,L.pt[i]))}</button>`;
   $('view').innerHTML=`
   <section class="page">${corners}
     <div class="rh">${t('rh',L.id)}</div>
@@ -584,11 +609,11 @@ const PL={cur:null,rec:0,chunk:-1,part:0,ri:1,rates:[0.8,1,1.2,1.5],
       au.playbackRate=this.rates[this.ri]}
     au.currentTime=Math.max(0,T-k*CH);return true},
   open(l){this.cur=l;this.rec=0;this.chunk=-1;lastP=-1;lastW=null;au.pause();au.removeAttribute('src');
-    $('player').classList.add('show');$('plab').textContent=`${t('lesson',l.id)} · ${lang==='ar'?arT(l):short(l.title)}`;stat('');tick(l.pt[0]);meta()},
+    $('player').classList.add('show');plabel();stat('');tick(l.pt[0]);meta()},
   async at(tt,play){if(!this.cur)return;stat(t('loading'));const ok=await this.place(tt);stat('');if(ok&&play){try{await au.play()}catch{}}tick(tt)},
   async toggle(){if(!this.cur)return;if(au.paused){if(this.chunk<0)await this.place(this.cur.pt[0]);try{await au.play()}catch{stat(t('tapagain'))}}else au.pause()},
   skip(d){if(this.chunk>=0)this.at(this.time()+d,!au.paused)},
-  rate(){this.ri=(this.ri+1)%this.rates.length;au.playbackRate=this.rates[this.ri];$('rate').textContent=this.rates[this.ri]+'×'}
+  rate(){this.ri=(this.ri+1)%this.rates.length;au.playbackRate=this.rates[this.ri];$('rate').textContent=this.rates[this.ri]+'×';$('rate').setAttribute('aria-label',$('rate').textContent+', '+t('speed'))}
 };
 au.addEventListener('ended',async()=>{const c=PL.cur;if(!c)return;const t=PL.time();if(t>=c.end-1)return;
   const p=Math.floor(t/OFF),T=t-p*OFF,k=Math.floor(T/CH)+1;
@@ -719,8 +744,8 @@ function paraFor(l,v){
   return best;
 }
 function suraByName(q){const t=latin(q);if(!t)return null;let hit=null;for(const[n,name] of Object.entries(IDX.suras)){const nm=latin(name);if(nm===t)return+n;if(!hit&&nm.startsWith(t))hit=+n}return hit}
-async function search(q){
-  q=q.trim();const box=$('results');if(!q){box.innerHTML='';return}
+async function search(q,into){
+  q=q.trim();const box=$(into||'results');if(!q){box.innerHTML='';return}
   let refs=[],title='';
   const m=q.match(/^(\d{1,3})\s*[:.\s]\s*(\d{1,3})$/), nm=q.match(/^([A-Za-zāīūḥṣḍṭẓʿʾ'’\- ]+?)\s*(\d{1,3})?$/);
   if(m){refs=[[+m[1],+m[2]]];title=t('verse')}
@@ -737,11 +762,11 @@ async function search(q){
   if(!refs.length){box.innerHTML=`<div class="res"><h2>${t('none')}</h2><div class="ri"><span class="out">${t('try')}</span></div></div>`;return}
   VERSES=VERSES||await load('verses');
   box.innerHTML=`<div class="res"><h2>${esc(title)}</h2>${refs.map(([s,a])=>{const v=`${s}:${a}`,ln=lessonFor(s,a),inDemo=ln&&ln<=9;
-    return `<div class="ri"><span class="ref">${esc(IDX.suras[s])} ${v}</span><span class="ar">${esc(VERSES[v]||'')}</span>${
+    return `<div class="ri"><span class="ref">${esc(SN(s))} ${lang==='ar'?AN(a):v}</span><span class="ar">${esc(VERSES[v]||'')}</span>${
       inDemo?`<button data-go="${ln}|${v}">${t('go',ln)}</button>`:`<span class="out">${ln?t('notdemo',ln):t('notin')}</span>`}</div>`}).join('')}</div>`;
   box.scrollIntoView({block:'start'});
 }
-$('sform').addEventListener('submit',e=>{e.preventDefault();$('q').blur();search($('q').value)});
+$('sform').addEventListener('submit',e=>{e.preventDefault();$('q').blur();remember($('q').value);search($('q').value)});
 $('results').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[ln,v]=b.dataset.go.split('|');GO=v;if(location.hash==='#l'+ln)route();else location.hash='l'+ln});
 $('home').onclick=()=>{if(location.hash)location.hash='';else home()};
 
@@ -749,10 +774,29 @@ $('home').onclick=()=>{if(location.hash)location.hash='';else home()};
 let GO=null,JUMP=null;
 $('lang').onclick=()=>{lang=lang==='en'?'fr':lang==='fr'?'ar':'en';store.set('mf-lang',lang);applyStatic();const y=scrollY;const keep=PL.cur&&!au.paused;if(location.hash.startsWith('#l')&&L){const t0=PL.chunk>=0?Math.round(PL.time()):null;const was=!au.paused;lesson(L.id).then(async()=>{if(t0!=null){await PL.at(t0,was)}scrollTo(0,y)})}else route()};
 function offLesson(){save();if(au.paused){$('player').classList.remove('show')}$('back2').classList.remove('show')}
-function setTab(k){document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===k?'page':'false'))}
-function savedPage(){cancelAnimationFrame(raf);$('results').innerHTML='';$('view').innerHTML=savedList()||`<section class="page">${corners}<div class="rh">${t('saved')}</div><p class="empty">${t('nosavedyet')}</p></section>`;scrollTo(0,0)}
+function setTab(k){document.querySelectorAll('#tabs [data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===k?'page':'false'))}
+const SAR=['','الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+const SN=n=>lang==='ar'?'سورة '+SAR[n]:IDX.suras[n];
+const RECENT=()=>store.get('mf-recent')||[];
+function remember(q){q=q.trim();if(!q)return;store.set('mf-recent',[q,...RECENT().filter(x=>x!==q)].slice(0,8))}
+const SURAS_IN=[[1,7],[2,286],[3,170]];
+function searchPage(){cancelAnimationFrame(raf);$('results').innerHTML='';const rec=RECENT();
+  $('view').innerHTML=`<section class="page srch">${corners}<h1 class="rh">${t('findverse')}</h1>
+  <form id="sform2" class="big"><input id="q2" type="search" autocomplete="off" placeholder="${esc(t('search'))}" aria-label="${esc(t('findverse'))}"><button type="submit">${t('tsearch')}</button></form>
+  <div id="results2" aria-live="polite"></div>
+  ${rec.length?`<h2 class="sh">${t('recent')}</h2><div class="chips">${rec.map(q=>`<button data-rq="${esc(q)}">${esc(q)}</button>`).join('')}<button class="clr" data-rclear>${t('clear')}</button></div>`:''}
+  <h2 class="sh">${t('bysura')}</h2>
+  ${SURAS_IN.map(([n,c])=>`<details class="bs"><summary><b>${esc(SN(n))}</b><span>${lang==='ar'?`${AN(c)} آية${n===3?'، '+t('sofar'):''}`:`${n} · ${c} ${t('ayat')}${n===3?' · '+t('sofar'):''}`}</span></summary><div class="vg">${Array.from({length:c},(_,i)=>`<a href="#v${n}-${i+1}" aria-label="${esc(SN(n))} ${n}:${i+1}">${lang==='ar'?AN(i+1):i+1}</a>`).join('')}</div></details>`).join('')}
+  </section>`;
+  const go=q=>{remember(q);search(q,'results2')};
+  $('sform2').onsubmit=e=>{e.preventDefault();$('q2').blur();go($('q2').value)};
+  document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{$('q2').value=b.dataset.rq;go(b.dataset.rq)});
+  const c=document.querySelector('[data-rclear]');if(c)c.onclick=()=>{store.set('mf-recent',[]);searchPage()};
+  $('results2').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[ln,v]=b.dataset.go.split('|');GO=v;location.hash='l'+ln});
+  scrollTo(0,0);setTimeout(()=>$('q2').focus(),60)}
+function savedPage(){cancelAnimationFrame(raf);$('results').innerHTML='';$('view').innerHTML=(savedList()||`<section class="page">${corners}<div class="rh">${t('saved')}</div><p class="empty">${t('nosavedyet')}</p></section>`).replace('<div class="rh">','<h1 class="rh">').replace(/(<h1 class="rh">[^<]*)<\/div>/,'$1</h1>');scrollTo(0,0)}
 function morePage(){cancelAnimationFrame(raf);$('results').innerHTML='';const night=document.documentElement.classList.contains('night');
-  $('view').innerHTML=`<section class="page more">${corners}<div class="rh">${t('more')}</div>
+  $('view').innerHTML=`<section class="page more">${corners}<h1 class="rh">${t('more')}</h1>
   <div class="mrow"><span>${t('language')}</span><div class="opts">${[['en','English'],['fr','Français'],['ar','العربية']].map(([k,n])=>`<button data-setlang="${k}" aria-pressed="${lang===k}">${n}</button>`).join('')}</div></div>
   <div class="mrow"><span>${t('night')}</span><div class="opts"><button id="mnight" aria-pressed="${night}">${night?t('on'):t('off')}</button></div></div>
   <div class="mrow"><span>${t('size')}</span><div class="opts">${[[-1,'A'],[0,'A'],[1,'A'],[2,'A']].map(([k,n],i)=>`<button data-setsize="${k}" style="font-size:${14+i*3}px" aria-pressed="${size===k}">${n}</button>`).join('')}</div></div>
@@ -767,7 +811,7 @@ function route(){const h=location.hash.slice(1);
   if(h==='about'){offLesson();about();return}
   if(h==='saved'){offLesson();savedPage();return}
   if(h==='more'){offLesson();morePage();return}
-  if(h==='search'){offLesson();home();scrollTo(0,0);setTimeout(()=>$('q').focus(),50);return}
+  if(h==='search'){offLesson();searchPage();return}
   const m=h.match(/^l([1-9])(?:-t(\d+))?$/),vv=h.match(/^v(\d{1,3})-(\d{1,3})$/);
   if(vv){const s=+vv[1],a=+vv[2],ln=lessonFor(s,a);if(ln&&ln<=9){GO=`${s}:${a}`;location.replace('#l'+ln);return}$('q').value=`${s}:${a}`;home();search(`${s}:${a}`);return}
   if(m&&m[2]){const t=+m[2];JUMP=t;}
