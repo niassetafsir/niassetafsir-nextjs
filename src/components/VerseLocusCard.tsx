@@ -8,10 +8,11 @@ import { type VerseEntry } from '@/lib/corpus';
 // stays in the data and the Word dossiers, not on the page.
 
 export interface LocusExcerpt {
+  /** His whole passage, paragraph by paragraph, each with its own English. */
+  pairs?: { ar: string; en: string | null }[];
   ar?: string | null;
   en?: string | null;
   href?: string;
-  truncated?: boolean;
   /** Where the containing lesson OPENS in the printed edition. */
   printedRef?: string | null;
 }
@@ -41,9 +42,9 @@ export default function VerseLocusCard({
   const lessonId = locus.address.lesson;
   // Into the lesson at this āya, never its first page.
   const lessonHref = lessonId !== undefined ? (excerpt?.href ?? `/lesson/${lessonId}?verse=${link.surah}:${link.ayahStart}`) : null;
-  const ar = excerpt?.ar ?? locus.textAr ?? null;
-  const en = excerpt?.en ?? locus.textEn ?? null;
-  const hasBody = Boolean(ar || en);
+  const pairs = excerpt?.pairs?.length ? excerpt.pairs
+    : [{ ar: excerpt?.ar ?? locus.textAr ?? null, en: excerpt?.en ?? locus.textEn ?? null }];
+  const hasBody = pairs.some(p => p.ar || p.en);
   // What kind of English the reader is given beside a passage from his other
   // works: a translation, or a summary of how he uses the verse. Fī Riyāḍ
   // English is always translation and needs no label.
@@ -101,14 +102,15 @@ export default function VerseLocusCard({
       <div className="px-4 py-4">
         {hasBody ? (
           <>
+            {pairs.map(({ ar, en }, i) => (
+            <div key={i} className={i > 0 ? 'mt-6' : undefined}>
             {ar && (
               <p className="font-arabic text-[17px] leading-[2.05] mb-3 text-right" dir="rtl" translate="no"
                 style={{ color: 'var(--body-text, rgba(255,255,255,0.88))', textAlign: 'right', whiteSpace: 'pre-line' }}>
                 {rubricate(ar)}
-                {excerpt?.truncated && <span style={{ opacity: 0.5 }}> …</span>}
               </p>
             )}
-            {en && enLabel && (
+            {en && enLabel && i === 0 && (
               <p className="font-english text-[10.5px] uppercase tracking-[0.12em] mb-0.5"
                 style={{ color: 'var(--body-faint, rgba(255,255,255,0.45))' }}>
                 {enLabel}
@@ -118,9 +120,10 @@ export default function VerseLocusCard({
               <p className="font-english text-[15px] leading-relaxed"
                 style={{ color: 'var(--body-faint, rgba(255,255,255,0.68))' }}>
                 {rubricate(en, true)}
-                {excerpt?.truncated && <span style={{ opacity: 0.5 }}> …</span>}
               </p>
             )}
+            </div>
+            ))}
             {excerpt?.href && !hideCitation && (
               <Link href={excerpt.href}
                 className="inline-block mt-3 font-english text-[12px] text-gold/70 hover:text-gold underline">

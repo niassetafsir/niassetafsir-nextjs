@@ -2,9 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SURAH_LIST } from '@/lib/verseRanges';
 import { getLesson } from '@/lib/lessons';
-import { commentaryParagraphs, curatedFatihaPair } from '@/lib/niasseVerseExcerpt';
-import { BILINGUAL_ALIGNMENT } from '@/lib/bilingualAlignment';
-import { fixQuranOcr } from '@/lib/textInject';
+import { commentaryParagraphs } from '@/lib/niasseVerseExcerpt';
+import { versePassages } from '@/lib/versePassage';
 import { EDITION_LABEL, formatRef, lessonRef, suraRef } from '@/lib/edition';
 import verseText from '@/data/verse_text.json';
 import verseTranslation from '@/data/verseTranslation.json';
@@ -21,7 +20,6 @@ import {
 import VerseLocusCard, { shortTitle, type LocusExcerpt } from '@/components/VerseLocusCard';
 import { fatwaVerseExcerpt } from '@/lib/fatwaVerseExcerpts';
 import VerseNavigator from '@/components/VerseNavigator';
-import { openAtVerse } from '@/lib/verseInParagraph';
 import Fold from '@/components/Fold';
 import Rose from '@/components/Rose';
 import { preload } from 'react-dom';
@@ -58,61 +56,6 @@ const RENDERINGS = (verseTranslation as unknown as {
 
 /** Cap on how many Fī Riyāḍ lessons a single page will open to build snippets. */
 const MAX_LESSON_READS = 6;
-/**
- * How much of the Shaykh's paragraph the card shows before the deep link.
- *
- * The median commentary paragraph runs to about 1,400 characters, so the old
- * 260 showed a fifth of one and cut it mid-word -- enough to prove a match,
- * not enough to read. Fī Riyāḍ is published here under rights AK holds, so the
- * only real constraint is the page, and 900 characters carries most of an
- * argument while leaving "Read in context" something to do.
- */
-const SNIPPET_CHARS = 900;
-
-/**
- * A paragraph in the transcription can open on the tail of the previous
- * sentence ("مشربهم. وهذه الآية …"). When the paragraph before it does not
- * close on a sentence mark, drop that tail so the excerpt opens where a
- * sentence does.
- */
-function startAtSentence(raw: string | undefined, prev: string | undefined): string | undefined {
-  if (!raw || !prev) return raw;
-  if (/[.!؟:»"”)\]]\s*$/.test(prev.trim())) return raw;
-  const m = raw.slice(0, 160).match(/[.!؟:]\s+/);
-  return m && m.index !== undefined ? raw.slice(m.index + m[0].length) : raw;
-}
-
-/**
- * The mirror of startAtSentence: a paragraph can stop mid-sentence where the
- * printed page broke ("… في جانب"). Carry on into the next paragraph as far
- * as its first sentence mark, so the excerpt closes where a sentence does.
- */
-function endAtSentence(raw: string, next: string | undefined): string {
-  if (!next || /[.!؟:»"”)\]]\s*$/.test(raw.trim())) return raw;
-  // A compiler's footnote mark ("للحق[48]") closes a clause as surely as a
-  // full stop does; the mark itself is left out.
-  const m = next.slice(0, 300).match(/[.!؟:]|\[\d+\]/);
-  if (!m || m.index === undefined) return raw;
-  const tail = m[0].startsWith('[') ? next.slice(0, m.index) : next.slice(0, m.index + 1);
-  return `${raw.trimEnd()} ${tail.trimEnd()}`;
-}
-
-/**
- * Cut at the last sentence mark before the limit, so a snippet ends on a full
- * sentence; fall back to the last word break only when no sentence ends in the
- * second half of the window.
- */
-function trimToWord(s: string, max: number): string {
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max);
-  let end = -1;
-  const re = /[.!؟:]\s/g;
-  for (let m = re.exec(cut); m; m = re.exec(cut)) end = m.index + 1;
-  if (end > max * 0.5) return cut.slice(0, end).trimEnd();
-  const space = cut.lastIndexOf(' ');
-  return (space > max * 0.6 ? cut.slice(0, space) : cut).trimEnd();
-}
-
 /**
  * The English paragraphs of a translated lesson, in order, as plain text.
  * Paired with the Arabic through the translator's alignment
@@ -237,95 +180,35 @@ export default async function VersePage({
   const lessonCache = new Map<number, Awaited<ReturnType<typeof getLesson>>>();
   for (const id of lessonIds) lessonCache.set(id, await getLesson(id));
 
-  // Where a curated pair exists, it wins. The Arabic paragraph below is chosen
-  // by the matcher and has no English counterpart anywhere in the data, so a
-  // card built from it is Arabic-only whatever the lesson's translation state.
-  // al-Fātiḥa is the one stretch read verse by verse in both languages
-  // (src/lib/lesson1FatihaVerseMap.ts), and that reading is the only matched
-  // Arabic-and-English object this site holds. Used once per page: two loci
-  // showing the same pair would be the reuse bug wearing a new coat.
-  let pairShown = false;
-  const usedEnglish = new Set<string>();
-  const englishByLesson = new Map<number, string[]>();
-
+  // Each card carries his whole passage, Arabic and English cut
+  // from the same aligned blocks (src/lib/versePassage.ts). Loci a paragraph or
+  // two apart are one reading: the first carries it and the rest are `merged`.
+  const merged = new Set<string>();
+  const actOf = new Map<string, string>();
+  for (const g of groups) for (const e of g.entries) if (!actOf.has(e.locus.id)) actOf.set(e.locus.id, g.act);
+  const runs = new Map<string, typeof lessonLoci>();
   for (const e of lessonLoci) {
-    const lessonId = e.locus.address.lesson as number;
-    const para = e.locus.address.paragraph;
+    const key = `${e.locus.address.lesson}|${actOf.get(e.locus.id)}`;
+    runs.set(key, [...(runs.get(key) ?? []), e]);
+  }
+  for (const loci of Array.from(runs.values())) {
+    const lessonId = loci[0].locus.address.lesson as number;
     const lesson = lessonCache.get(lessonId);
     const body = lesson?.arabicBody || lesson?.arabicText;
-    if (!lesson || !body || para === undefined) continue;
+    if (!lesson || !body) continue;
+    const printedRef = formatRef(lessonRef(lessonId));
 
-    const pair = pairShown
-      ? null
-      : curatedFatihaPair(lessonId, `${surah}:${ayah}`, text?.ar, body, lesson.englishText);
-    if (pair) {
-      pairShown = true;
-      const arCut = pair.ar !== null && pair.ar.length > SNIPPET_CHARS;
-      const enCut = pair.en !== null && pair.en.length > SNIPPET_CHARS;
-      excerpts.set(e.locus.id, {
-        ar: pair.ar === null ? null : arCut ? trimToWord(pair.ar, SNIPPET_CHARS) : pair.ar,
-        en: pair.en === null ? null : enCut ? trimToWord(pair.en, SNIPPET_CHARS) : pair.en,
-        href: `/lesson/${lessonId}#ar-para-${pair.anchorPara}`,
-        truncated: arCut || enCut,
-        printedRef: formatRef(lessonRef(lessonId)),
-      });
-      continue;
-    }
-
-    const paras = commentaryParagraphs(body);
-    const whole = startAtSentence(paras[para], paras[para - 1]);
-    if (!whole) continue;
-    // Open the excerpt where he reaches this āya, when it lies deeper in the
-    // paragraph than the excerpt would otherwise reach.
-    const at = openAtVerse(whole, text?.ar, SNIPPET_CHARS * 0.5);
-    // A one-line paragraph is not a reading; carry on into the next ones
-    // (at most two) so the excerpt says something without a click.
-    let opened = at.text;
-    let next = para + 1;
-    while (opened.length < 450 && next < paras.length && next <= para + 2) {
-      opened = `${opened.trimEnd()}\n${paras[next]}`;
-      next++;
-    }
-    const raw = endAtSentence(opened, paras[next]);
-    const truncated = raw.length > SNIPPET_CHARS;
-    // English, for a translated lesson, where the Arabic shown is the whole
-    // paragraph the alignment pairs (not cut at either end, at most a clause
-    // carried over from the next paragraph), and each English paragraph once
-    // per page, so one translation never sits under two different excerpts.
-    // English, for a translated lesson (AK, 12 Dec 2026: show it under the
-    // Arabic): the English of the aligned block holding this paragraph, opened
-    // where it cites this āya, each English block once per page.
-    let en: string | undefined;
-    let enCut = false;
-    const al = lesson.hasEnglish ? BILINGUAL_ALIGNMENT[lessonId] : undefined;
-    if (al) {
-      const block = al.blocks.find(b => b.arabicIndices.includes(para));
-      const key = `${lessonId}:${block?.englishIndices.join(',')}`;
-      if (block && block.englishIndices.length && !usedEnglish.has(key)) {
-        const ens = englishByLesson.get(lessonId) ?? englishParagraphs(lesson.englishText ?? undefined);
-        englishByLesson.set(lessonId, ens);
-        let t = block.englishIndices.map(i => ens[i]).filter(Boolean).join(' ');
-        const cite = t.search(new RegExp(`\\(Q\\.? ?${surah}:(\\d+[–-])?${ayah}\\b`));
-        if (cite > SNIPPET_CHARS * 0.5) {
-          // back to the first « after the previous citation: where his gloss
-          // of this āya begins, when he quotes it clause by clause
-          const prev = t.lastIndexOf('(Q.', cite - 1);
-          const q = t.indexOf('«', prev < 0 ? 0 : prev);
-          let from = q >= 0 && q <= cite ? q : cite;
-          const dot = Math.max(t.lastIndexOf('. ', from), t.lastIndexOf('? ', from), t.lastIndexOf('! ', from));
-          if (dot >= 0 && from - dot < 300) from = dot + 2;
-          t = '… ' + t.slice(from);
-        }
-        if (t.length > SNIPPET_CHARS) { t = trimToWord(t, SNIPPET_CHARS); enCut = true; }
-        if (t) { en = t; usedEnglish.add(key); }
-      }
-    }
-    excerpts.set(e.locus.id, {
-      ar: (at.cut ? '… ' : '') + fixQuranOcr(raw.length > SNIPPET_CHARS ? trimToWord(raw, SNIPPET_CHARS) : raw),
-      ...(en ? { en } : {}),
-      href: `/lesson/${lessonId}#ar-para-${para}`,
-      truncated: truncated || enCut,
-      printedRef: formatRef(lessonRef(lessonId)),
+    const paras = loci.map(e => e.locus.address.paragraph).filter((p): p is number => p !== undefined);
+    if (!paras.length) continue;
+    const passages = versePassages(
+      lessonId, paras, commentaryParagraphs(body),
+      lesson.hasEnglish ? englishParagraphs(lesson.englishText ?? undefined) : [],
+      surah, ayah, text?.ar,
+    );
+    loci.forEach((e, i) => {
+      const p = passages[i];
+      if (!p) { if (passages.length) merged.add(e.locus.id); return; }
+      excerpts.set(e.locus.id, { pairs: p.pairs, href: `/lesson/${lessonId}#ar-para-${p.firstPara}`, printedRef });
     });
   }
 
@@ -430,30 +313,9 @@ export default async function VersePage({
           the coverage card in VerseLocusCard, where a reader will see it. */}
 
       {/* ── the acts ──────────────────────────────────────── */}
-      {chrono.length > 1 && (
-        <section className="mb-3 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
-          <Fold summary={<>
-            <h2 className="folio-rubric folio-rubric-inline">
-              <span className="folio-rubric-en">Across his works, by date</span>
-              <span className="folio-rubric-ar" dir="rtl">في سائر آثاره</span>
-            </h2>
-            <span className="ml-auto font-english text-[11px] text-gold/50">{chrono.length}</span>
-          </>}>
-            <ol className="font-english text-[13.5px] space-y-1.5 mb-2" style={{ color: 'var(--body-sub, rgba(255,255,255,0.8))' }}>
-              {chrono.map(r => (
-                <li key={r.title} className="flex gap-3">
-                  <span className="shrink-0 w-[7.5rem] text-gold/80 tabular-nums">{r.date?.label ?? 'Date not known'}</span>
-                  <span><em>{r.title}</em>{r.kinds.size > 0 && <span style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}> · {Array.from(r.kinds).join(', ')}</span>}</span>
-                </li>
-              ))}
-            </ol>
-          </Fold>
-        </section>
-      )}
-
       {/* Each kind of passage folds; the first stands open and opening
           another shuts it, so a heavily treated verse stays a short page. */}
-      {groups.map((group, gi) => (
+      {groups.map(g => ({ ...g, entries: g.entries.filter(e => !merged.has(e.locus.id)) })).filter(g => g.entries.length).map((group, gi) => (
         <section key={group.act} className={`mb-3 border-b${group.entries.every(e => e.work.id !== 'fi-riyad') ? ' folio-other' : ''}`} style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
           <Fold defaultOpen={gi === 0} group="verse-section" summary={<>
             <h2 className="folio-rubric folio-rubric-inline">
@@ -507,6 +369,28 @@ export default async function VersePage({
           {schoolGroups.map(g => g.entries.map(entry => (
             <VerseLocusCard key={`school-${entry.locus.id}-${entry.link.acts.join('+')}`} entry={entry} />
           )))}
+          </Fold>
+        </section>
+      )}
+
+      {/* The index of his uses comes after the readings themselves. */}
+      {chrono.length > 1 && (
+        <section className="mb-3 border-b" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
+          <Fold summary={<>
+            <h2 className="folio-rubric folio-rubric-inline">
+              <span className="folio-rubric-en">Across his works, by date</span>
+              <span className="folio-rubric-ar" dir="rtl">في سائر آثاره</span>
+            </h2>
+            <span className="ml-auto font-english text-[11px] text-gold/50">{chrono.length}</span>
+          </>}>
+            <ol className="font-english text-[13.5px] space-y-1.5 mb-2" style={{ color: 'var(--body-sub, rgba(255,255,255,0.8))' }}>
+              {chrono.map(r => (
+                <li key={r.title} className="flex gap-3">
+                  <span className="shrink-0 w-[7.5rem] text-gold/80 tabular-nums">{r.date?.label ?? 'Date not known'}</span>
+                  <span><em>{r.title}</em>{r.kinds.size > 0 && <span style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}> · {Array.from(r.kinds).join(', ')}</span>}</span>
+                </li>
+              ))}
+            </ol>
           </Fold>
         </section>
       )}
