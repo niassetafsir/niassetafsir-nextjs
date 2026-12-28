@@ -109,6 +109,10 @@ export default async function EditorialConventionsPage() {
             names His slave. Shaykh Ibrāhīm holds that the word is both active and passive: Allah takes charge
             of His slaves, and the slave who is a <em>walī</em> is one whose affairs Allah has taken in charge
             (Lesson 45, on Q. 42:28). The standing itself is <em>wilāyah</em>.</li>
+          <li><em>Tajallī</em>: &ldquo;appearing,&rdquo; from the root <em>j-l-w</em>, a thing coming out into
+            clear view.</li>
+          <li><em>Taqwā</em>: &ldquo;wariness,&rdquo; from the root <em>w-q-y</em>, to guard a thing from what
+            harms it.</li>
         </ul>
 
         </Fold>
