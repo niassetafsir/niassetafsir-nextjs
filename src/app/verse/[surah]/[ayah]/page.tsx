@@ -162,13 +162,13 @@ export async function generateMetadata({
   const meta = SURAH_LIST.find(s => s.id === surah);
   if (!meta) return {};
   return {
-    title: `Shaykh Ibrāhīm Niasse on Q ${surah}:${ayah}`,
+    title: `Shaykh Ibrāhīm Niasse on Q. ${surah}:${ayah}`,
     description:
-      `What Shaykh Ibrāhīm Niasse says about Q ${surah}:${ayah} (Sūrat ${meta.nameEn}), ` +
+      `What Shaykh Ibrāhīm Niasse says about Q. ${surah}:${ayah} (Sūrat ${meta.nameEn}), ` +
       `from his tafsīr and his other works.`,
     alternates: { canonical: `/verse/${surah}/${ayah}` },
     other: {
-      citation_title: `Shaykh Ibrāhīm Niasse on Q ${surah}:${ayah} (Sūrat ${meta.nameEn})`,
+      citation_title: `Shaykh Ibrāhīm Niasse on Q. ${surah}:${ayah} (Sūrat ${meta.nameEn})`,
       citation_author: 'Niasse, Ibrāhīm',
       citation_journal_title: 'Manṭiq al-Fayḍa: Shaykh Ibrāhīm Niasse and His Students on the Qurʾān',
       citation_publisher: 'niassetafsir.org',
@@ -370,9 +370,9 @@ export default async function VersePage({
       <div className="folio-verse-head">
         <p className="folio-surah-ar" dir="rtl" lang="ar">سورة {meta.nameAr}</p>
         <p className="folio-surah-en">
-          <Link href={`/surah/${surah}`}>Sūrat {meta.nameEn}</Link> · Q {surah}:{ayah}
+          <Link href={`/surah/${surah}`}>Sūrat {meta.nameEn}</Link> · Q. {surah}:{ayah}
         </p>
-        <h1 className="folio-verse-h1">Shaykh Ibrāhīm Niasse on Q {surah}:{ayah}</h1>
+        <h1 className="folio-verse-h1">Shaykh Ibrāhīm Niasse on Q. {surah}:{ayah}</h1>
 
 
         {/* The āya stands as plain text. A lexicon panel used to sit on its
@@ -548,8 +548,8 @@ export default async function VersePage({
       </div>
 
       <SelectionActions
-        citation={`Shaykh Ibrāhīm Niasse on Q ${surah}:${ayah}, Manṭiq al-Fayḍa, ed. Amadu Kunateh. niassetafsir.org/verse/${surah}/${ayah}`}
-        reportRef={`Q ${surah}:${ayah}`}
+        citation={`Shaykh Ibrāhīm Niasse on Q. ${surah}:${ayah}, Manṭiq al-Fayḍa, ed. Amadu Kunateh. niassetafsir.org/verse/${surah}/${ayah}`}
+        reportRef={`Q. ${surah}:${ayah}`}
       />
       {/* The catchword: as at the foot of a manuscript leaf, the first words
           of the next āya, which open it. */}

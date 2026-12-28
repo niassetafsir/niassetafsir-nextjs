@@ -128,7 +128,7 @@ export default function VerseLocusCard({
               </Link>
             )}
             {!hideCitation && (
-              <a href={`/get-involved?about=error&ref=${encodeURIComponent(`${shortTitle(work)}${where ? `, ${where}` : ''} (Q ${link.surah}:${link.ayahStart})`)}`}
+              <a href={`/get-involved?about=error&ref=${encodeURIComponent(`${shortTitle(work)}${where ? `, ${where}` : ''} (Q. ${link.surah}:${link.ayahStart})`)}`}
                 className="folio-report">Report an error</a>
             )}
           </>

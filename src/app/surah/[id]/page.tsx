@@ -75,7 +75,7 @@ export default async function SurahPage({ params }: { params: { id: string } }) 
                 Lesson {r.id}
               </span>
               <span className="font-english text-[13px] ml-2" style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
-                Q {surahId}:{r.from === r.to ? r.from : `${r.from}–${r.to}`}
+                Q. {surahId}:{r.from === r.to ? r.from : `${r.from}–${r.to}`}
               </span>
             </Link>
           </li>
@@ -87,7 +87,7 @@ export default async function SurahPage({ params }: { params: { id: string } }) 
       </h2>
       <nav className="surah-verse-grid" aria-label={`Verses of Sūrat ${meta.nameEn}`}>
         {Array.from({ length: meta.ayahCount }, (_, i) => i + 1).map(a => (
-          <Link key={a} href={`/verse/${surahId}/${a}`} aria-label={`Q ${surahId}:${a}`}>{a}</Link>
+          <Link key={a} href={`/verse/${surahId}/${a}`} aria-label={`Q. ${surahId}:${a}`}>{a}</Link>
         ))}
       </nav>
 

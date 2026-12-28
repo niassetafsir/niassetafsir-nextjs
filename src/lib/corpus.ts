@@ -899,7 +899,7 @@ export function getVerseEntries(surah: number, ayah: number): VerseEntry[] {
 }
 
 function fmt(v: [number, number]): string {
-  return `Q ${v[0]}:${v[1]}`;
+  return `Q. ${v[0]}:${v[1]}`;
 }
 
 /**

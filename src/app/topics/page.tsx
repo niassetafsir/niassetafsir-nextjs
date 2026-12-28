@@ -14,10 +14,8 @@ export default function TopicsPage() {
         Topics and terms
       </h1>
       <p className="font-english text-[13.5px] leading-relaxed mb-8" style={{ color: 'var(--body-faint, rgba(255,255,255,0.55))' }}>
-        Explore Shaykh Ibrāhīm&rsquo;s explanations of particular subjects across the tafsīr. Each topic
-        gathers related passages from different lessons, with their Arabic text, volume, page, lesson and
-        Qurʾānic reference. Each opens with a short summary by the editor; the passages that follow are
-        his words, and every point in the summary rests on them.
+        What Shaykh Ibrāhīm teaches on one subject across the lessons, in his own words, with the lesson, page
+        and verse of each passage. The short summary at the head of each topic is the editor&rsquo;s.
       </p>
       <ul className="space-y-3">
         {TOPICS.map(t => (

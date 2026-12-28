@@ -136,10 +136,10 @@ export async function POST(request: NextRequest) {
   }
 
   const [lesson, para, span] = cite.split(':');
-  const title = `Reading: Lesson ${lesson}${verse ? `, Q ${verse}` : ''} (${cite})`;
+  const title = `Reading: Lesson ${lesson}${verse ? `, Q. ${verse}` : ''} (${cite})`;
   const lines = [
     `**Citation** \`${cite}\` — lesson ${lesson}, paragraph ${para}, span ${span}`,
-    verse ? `**Āya** Q ${verse}` : '**Āya** not identified by the matcher',
+    verse ? `**Āya** Q. ${verse}` : '**Āya** not identified by the matcher',
     `**Current state** \`${status}\``,
     '',
     '**Suggested reading**',

@@ -51,7 +51,7 @@ export default function WorkPage({ params, student = false }: { params: { id: st
     <li className="py-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
       <div className="flex items-baseline gap-3 flex-wrap">
         <Link href={`/verse/${e.surah}/${e.ayahStart}`} className="font-english text-[14px] font-semibold text-gold/90 hover:text-gold underline-offset-2 hover:underline">
-          Q {refs.length > 1 && refs.every(r => r.startsWith(`${e.surah}:`))
+          Q. {refs.length > 1 && refs.every(r => r.startsWith(`${e.surah}:`))
             ? `${refs[0]}–${refs[refs.length - 1].split(':')[1]}`
             : refs.join(', ')}
         </Link>

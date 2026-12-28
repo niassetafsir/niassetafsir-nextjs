@@ -65,23 +65,19 @@ export default function WorksPage() {
       </h1>
       <p className="font-english text-[14px] leading-relaxed mb-6"
         style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
-        Outside the 1964 lessons, Shaykh Ibrāhīm Niasse explained Qurʾānic verses in sermons, teaching
-        sessions, letters and treatises. This collection gathers those explanations: each passage says
-        what a verse means or how to read it.
+        Shaykh Ibrāhīm Niasse returned to single verses of the Qurʾān throughout his life, in sermons, teaching
+        sessions, letters and treatises. These are his explanations from outside the 1964 lessons.
       </p>
       <p className="font-english text-[14px] leading-relaxed mb-6"
         style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
-        Each passage is linked to the verse it discusses, with its original work and page reference.
-        Explore his explanations by sūra, by work or by date. The collection currently includes{' '}
+        Every passage carries its work and page. The collection currently includes{' '}
         {verseCount} verses across {suras.length} sūras and {ownCount} works.
       </p>
 
       <WorksTabs
         bySura={
         <div>
-          <p className="font-english text-[12.5px] mb-4" style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
-            Follow his explanations through the Qurʾānic text, sūra by sūra.
-          </p>
+          
           <SuraJump suras={suras.map(s => ({ id: s.id, name: s.nameEn, count: s.verses.length }))} />
           <div className="divide-y" style={{ borderColor: 'rgba(201,168,76,0.18)' }}>
             {suras.map(s => (
@@ -99,7 +95,7 @@ export default function WorksPage() {
                   {s.verses.map(v => (
                     <li key={v.ayah} className="font-english text-[13.5px] leading-relaxed">
                       <Link href={`/verse/${v.surah}/${v.ayah}`} className="font-semibold text-gold/90 hover:text-gold hover:underline tabular-nums">
-                        Q {v.surah}:{v.ayah}
+                        Q. {v.surah}:{v.ayah}
                       </Link>
                       <span style={{ color: 'var(--body-faint, rgba(255,255,255,0.55))' }}>
                         {' · '}{Array.from(v.works.values()).map((t, i) => <span key={t}>{i > 0 && ', '}<em>{t}</em></span>)}
@@ -114,7 +110,7 @@ export default function WorksPage() {
         }
         byDate={<>
       <p className="font-english text-[12.5px] mb-4" style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
-        Follow the development of his Qurʾānic engagement chronologically, from 1931 onward, with the tafsīr sessions among his works.
+        From 1931 onward, with the tafsīr sessions among his works.
       </p>
       <ol className="relative border-l ml-2 mb-8" style={{ borderColor: 'rgba(201,168,76,0.35)' }}>
         {dated.map(({ work, verses, date }) => (
@@ -148,9 +144,7 @@ export default function WorksPage() {
       )}
         </>}
         byWork={<>
-      <p className="font-english text-[12.5px] mb-4" style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
-        Study the Qurʾānic passages within a particular book or writing.
-      </p>
+      
       {KIND_ORDER.concat(['Other']).map(kind => {
         const kindOf = (w: { genre?: string }) => KIND_OF[w.genre ?? ''] ?? 'Other';
         const group = indexed.filter(r => r.work.id !== 'fi-riyad' && r.work.relation !== 'student' && kindOf(r.work) === kind);
@@ -211,9 +205,9 @@ export default function WorksPage() {
         </p>
         <ul className="font-english text-[13.5px] leading-relaxed space-y-1.5 list-disc pl-5" style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
           <li>The claims of the Fayḍa and its critics: <Link href="/beyond/kashif" className="text-gold/80 hover:text-gold"><em>Kāshif al-ilbās</em></Link>, completed 1350/1931.</li>
-          <li>Whether the Qurʾān may be broadcast on the radio (Q 16:8, 6:19, 31:27): <em>al-Ḥujja al-bāligha fī kawn idhāʿat al-Qurʾān fī al-rādiyū sāʾigha</em>, 1375/1956; <em>Mawsūʿat al-āthār al-nathriyya</em>, Muʾallafāt, part 2, pp. 200–216.</li>
-          <li>Disputes over sighting the new moon (Q 2:185): <em>Kashf al-ghumma ʿan mirāʾ ʿulamāʾ al-umma</em>; <em>Mawsūʿa</em>, Muʾallafāt, part 2, pp. 270–285.</li>
-          <li>The meaning of space flight (Q 55:33, 16:8, 18:84–86): <em>Risālat al-īmān bi-l-qaḍāʾ fī masʾalat ghazw al-faḍāʾ</em>, Jumādā II 1389/1969; <em>Mawsūʿa</em>, Muʾallafāt, part 2, pp. 547–553.</li>
+          <li>Whether the Qurʾān may be broadcast on the radio (Q. 16:8, 6:19, 31:27): <em>al-Ḥujja al-bāligha fī kawn idhāʿat al-Qurʾān fī al-rādiyū sāʾigha</em>, 1375/1956; <em>Mawsūʿat al-āthār al-nathriyya</em>, Muʾallafāt, part 2, pp. 200–216.</li>
+          <li>Disputes over sighting the new moon (Q. 2:185): <em>Kashf al-ghumma ʿan mirāʾ ʿulamāʾ al-umma</em>; <em>Mawsūʿa</em>, Muʾallafāt, part 2, pp. 270–285.</li>
+          <li>The meaning of space flight (Q. 55:33, 16:8, 18:84–86): <em>Risālat al-īmān bi-l-qaḍāʾ fī masʾalat ghazw al-faḍāʾ</em>, Jumādā II 1389/1969; <em>Mawsūʿa</em>, Muʾallafāt, part 2, pp. 547–553.</li>
         </ul>
       </section>
     </main>

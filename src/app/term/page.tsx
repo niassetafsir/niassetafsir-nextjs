@@ -36,10 +36,9 @@ export default function TermIndexPage() {
 
       <p className="font-english text-[13px] leading-relaxed mb-8"
         style={{ color: 'var(--body-faint, rgba(255,255,255,0.5))' }}>
-        What he means by a word: the passages where he stops to define a term rather than use it. Much of this comes from
-        the fatāwā, where whole answers are given over to fixing the sense of <em>ikhlāṣ</em>,{' '}
-        <em>hayba</em>, <em>sayr</em>, the <em>quṭb</em>. Where he adopts a formulation from someone
-        else rather than coining it, the page says so and names them.
+        Passages in which Shaykh Ibrāhīm defines a term or fixes its technical sense. Many come from the fatāwā,
+        where whole answers are given over to <em>ikhlāṣ</em>,{' '}
+        <em>hayba</em>, <em>sayr</em>, the <em>quṭb</em>. Where he adopts another scholar&rsquo;s definition, the source is named.
       </p>
 
       <ul className="space-y-2">

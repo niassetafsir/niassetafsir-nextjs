@@ -59,22 +59,19 @@ export default async function AboutPage() {
             to its Lord.
           </p>
           <p className="leading-6 mt-3">
-            <em>Al-Fayḍa</em> means the flood or overflowing. It refers to the outpouring of divine knowledge
+            <em>Al-Fayḍa</em> means the flood or overflowing. It refers to the outpouring of the recognition of Allah
             (<em>maʿrifa</em>) associated with Shaykh Ibrāhīm Niasse, through whom great numbers of people
-            came to know Allah.
+            came to recognize Allah.
           </p>
           <p className="leading-6 mt-3">
             <em>Manṭiq al-Fayḍa</em>, then, is the speech of that outpouring: the Qurʾān explained through the
-            words of a knower of Allah, whose exposition opens the meanings of its verses onto deeper
-            spiritual insights.
+            words of a recognizer of Allah, whose exposition opens the inner meanings of its verses.
           </p>
         </Fold>
-        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">What This Site Is</span>}>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">The Collection</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> brings together the Qurʾānic explanations of Shaykh Ibrāhīm Niasse
-            and scholars of the Fayḍa in one searchable collection of Qurʾānic commentary. Each
-            passage explains a verse: what the verse means, or how it is to be read.
-            The collection follows three paths.
+            and scholars of the Fayḍa in one searchable collection of Qurʾānic commentary. It follows three paths.
           </p>
           <p className="leading-6 mt-3">
             <Link href="/read" className="text-gold/70 hover:text-gold transition-colors"><em>Fī Riyāḍ al-Tafsīr</em></Link>{' '}
@@ -98,8 +95,8 @@ export default async function AboutPage() {
           </p>
           <p className="leading-6 mt-3">
             The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is edited by Amadu Kunateh
-            from the 1964 recordings, which are treated as its manuscript, with the help of the first printed edition
-            (Tunis, 2010). Where the two differ, the recording governs. The comparison with the recordings is still in progress.
+            from the 1964 recordings. The recordings are the manuscript of this edition, its primary witness, and the
+            first printed edition (Tunis, 2010) is consulted beside them. Where the two differ, the recording governs. The comparison with the recordings is still in progress.
             {facts.translatedCount > 0 && (
               <> The English translation currently covers Lesson{facts.translatedCount > 1 ? 's' : ''} {facts.translatedFirst}
               {facts.translatedCount > 1 ? `–${facts.translatedLast}` : ''}.</>
@@ -109,8 +106,8 @@ export default async function AboutPage() {
         </Fold>
         <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Why the Qurʾān?</span>}>
           <p className="leading-6">
-            In West African Muslim societies, explaining the Qurʾān occupied the highest level of scholarly
-            learning. Public explanation of the Qurʾān also played a central role in the emergence of the
+            In West African Muslim societies, the study and interpretation of the Qurʾān stood at the centre of
+            advanced Islamic learning. Public explanation of the Qurʾān also played a central role in the emergence of the
             Fayḍa of Shaykh Ibrāhīm Niasse (Wright 2024).
           </p>
           <p className="leading-6 mt-3">
@@ -120,15 +117,14 @@ export default async function AboutPage() {
             of <em>Fī Riyāḍ al-Tafsīr</em> (Ogunnaike 2018).
           </p>
           <p className="leading-6 mt-3">
-            The Fayḍa, understood as a flood of the recognition of Allah (<em>maʿrifa</em>), brought renewed
-            attention to the Qurʾān and the disciplines of Islamic learning (Brigaglia 2000–2001; Seesemann
+            The Fayḍa, the outpouring of the recognition of Allah (<em>maʿrifa</em>), brought renewed attention to the Qurʾān and the disciplines of Islamic learning (Brigaglia 2000–2001; Seesemann
             2011; Wright 2015; de Diego González 2020). Its scholars carried this recognition through
             teaching, writing, spiritual formation and public instruction. The Qurʾān remained central to
             this intellectual and spiritual life, including in the teaching of women scholars (Hill 2018,
             2019).
           </p>
         </Fold>
-        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Questions and the Qurʾān</span>}>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">The Qurʾān and the Questions of His Time</span>}>
           <p className="leading-6">
             Shaykh Ibrāhīm&rsquo;s engagement with the Qurʾān extended throughout his life and across many
             kinds of writing. He returned to individual verses in response to questions, criticisms,
@@ -138,14 +134,13 @@ export default async function AboutPage() {
             His writings answer challenges to the Fayḍa (<em>Kāshif al-ilbās</em>, 1931), the
             permissibility of broadcasting the Qurʾān by radio (<em>al-Ḥujja al-bāligha</em>, 1956),
             disputes over sighting the new moon (<em>Kashf al-ghumma</em>) and the significance of space
-            flight (<em>Risālat al-īmān bi-l-qaḍāʾ fī masʾalat ghazw al-faḍāʾ</em>, 1969, on Q 55:33). In
+            flight (<em>Risālat al-īmān bi-l-qaḍāʾ fī masʾalat ghazw al-faḍāʾ</em>, 1969, on Q. 55:33). In
             each case, Qurʾānic verses provide the basis for his explanation and response. The sources are
             listed under <Link href="/beyond" className="text-gold/70 hover:text-gold transition-colors">Questions and occasions</Link>.
           </p>
           <p className="leading-6 mt-3">
-            Reading these works together shows the range of contexts in which Shaykh Ibrāhīm interpreted
-            the Qurʾān. It also makes it possible to follow how particular verses recur across his writings
-            and how his explanations develop across different occasions.
+            Taken together, these writings show how Shaykh Ibrāhīm returned to the Qurʾān in different
+            circumstances, and how his explanations of particular verses developed across his works.
           </p>
           <p className="leading-6 mt-3">
             His tafsīr is an important source for the Fayḍa&rsquo;s teaching on Allah, the human and the
@@ -171,9 +166,9 @@ export default async function AboutPage() {
         <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Who Made It</span>}>
           <p className="leading-6">
             <em>Manṭiq al-Fayḍa</em> was established by <strong className="text-white/85">Amadu Kunateh</strong>,
-            a PhD candidate in the Committee on the Study of Religion at Harvard University. He oversees the
-            digital collection, translates <em>Fī Riyāḍ al-Tafsīr</em> and develops the scholarly materials
-            accompanying the texts.
+            a PhD candidate in the Committee on the Study of Religion at Harvard University. He edits the Arabic
+            text of <em>Fī Riyāḍ al-Tafsīr</em> from the recordings, translates it into English, oversees the
+            digital collection and writes the scholarly materials accompanying the texts.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href="https://orcid.org/0009-0002-7839-6474" target="_blank" rel="noopener"

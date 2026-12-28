@@ -18,45 +18,17 @@ import Link from 'next/link';
  * existing links land on the right topic with the right fields showing.
  */
 
-type Topic = 'feedback' | 'suggestion' | 'error' | 'join';
-
-const TOPICS: {
-  id: Topic; label: string; hint: string; endpoint: string; subject: string;
-  blurb: string; messageLabel: string; messagePlaceholder: string;
-}[] = [
-  {
-    id: 'feedback', label: 'Feedback on the edition', hint: 'How the texts and translation read',
-    endpoint: 'https://formspree.io/f/mgoradan', subject: 'Feedback — niassetafsir.org',
-    blurb: 'Comments on the English translation, the texts or the site.',
-    messageLabel: 'Your feedback', messagePlaceholder: 'Share your thoughts…',
-  },
-  {
-    id: 'suggestion', label: 'Suggestions for future additions', hint: 'Something the project could do',
-    endpoint: 'https://formspree.io/f/mvzdklkv', subject: 'Suggestions — niassetafsir.org',
-    blurb: 'Ideas for features, content, or directions the project could take.',
-    messageLabel: 'Your suggestion', messagePlaceholder: 'Describe your idea…',
-  },
-  {
-    id: 'error', label: 'Corrections to texts and references', hint: 'Something is wrong in the Arabic, English or a reference',
-    endpoint: 'https://formspree.io/f/mwvalyla', subject: 'Report an Error — niassetafsir.org',
-    blurb: 'An error in the Arabic, a problem with a translation, or a fault on the site.',
-    messageLabel: 'What is wrong',
-    messagePlaceholder: 'What you see on the site, and what the correct text should be…',
-  },
-  {
-    id: 'join', label: 'Contribute to the project', hint: 'Wolof and Hausa materials, web development',
-    endpoint: 'https://formspree.io/f/mnjlpwpy', subject: 'Contribute — niassetafsir.org',
-    blurb: 'Contributions to the Wolof transcription and Hausa translation of Shaykh Ibrāhīm’s tafsīr, a single correction or translation, or web development and technical assistance.',
-    messageLabel: 'Anything else', messagePlaceholder: 'Anything else you would like to tell us…',
-  },
-];
+// One form. "Report an error" links on passages arrive with ?about=error and keep
+// their own inbox and the reference they carry.
+const GENERAL = { endpoint: 'https://formspree.io/f/mgoradan', subject: 'Message — niassetafsir.org' };
+const ERROR = { endpoint: 'https://formspree.io/f/mwvalyla', subject: 'Report an Error — niassetafsir.org' };
 
 const field =
   'w-full bg-white/5 border border-white/15 focus:border-gold/40 rounded-lg px-4 py-3 ' +
   'font-english text-white text-base outline-none transition-all placeholder-white/25';
 
 export default function GetInvolvedPage() {
-  const [topic, setTopic] = useState<Topic>('feedback');
+  const [isError, setIsError] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   // A "Report an error" link on a passage carries where it is and what was selected.
   const [ref, setRef] = useState('');
@@ -67,13 +39,13 @@ export default function GetInvolvedPage() {
   // hydration mismatch.
   useEffect(() => {
     const a = new URLSearchParams(window.location.search).get('about');
-    if (a && TOPICS.some(t => t.id === a)) setTopic(a as Topic);
+    if (a === 'error') setIsError(true);
     const q = new URLSearchParams(window.location.search);
     setRef(q.get('ref') ?? '');
     setQuote(q.get('quote') ?? '');
   }, []);
 
-  const t = TOPICS.find(x => x.id === topic)!;
+  const t = isError ? ERROR : GENERAL;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -108,33 +80,14 @@ export default function GetInvolvedPage() {
     <main className="max-w-xl mx-auto px-5 py-10 sm:py-16" dir="ltr">
       <h1 className="font-english text-white text-2xl sm:text-3xl font-semibold mb-2">Get in Touch</h1>
       <p className="font-english text-white/70 text-base mb-2">
-        Manṭiq al-Fayḍa is an ongoing scholarly project. Your feedback helps improve the texts,
-        translations and resources available here. We welcome corrections to the Arabic text, comments
-        on the English translation, suggestions for the website and contributions to future materials.
+        Manṭiq al-Fayḍa is an ongoing scholarly project. Write to us with a correction to the Arabic, the
+        English or a reference, with a suggestion, or with materials that belong in the collection.
       </p>
-      <p className="font-english text-white/50 text-base mb-7">{t.blurb}</p>
+      <p className="font-english text-white/70 text-base mb-7">
+        We welcome help with the Arabic, English, Wolof and Hausa texts, with checking them, and with the
+        website.
+      </p>
 
-      {/* One tap to choose the topic. Full-width targets stacked on a phone, two
-          across from 480px -- not a dropdown, which would hide three of the four
-          reasons someone might be here. */}
-      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 mb-8" role="radiogroup" aria-label="What is this about?">
-        {TOPICS.map(x => {
-          const on = x.id === topic;
-          return (
-            <button key={x.id} type="button" role="radio" aria-checked={on}
-              onClick={() => setTopic(x.id)}
-              className="text-left rounded-xl px-4 py-3 transition-all border flex flex-col items-start"
-              style={{
-                borderColor: on ? 'var(--gold, #C9A84C)' : 'rgba(255,255,255,0.15)',
-                background: on ? 'rgba(201,168,76,0.12)' : 'transparent',
-              }}>
-              <span className="font-english block text-[15px] font-semibold"
-                style={{ color: on ? 'var(--gold, #C9A84C)' : 'rgba(255,255,255,0.85)' }}>{x.label}</span>
-              <span className="font-english block text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.4)' }}>{x.hint}</span>
-            </button>
-          );
-        })}
-      </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input type="hidden" name="_subject" value={t.subject} />
@@ -150,37 +103,17 @@ export default function GetInvolvedPage() {
             placeholder="your@email.com" className={field} />
         </div>
 
-        {topic === 'error' && (
+        {isError && (
           <div>
             <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-lesson">Lesson or page, if you know it</label>
             <input id="gi-lesson" name="lesson" type="text" placeholder="e.g. Lesson 3, p. 45" className={field} defaultValue={ref} key={`ref-${ref}`} />
           </div>
         )}
 
-        {topic === 'join' && (
-          <>
-            <div>
-              <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-role">Role</label>
-              <select id="gi-role" name="role" required className={field + ' bg-bg'}>
-                <option value="">Select a role…</option>
-                <option value="Wolof Transcription">Wolof transcription</option>
-                <option value="Hausa Transcription">Hausa transcription</option>
-                <option value="Hausa Translation">Hausa translation</option>
-                <option value="Web Development">Web development and technical assistance</option>
-              </select>
-            </div>
-            <div>
-              <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-background">Background and languages</label>
-              <textarea id="gi-background" name="background" required rows={3}
-                placeholder="Your relevant background, languages, and experience…" className={field + ' resize-none'} />
-            </div>
-          </>
-        )}
-
         <div>
-          <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-message">{t.messageLabel}</label>
+          <label className="font-english text-xs text-white/45 block mb-1.5" htmlFor="gi-message">Message</label>
           <textarea id="gi-message" name="message" required rows={6}
-            placeholder={t.messagePlaceholder} className={field + ' resize-none'}
+            placeholder="Your message…" className={field + ' resize-none'}
             defaultValue={quote ? `“${quote}”\n\n` : ''} key={`q-${quote}`} />
         </div>
 

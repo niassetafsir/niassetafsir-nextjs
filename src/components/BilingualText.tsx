@@ -276,7 +276,7 @@ export default function BilingualText({ englishOnly = false, poemLines, arabicPa
                 className="font-english text-xs rounded-md border px-1.5 py-1"
                 style={{ borderColor: 'rgba(138,109,31,0.35)', background: 'rgba(255,255,255,0.6)', color: '#0D1F0A' }}>
                 <option value="" disabled>Q …</option>
-                {jumpVerses.map(v => <option key={v.verse} value={v.paraIndex}>Q {v.verse}</option>)}
+                {jumpVerses.map(v => <option key={v.verse} value={v.paraIndex}>Q. {v.verse}</option>)}
               </select>
             </label>
           )}
@@ -296,7 +296,7 @@ export default function BilingualText({ englishOnly = false, poemLines, arabicPa
                 className="font-english text-xs bg-transparent py-1.5 pr-1"
                 style={{ color: '#0D1F0A' }}>
                 <option value="" disabled>Go to verse</option>
-                {jumpVerses.map(v => <option key={v.verse} value={v.paraIndex}>Q {v.verse}</option>)}
+                {jumpVerses.map(v => <option key={v.verse} value={v.paraIndex}>Q. {v.verse}</option>)}
               </select>
             </label>
           )}

@@ -48,7 +48,7 @@ export default function BookLayout({ lesson, volumes, jumpVerses, topContent, he
             </div>
             <dl className="bp-facts">
               {lesson.volume ? <div><dt>Volume</dt><dd>{lesson.volume}{lesson.pages ? `, pp. ${lesson.pages}` : ''}</dd></div> : null}
-              <div><dt>Given</dt><dd>Ramaḍān 1383 / 1964</dd></div>
+              <div><dt>Delivered</dt><dd>Ramaḍān 1383 / 1964</dd></div>
               <div><dt>Edition</dt><dd>Edited by Amadu Kunateh</dd></div>
               <div><dt>English</dt><dd>{lesson.hasEnglish ? 'Draft translation' : 'Arabic only'}</dd></div>
               <div><dt>Recording</dt><dd>{lesson.hasAudio ? 'Arabic audio' : 'None yet'}</dd></div>

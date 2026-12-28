@@ -54,8 +54,8 @@ export default async function EditorialConventionsPage() {
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">The Arabic Text</span>}>
         <p className="mb-3">
           The Arabic text of <em>Fī Riyāḍ al-Tafsīr</em> is edited by Amadu Kunateh from the 1964
-          recordings, which are treated as its manuscript, with the help of the first printed edition,
-          compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī (Majmaʿ al-Yamāma, Tunis, 2010, six
+          recordings. The recordings are the manuscript of this edition, its primary witness. The first printed
+          edition is consulted beside them. It was compiled by Muḥammad b. al-Shaykh ʿAbd Allāh al-Tijānī (Majmaʿ al-Yamāma, Tunis, 2010, six
           volumes). Where the two differ, the recording governs. The comparison with the recordings is
           still in progress. The lessons appear in the order in which Shaykh Ibrāhīm delivered them.
           Volume and page numbers refer to the ten-volume printing.
@@ -105,13 +105,17 @@ export default async function EditorialConventionsPage() {
           <li>Allah stays &ldquo;Allah&rdquo; in English, because Shaykh Ibrāhīm holds that Allah is a
             personal name.</li>
           <li><em>Maʿrifa</em>: &ldquo;recognition&rdquo;; <em>al-ʿārif</em>: &ldquo;the recognizer.&rdquo;</li>
+          <li><em>Walī</em>: &ldquo;Guardian&rdquo; when it names Allah, &ldquo;friend of Allah&rdquo; when it
+            names His slave. Shaykh Ibrāhīm holds that the word is both active and passive: Allah takes charge
+            of His slaves, and the slave who is a <em>walī</em> is one whose affairs Allah has taken in charge
+            (Lesson 45, on Q. 42:28). The standing itself is <em>wilāyah</em>.</li>
         </ul>
 
         </Fold>
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Transliteration</span>}>
         <p className="mb-3">
           Transliteration follows the system and word list of the <em>International Journal of Middle East
-          Studies</em> (IJMES). The Arabic text keeps the spelling and orthography of the printed edition.
+          Studies</em> (IJMES). 
           In the English, the honorific ﷺ follows the Prophet&apos;s name wherever the Arabic gives a
           blessing on him.
         </p>
@@ -119,7 +123,7 @@ export default async function EditorialConventionsPage() {
         </Fold>
         <Fold group="conventions" summary={<span className="font-english text-gold text-lg font-semibold">Qurʾānic References</span>}>
         <p className="mb-3">
-          Qurʾānic references appear in the form Q sūra:āya; for example, Q 2:255 is Sūrat al-Baqara,
+          Qurʾānic references appear in the form Q. sūra:āya; for example, Q. 2:255 is Sūrat al-Baqara,
           verse 255. Within the Arabic commentary, small numbers identify the verses being quoted. On verse
           pages the English of the Qurʾān is M. M. Pickthall&apos;s unless a rendering by Amadu Kunateh is
           given. Each is named where it appears, so the translation of the Qurʾān stays distinct from the

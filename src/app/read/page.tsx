@@ -48,8 +48,8 @@ export default async function ReadPage() {
         </p>
         <p className="font-english text-[13px] leading-relaxed mt-2"
           style={{color:'var(--body-sub, rgba(255,255,255,0.7))'}}>
-          Shaykh Ibrāhīm Niasse&rsquo;s recorded lessons on the whole Qurʾān, delivered during Ramaḍān 1964,
-          listed in the order of the original teaching.
+          Shaykh Ibrāhīm Niasse&rsquo;s recorded lessons on the whole Qurʾān, delivered during Ramaḍān 1964, in the
+          order in which he taught them.
           {arabicRun > 0 && arabicRun < facts.totalLessons && (
             <> The Arabic text is available for Lessons 1–{arabicRun}.</>
           )}
