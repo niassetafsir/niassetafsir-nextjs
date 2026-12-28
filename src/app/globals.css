@@ -2609,3 +2609,4 @@ html main.folio-verse-page .verse-frame p.folio-rendering-text { text-align: lef
   .folio-rendering-toggle:checked ~ .folio-rendering-more::after { content: 'less'; }
   .folio-rendering-toggle:focus-visible ~ .folio-rendering-more { outline: 2px solid var(--f-red); }
 }
+.folio-rendering { display: flow-root; }
