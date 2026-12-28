@@ -1,7 +1,7 @@
 // Manṭiq al-Fayḍa app (/app). Text and data are kept as they are used;
 // audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
 // and range requests (which the audio player makes) are answered from it.
-const V='mfa-v9', AUDIO='mfa-audio';
+const V='mfa-v10', AUDIO='mfa-audio';
 const SHELL=['/app','/app/fonts.css','/app/manifest.webmanifest','/app/data/index.json','/app/data/verses.json','/app/data/rootmap.json','/app/data/rootgloss.json','/app/data/lane/index.json',
   '/app/f/alkalami-arabic-400-normal.woff2','/app/f/alkalami-extra-400-normal.woff2','/app/f/gentium-book-plus-latin-400-italic.woff2','/app/f/gentium-book-plus-latin-400-normal.woff2','/app/f/gentium-book-plus-latin-700-normal.woff2','/app/f/gentium-book-plus-latin-ext-400-italic.woff2','/app/f/gentium-book-plus-latin-ext-400-normal.woff2','/app/f/gentium-book-plus-latin-ext-700-normal.woff2','/app/f/harmattan-arabic-400-normal.woff2','/app/f/harmattan-arabic-700-normal.woff2','/app/f/harmattan-extra-400-normal.woff2','/app/f/harmattan-extra-700-normal.woff2','/app/data/l1.json','/app/data/l2.json','/app/data/l3.json','/app/data/l4.json','/app/data/l5.json','/app/data/l6.json','/app/data/l7.json','/app/data/l8.json','/app/data/l9.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
