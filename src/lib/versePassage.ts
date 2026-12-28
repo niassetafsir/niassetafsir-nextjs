@@ -68,6 +68,17 @@ function openLong(ar: string, en: string, surah: number, ayah: number, ayaAr?: s
 }
 
 /**
+ * A paragraph opening on the last words of another āya, quoted in the paragraph
+ * before ("مشربهم." / "«their drinking place» (Q. 2:60)."). Dropped from both.
+ */
+function strayOpening(t: { ar: string; en: string }, surah: number, ayah: number) {
+  const e = t.en.match(/^«[^»]{1,60}»\s*\(Q\.? ?(\d+):(\d+)\)\.\s+/);
+  const a = t.ar.match(/^[^.()«»"]{2,30}\.\s+/);
+  if (!e || !a || (Number(e[1]) === surah && Number(e[2]) === ayah)) return null;
+  return { ar: t.ar.slice(a[0].length), en: t.en.slice(e[0].length) };
+}
+
+/**
  * Passages for one lesson, from the paragraphs in which he treats the āya.
  * Paragraphs a step or two apart are one reading and come back as one passage.
  */
@@ -109,6 +120,8 @@ export function versePassages(
     const long = first.ar.length > LONG_BLOCK ? openLong(first.ar, first.en, surah, ayah, ayaAr) : null;
     if (long) {
       pairs[0] = { ar: long.ar, en: long.en ?? '' };
+    } else if (strayOpening(first, surah, ayah)) {
+      pairs[0] = strayOpening(first, surah, ayah)!;
     } else if (run[0] > 0 && open(text(run[0] - 1))) {
       // The printed page broke mid-sentence: leave out the tail of the
       // sentence before, on both sides or on neither.

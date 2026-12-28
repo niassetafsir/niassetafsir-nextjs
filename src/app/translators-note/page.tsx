@@ -121,9 +121,8 @@ export default async function EditorialConventionsPage() {
         <p className="mb-3">
           Qurʾānic references appear in the form Q sūra:āya; for example, Q 2:255 is Sūrat al-Baqara,
           verse 255. Within the Arabic commentary, small numbers identify the verses being quoted. On verse
-          pages the English of the Qurʾān is M. M. Pickthall&apos;s unless a rendering by Amadu Kunateh is
-          given. Each is named where it appears, so the translation of the Qurʾān stays distinct from the
-          translation of Shaykh Ibrāhīm&apos;s commentary.
+          pages the English of the Qurʾān is Amadu Kunateh&apos;s own, and where he has not yet rendered a
+          verse the Arabic stands alone.
         </p>
 
         </Fold>

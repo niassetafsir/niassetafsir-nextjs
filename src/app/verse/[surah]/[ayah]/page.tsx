@@ -49,7 +49,6 @@ const VERSES = verseText as unknown as Record<string, { ar: string; en: string }
 // note; the short version is that the bāʾ is read instrumentally throughout,
 // which is why 1:1 is "By Allah's Name" and not "In the name of Allah".
 const TRANSLATOR = (verseTranslation as { _translator: string })._translator;
-const BASE_TRANSLATOR = 'tr. M. M. Pickthall';
 const RENDERINGS = (verseTranslation as unknown as {
   verses: Record<string, { en: string; note?: string }>;
 }).verses;
@@ -268,37 +267,15 @@ export default async function VersePage({
             {text.ar} <Rose n={ayah} size={36} />
           </p>
         )}
-        {/* The English is never unattributed. AK's renderings carry
-            interpretive weight -- the bāʾ read instrumentally, faʿīl's
-            active/passive ambiguity made explicit -- and a reader has to be
-            able to see that they are reading a construal rather than a
-            report. Where he has not yet rendered a verse the base translation
-            shows, named as such, so the two are never confused. Same
-            discipline the loci use for Niasse against his students. */}
-        {rendering ? (
-          <>
-            <p className="font-english text-[15px] italic"
-              style={{ color: 'var(--body-text, rgba(255,255,255,0.82))' }}>
-              {rendering.en}
-            </p>
-            <p className="font-english text-[11.5px] mt-1.5"
-              style={{ color: 'var(--gold-light, #E8D4A0)' }}>
-              Rendered by {TRANSLATOR}
-            </p>
-            {text?.en && (
-              <p className="font-english text-[12.5px] italic mt-2"
-                style={{ color: 'var(--body-faint, rgba(255,255,255,0.42))' }}>
-                {text.en} <span className="not-italic">— {BASE_TRANSLATOR}</span>
-              </p>
-            )}
-          </>
-        ) : (
-          text?.en && (
-            <p className="font-english text-[15px] italic"
-              style={{ color: 'var(--body-faint, rgba(255,255,255,0.55))' }}>
-              {text.en} <span className="not-italic text-[12px]">— {BASE_TRANSLATOR}</span>
-            </p>
-          )
+        {/* Only the editor's own rendering stands here (AK, 28 Dec 2026). Where
+            he has not yet rendered a verse the Arabic stands alone. */}
+        {rendering && (
+          <div className="folio-rendering">
+            {rendering.en.length > 170 && <input type="checkbox" id="rendering-more" className="folio-rendering-toggle" aria-label="Show the whole translation" />}
+            <p className="font-english folio-rendering-text">{rendering.en}</p>
+            {rendering.en.length > 170 && <label htmlFor="rendering-more" className="folio-rendering-more" />}
+            <p className="folio-rendering-by">Translated by {TRANSLATOR}</p>
+          </div>
         )}
         </div>
 
