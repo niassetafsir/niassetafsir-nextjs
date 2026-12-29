@@ -111,6 +111,8 @@ export default async function EditorialConventionsPage() {
             (Lesson 45, on Q. 42:28). The standing itself is <em>wilāyah</em>.</li>
           <li><em>Tajallī</em>: &ldquo;appearing,&rdquo; from the root <em>j-l-w</em>, a thing coming out into
             clear view.</li>
+          <li><em>Al-Ḥaqq</em> and <em>ḥaqīqa</em>: &ldquo;the True&rdquo; and &ldquo;truth,&rdquo; from the root
+            <em>ḥ-q-q</em>, a thing firm and sound, and fitting exactly, as the foot of a door fits its socket.</li>
           <li><em>Fayḍ</em>, <em>fayḍa</em>: &ldquo;overflowing,&rdquo; from the root <em>f-y-ḍ</em>, water that
             fills until it runs over the bank.</li>
           <li><em>Fanāʾ</em> and <em>baqāʾ</em>: &ldquo;passing away&rdquo; and &ldquo;remaining.&rdquo; <em>Baqāʾ</em>
