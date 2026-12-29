@@ -348,7 +348,7 @@ const short=t=>t.replace(/\s*·\s*Q\..*$/,'');
 const rng=r=>r.replace(/^.*·\s*/,'');
 const PLAY='M5 3l12 7-12 7z', PAUSE='M5 3h3.5v14H5zM11.5 3H15v14h-3.5z';
 /* Arabic shown only where it has been checked against the 1964 recording */
-const HEARD={1:p=>p<65};
+const HEARD={1:p=>p<65,2:()=>1,3:()=>1,4:()=>1,5:()=>1,6:()=>1,7:()=>1,8:()=>1,9:()=>1};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 const setNight=on=>{document.documentElement.classList.toggle('night',on);$('night').setAttribute('aria-pressed',on);store.set('mf-night',on)};
