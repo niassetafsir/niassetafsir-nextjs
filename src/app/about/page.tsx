@@ -59,12 +59,12 @@ export default async function AboutPage() {
             to its Lord.
           </p>
           <p className="leading-6 mt-3">
-            <em>Al-Fayḍa</em> means the flood or overflowing. It refers to the outpouring of the recognition of Allah
+            <em>Al-Fayḍa</em> means the flood, the overflowing. It refers to the overflowing (<em>fayḍa</em>) of the recognition of Allah
             (<em>maʿrifa</em>) associated with Shaykh Ibrāhīm Niasse, through whom great numbers of people
             came to recognize Allah.
           </p>
           <p className="leading-6 mt-3">
-            <em>Manṭiq al-Fayḍa</em>, then, is the speech of that outpouring: the Qurʾān explained through the
+            <em>Manṭiq al-Fayḍa</em>, then, is the speech of that overflowing: the Qurʾān explained through the
             words of a recognizer of Allah, whose exposition opens the inner meanings of its verses.
           </p>
         </Fold>
@@ -144,7 +144,7 @@ export default async function AboutPage() {
             of <em>Fī Riyāḍ al-Tafsīr</em> (Ogunnaike 2018).
           </p>
           <p className="leading-6 mt-3">
-            The Fayḍa, the outpouring of the recognition of Allah (<em>maʿrifa</em>), brought renewed attention to the Qurʾān and the disciplines of Islamic learning (Brigaglia 2000–2001; Seesemann
+            The Fayḍa, the overflowing of the recognition of Allah (<em>maʿrifa</em>), brought renewed attention to the Qurʾān and the disciplines of Islamic learning (Brigaglia 2000–2001; Seesemann
             2011; Wright 2015; de Diego González 2020). Its scholars carried this recognition through
             teaching, writing, spiritual formation and public instruction. The Qurʾān remained central to
             this intellectual and spiritual life, including in the teaching of women scholars (Hill 2018,

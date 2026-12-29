@@ -111,6 +111,10 @@ export default async function EditorialConventionsPage() {
             (Lesson 45, on Q. 42:28). The standing itself is <em>wilāyah</em>.</li>
           <li><em>Tajallī</em>: &ldquo;appearing,&rdquo; from the root <em>j-l-w</em>, a thing coming out into
             clear view.</li>
+          <li><em>Fayḍ</em>, <em>fayḍa</em>: &ldquo;overflowing,&rdquo; from the root <em>f-y-ḍ</em>, water that
+            fills until it runs over the bank.</li>
+          <li><em>Fanāʾ</em> and <em>baqāʾ</em>: &ldquo;passing away&rdquo; and &ldquo;remaining.&rdquo; <em>Baqāʾ</em>
+            is a thing staying as it first was.</li>
           <li><em>Taqwā</em>: &ldquo;wariness,&rdquo; from the root <em>w-q-y</em>, to guard a thing from what
             harms it.</li>
         </ul>
