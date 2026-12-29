@@ -104,6 +104,33 @@ export default async function AboutPage() {
             translation choices and editorial distinctions used throughout the site.
           </p>
         </Fold>
+        <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Authorization</span>}>
+          <p className="leading-6">
+            This edition is prepared with the written authorization of Sheikh Mouhamadoul Mahi Ibrahima Niasse,
+            General Khalifa of the Fayḍa Tijāniyya, issued at Kaolack on 23 December 2026 (14 Rajab 1448): to work
+            on Shaykh Ibrāhīm&rsquo;s scholarly and spiritual heritage, to edit and study it critically, and to adapt
+            it for digital applications, with special attention to <em>Fī Riyāḍ al-Tafsīr</em>.
+          </p>
+          <p className="leading-6 mt-3 italic" lang="fr">
+            Édition préparée avec l&rsquo;autorisation écrite de Cheikh Mouhamadoul Mahi Ibrahima Niass, Khalife
+            général de la Fayda Tidjaniya, donnée à Kaolack le 23 décembre 2026.
+          </p>
+          <p className="leading-8 mt-3 font-arabic text-base text-right" lang="ar" dir="rtl">
+            أُعدّت هذه النشرة بإذنٍ مكتوب من الشيخ محمد الماحي إبراهيم نياس، الخليفة العام للفيضة التجانية، صدر في كولخ في ١٤ رجب ١٤٤٨ (٢٣ ديسمبر ٢٠٢٦).
+          </p>
+          <div className="grid grid-cols-2 gap-3 mt-4">
+            <a href="/app/auth/letter-ar.jpg" target="_blank" rel="noopener" className="block text-center text-white/50 text-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/app/auth/letter-ar.jpg" alt="The letter of authorization in Arabic, ref. KGFT/00750/PAK, with the Khalifa's seal" loading="lazy" className="w-full h-auto border border-white/15 mb-1" />
+              <span dir="rtl" lang="ar">العربية</span>
+            </a>
+            <a href="/app/auth/letter-en.jpg" target="_blank" rel="noopener" className="block text-center text-white/50 text-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/app/auth/letter-en.jpg" alt="The letter of authorization in English, ref. KGFT/00752/PRAK, with the Khalifa's seal" loading="lazy" className="w-full h-auto border border-white/15 mb-1" />
+              English
+            </a>
+          </div>
+        </Fold>
         <Fold group="about" summary={<span className="font-english text-gold text-base font-semibold">Why the Qurʾān?</span>}>
           <p className="leading-6">
             In West African Muslim societies, the study and interpretation of the Qurʾān stood at the centre of
