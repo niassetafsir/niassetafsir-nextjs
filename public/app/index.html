@@ -260,6 +260,7 @@ html[data-size="-1"] .arc p{font-size:21px}html[data-size="-1"] .en p{font-size:
 .q,.en strong{color:var(--maroon)}
 .en strong{font-weight:400}
 .w{border-radius:3px;transition:background .12s}
+#wm{position:fixed;z-index:30;pointer-events:none;max-width:80vw;padding:3px 10px 4px;border-radius:8px;background:var(--cloth);color:#F4EAD2;border:1px solid var(--gold);font:italic 16px/1.3 'Gentium Book Plus',serif;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .15s,left .12s,top .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wm.show{opacity:1}
 .w.on{background:var(--hl);box-shadow:0 0 0 2px var(--hl),inset 0 -2px 0 var(--maroon)}
 .w.found{background:#d9b2a6;box-shadow:0 0 0 2px #d9b2a6}
 </style>
@@ -401,7 +402,7 @@ ar:{contents:'الفهرس',sofar:'حتى ١٧٠ في هذا المجلد',ayat:
  about:'عن النشرة',pos:{noun:'اسم',verb:'فعل',adj:'صفة','proper noun':'علم'}}};
 
 let lang=store.get('mf-lang')||'en';
-let trOn=!!store.get('mf-tr');
+let trOn=!!store.get('mf-tr');let wmOn=store.get('mf-wm')!==false;
 document.documentElement.classList.add('sahel');try{localStorage.removeItem('mf-pal')}catch{}
 const t=(k,...a)=>{const v=(T[lang][k]??T.en[k]);return typeof v==='function'?v(...a):v};
 function plabel(){const l=PL.cur;if(!l)return;const sh=lang==='ar'?arT(l):(l.range||'').replace(/^.*?·\s*/,'').replace(/^Q\.\s*/,'Q ');$('plab').textContent=`${t('lesson',l.id)} · ${sh}`;$('plab').title=lang==='ar'?arT(l):short(l.title)}
@@ -523,7 +524,7 @@ async function lesson(id,verse){
     ${offBtn()}
     ${L.anyAr?'':`<p class="noar">${t('noar')}</p>`}
     <div class="seg"${L.anyAr?'':' hidden'}><div role="group" aria-label="Show">
-      <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button>${L.tr?`<button class="aa" id="trb" aria-pressed="${trOn}" aria-label="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}" title="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}">ā</button>`:''}
+      <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button><button class="aa" id="wmb" aria-pressed="${wmOn}" aria-label="${lang==='fr'?'Sens des mots pendant l’écoute':lang==='ar'?'معاني الكلمات أثناء الاستماع':'Word meanings as it plays'}" title="${lang==='fr'?'Sens des mots pendant l’écoute':lang==='ar'?'معاني الكلمات أثناء الاستماع':'Word meanings as it plays'}">en</button>${L.tr?`<button class="aa" id="trb" aria-pressed="${trOn}" aria-label="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}" title="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}">ā</button>`:''}
     </div></div>
     <div id="text" class="mode-${mode}">${L.blocks.map((b,bi)=>`
       <div class="blk" id="b${bi}">${ayat(b[0])}<button class="bm${isSaved(L.id,bi)?' on':''}" data-bm="${bi}" aria-pressed="${isSaved(L.id,bi)}" aria-label="${isSaved(L.id,bi)?t('unsave'):t('save')}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><div class="nt" id="nt${bi}">${noteHtml(L.id,bi)}</div>
@@ -534,7 +535,7 @@ async function lesson(id,verse){
   setMode(L.anyAr?mode:'en',!L.anyAr);
   document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   $('aa').onclick=()=>{size=size>=2?-1:size+1;setSize()};
-  const tb=$('trb');$('text').classList.toggle('show-tr',trOn);if(tb)tb.onclick=()=>{trOn=!trOn;store.set('mf-tr',trOn);tb.setAttribute('aria-pressed',trOn);$('text').classList.toggle('show-tr',trOn)};
+  const wb=$('wmb');if(wb)wb.onclick=()=>{wmOn=!wmOn;store.set('mf-wm',wmOn);wb.setAttribute('aria-pressed',wmOn);wm()};load('rootgloss');const tb=$('trb');$('text').classList.toggle('show-tr',trOn);if(tb)tb.onclick=()=>{trOn=!trOn;store.set('mf-tr',trOn);tb.setAttribute('aria-pressed',trOn);$('text').classList.toggle('show-tr',trOn)};
   document.querySelectorAll('.vl button').forEach(b=>b.onclick=()=>goVerse(b.dataset.v));
   const cont=PL.cur&&PL.cur.id===L.id&&!au.paused;
   if(cont){$('player').classList.add('show');lastP=-1;lastW=null;tick(PL.time());showCurrent(true)}else PL.open(L);offInit(L);
@@ -543,7 +544,7 @@ async function lesson(id,verse){
   else if(verse){await goVerse(verse)}
   else{scrollTo(0,0);const pos=store.get('mf-pos');if(pos&&pos.id===L.id&&pos.t>L.pt[0]+5){await PL.at(pos.t);showCurrent(true);stat(t('ready',fmt(relT(L,pos.t))))}}
 }
-function setMode(m,tmp){if(!tmp){mode=m;store.set('mf-mode',m)}const t=$('text');if(t)t.className='mode-'+m+(trOn?' show-tr':'');document.querySelectorAll('.seg button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function setMode(m,tmp){if(!tmp){mode=m;store.set('mf-mode',m)}setTimeout(wm,0);const t=$('text');if(t)t.className='mode-'+m+(trOn?' show-tr':'');document.querySelectorAll('.seg button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 let size=store.get('mf-size')||0;
 function setSize(){document.documentElement.dataset.size=size;store.set('mf-size',size)}
 setSize();
@@ -695,18 +696,182 @@ function tick(t){
     if(el){el.closest('.blk').classList.add('now')}lastP=p;if(follow&&!au.paused)showCurrent()}
   const el=$('p'+p);let on=null;
   if(el&&c.words[p])for(const w of el.querySelectorAll('.w[data-t]')){if(+w.dataset.t<=t+0.05)on=w;else break}
-  if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on}
+  if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on;wm()}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){follow=true;$('back2').classList.remove('show');PL.at(+b.dataset.seek,true);return}
   const w=e.target.closest('.w');if(w&&L){openCard(w);return}
   if(!e.target.closest('#card')&&$('card').classList.contains('show'))closeCard()});
+
+/* ---------- word meanings as it plays ---------- */
+const PREFIX = {
+    'and': 'and', 'and, so': 'and so', 'while': 'and', 'the': 'the', 'by, with': 'by', 'with, by': 'with',
+    'to, for': 'to', 'for, to': 'for', 'like, such as': 'like', 'will': 'will', 'indeed, truly': 'truly',
+    'would have': 'would have', 'so': 'so', 'then': 'then', 'or': 'or', 'as for': 'as for',
+};
+const SUBJ = {
+    'he, it': 'he', 'it, he': 'it', 'it, they, she': 'she', 'they': 'they', 'they (people)': 'they',
+    'they (both)': 'the two', 'they (women)': 'they', 'I': 'I', 'you': 'you', 'you (two)': 'you two',
+    'you (both)': 'you two', 'you (people)': 'you', 'we': 'we', 'she': 'she',
+};
+const POSS = {
+    'its, his': 'his', 'his, its': 'his', 'it, him': 'his', 'their': 'their', 'our': 'our', 'your': 'your',
+    'my': 'my', 'her': 'her', 'its, their, her': 'her', 'it, them, her': 'her', 'them': 'their', 'me': 'my',
+    'your two': 'your', 'their (two)': 'their', 'us': 'our', 'you': 'your',
+};
+const OBJ = {
+    'it, him': 'him', 'its, his': 'him', 'his, its': 'him', 'them': 'them', 'it, them, her': 'her',
+    'its, their, her': 'her', 'her': 'her', 'me': 'me', 'us': 'us', 'you': 'you', 'my': 'me', 'our': 'us',
+    'your': 'you', 'their': 'them',
+};
+const IRR = {
+    say: 'said', come: 'came', go: 'went', see: 'saw', know: 'knew', find: 'found', take: 'took', make: 'made',
+    give: 'gave', be: 'was', become: 'became', do: 'did', write: 'wrote', eat: 'ate', send: 'sent', leave: 'left',
+    begin: 'began', bring: 'brought', think: 'thought', hear: 'heard', sit: 'sat', stand: 'stood', fall: 'fell',
+    rise: 'rose', speak: 'spoke', tell: 'told', get: 'got', hold: 'held', keep: 'kept', put: 'put', set: 'set',
+    read: 'read', run: 'ran', win: 'won', lose: 'lost', buy: 'bought', sell: 'sold', meet: 'met', pay: 'paid',
+    lead: 'led', feel: 'felt', build: 'built', spend: 'spent', forgive: 'forgave', forget: 'forgot', hide: 'hid',
+    grow: 'grew', throw: 'threw', fly: 'flew', drink: 'drank', swear: 'swore', strike: 'struck', choose: 'chose',
+    bear: 'bore', wear: 'wore', break: 'broke', understand: 'understood', overcome: 'overcame', withdraw: 'withdrew',
+    arise: 'arose', seek: 'sought', teach: 'taught', catch: 'caught', fight: 'fought', lay: 'laid', lie: 'lay',
+    shine: 'shone', sleep: 'slept', steal: 'stole', swim: 'swam', tear: 'tore', wake: 'woke', weep: 'wept',
+    bind: 'bound', bite: 'bit', blow: 'blew', dig: 'dug', draw: 'drew', drive: 'drove', feed: 'fed', hang: 'hung',
+    hit: 'hit', hurt: 'hurt', let: 'let', mean: 'meant', ride: 'rode', shake: 'shook', shoot: 'shot', shut: 'shut',
+    sing: 'sang', sink: 'sank', spread: 'spread', stick: 'stuck', strive: 'strove', befall: 'befell', descend: 'descended',
+    have: 'had', can: 'could', will: 'would', may: 'might', shall: 'should', slay: 'slew', undertake: 'undertook',
+};
+const isVowel = (c) => 'aeiou'.includes(c);
+function past(w) {
+    if (IRR[w])
+        return IRR[w];
+    if (/ed$/.test(w) || /^(was|were|said|did)$/.test(w))
+        return w;
+    if (/e$/.test(w))
+        return w + 'd';
+    if (/[^aeiou]y$/.test(w))
+        return w.slice(0, -1) + 'ied';
+    if (/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(w))
+        return w + w.slice(-1) + 'ed';
+    return w + 'ed';
+}
+function third(w) {
+    if (w === 'be')
+        return 'is';
+    if (w === 'have')
+        return 'has';
+    if (/^(can|will|may|must|shall)$/.test(w))
+        return w;
+    if (/(s|sh|ch|x|z|o)$/.test(w))
+        return w + 'es';
+    if (/[^aeiou]y$/.test(w))
+        return w.slice(0, -1) + 'ies';
+    return w + 's';
+}
+const senses = (core, f) => core.split(/,\s*/).slice(0, 2).map(s => { const [a, ...b] = s.split(' '); return [f(a), ...b].join(' '); }).join(', ');
+const bare = (w) => w.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff\u0640]/g, '').replace(/^[وف](?=..)/, '');
+function glossEnglish(raw, pos, word = '') {
+    var _a;
+    let g = raw.replace(/\s*<[^>]*>/g, '').replace(/\s*\([^)]*have\)/g, '').replace(/\s+/g, ' ').replace(/(\s*\+\s*)+$/, '').trim();
+    if (!g || g === 'NO ANALYSIS')
+        return '';
+    let parts = g.split(' + ').map(p => p.trim()).filter(Boolean);
+    const pre = [];
+    if (parts[0] === 'would have')
+        parts[0] = /^ل[\u0650]/.test(word.replace(/^[وف][\u064e]?/, '')) ? 'so that' : 'truly';
+    if (pos === 'noun' && parts[parts.length - 1] === 'verb')
+        parts[parts.length - 1] = 'act, deed (in grammar: verb)';
+    while (parts.length > 1 && (PREFIX[parts[0]] !== undefined || parts[0] === 'so that' || parts[0] === 'truly')) {
+        const x = parts.shift();
+        pre.push((_a = PREFIX[x]) !== null && _a !== void 0 ? _a : x);
+    }
+    parts = parts.filter(p => p !== 'two' || parts.length === 1);
+    if (!parts.length)
+        return pre.join(' ');
+    const lead = pre.length ? pre.join(' ') + ' ' : '';
+    if (pre.length && parts.length === 1 && OBJ[parts[0]] !== undefined && pos !== 'verb')
+        return lead + OBJ[parts[0]];
+    if (pos === 'verb') {
+        const split = (p) => (p.includes('…') ? p.split('…').map(x => x.trim()) : [p]);
+        let subj = '', obj = '', core = '', present = false;
+        if (SUBJ[parts[0]] !== undefined && parts.length > 1) {
+            present = true;
+            subj = SUBJ[parts[0]];
+            core = parts[1];
+            parts = parts.slice(2);
+        }
+        else {
+            core = parts[0];
+            parts = parts.slice(1);
+        }
+        for (const p of parts)
+            for (const q of split(p)) {
+                if (!subj && SUBJ[q] !== undefined)
+                    subj = SUBJ[q];
+                else if (OBJ[q] !== undefined)
+                    obj = OBJ[q];
+            }
+        const looksPast = (w) => /ed$/.test(w) || Object.values(IRR).includes(w);
+        if (!subj || (!present && !/<verb>/.test(raw) && !g.includes('…') && !looksPast(core.split(/[ ,]/)[0])))
+            return lead + core + (subj ? ' ' + subj : '');
+        const he = /^(he|she|it)$/.test(subj), sing = he || subj === 'I';
+        if (/^(was, were|is, are|is not, are not)$/.test(core)) {
+            const be = core.startsWith('was') ? (sing ? 'was' : 'were') : subj === 'I' ? 'am' : he ? 'is' : 'are';
+            return `${lead}${subj} ${be}${core.includes('not') ? ' not' : ''}`;
+        }
+        if (!present && subj === 'you' && word && !/ت(م|ما|ن)?$/.test(bare(word)))
+            return `${lead}${core.split(/,\s*/)[0]}!`;
+        if (/^be said/.test(core) && he)
+            return `${lead}it ${present ? 'is' : 'was'} said`;
+        const verb = present ? (he ? senses(core, third) : core.split(/,\s*/).slice(0, 2).join(', '))
+            : senses(core, past);
+        return `${lead}${subj} ${verb}${obj ? ' ' + obj : ''}`;
+    }
+    const core = parts[0];
+    const rest = parts.slice(1);
+    const pron = rest.find(p => POSS[p] !== undefined || OBJ[p] !== undefined || SUBJ[p] !== undefined);
+    if (!pron)
+        return lead + [core, ...rest].join(' ');
+    if (pos === 'conjunction' || pos === 'particle')
+        return `${lead}${core.split(/,\s*/)[0]} ${SUBJ[pron] || OBJ[pron]}`;
+    const OF = { 'not, other': 'other than', 'some, part of': 'some of', 'every, all': 'all of', 'same, like': 'like', 'self, same': 'himself' };
+    if (OF[core])
+        return core === 'self, same' ? `${lead}${(OBJ[pron] || 'him')}self`.replace('himself', 'himself').replace('themself', 'themselves').replace('usself', 'ourselves').replace('youself', 'yourself').replace('meself', 'myself') : `${lead}${OF[core]} ${OBJ[pron] || POSS[pron]}`;
+    if (pos === 'preposition' || pos === 'adverb' || /^(with|at|on|in|from|to|for|about|between|after|before|by)\b/.test(core))
+        return `${lead}${core.split(/,\s*/)[0]} ${OBJ[pron] || POSS[pron]}`;
+    return `${lead}${POSS[pron] || OBJ[pron]} ${core}`.replace(/\bthe (our|their|his|her|your|my) /, '$1 ');
+}
+
+// Silence over a wrong guess: the analyser's root letters must stand, in order, in the word as printed.
+const NRM=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+function fits(word,v){const r=(v[1]||'').split(' ').filter(c=>c&&c!=='ء').map(NRM).filter((c,i,a)=>c!==a[i-1]),t=NRM(word);let i=0;for(const ch of t)if(i<r.length&&ch===r[i])i++;return i===r.length}
+function meaning(w){
+  const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
+  const RG=cache.rootgloss||{};const lane=k=>{const s=k&&RG[k];return s?s[0]:''};
+  let g='';
+  if(fx&&fx[2])g=lane(fx[0]||fx[1]);
+  else if(v&&fx)g=glossEnglish(v[3],v[2],v[0])||lane(fx[0]||fx[1]);
+  else if(v&&fits(w.textContent,v)&&!(v[2]==='proper noun'&&/^the \+/.test(v[3])&&!/Quran|Jew|Islam|Torah|Christian|Jihad|Sharia|Maghreb|Jerusalem|Surah|Roman|Kaaba|Hejaz|Syria|Persian|Galilee|Mecca|Medina|Arab/.test(v[3])))g=glossEnglish(v[3],v[2],v[0]);
+  g=g.split(/[;.(]/)[0].trim();
+  if(g.length>42)g=g.slice(0,42).replace(/[ ,][^ ,]*$/,'')+'…';
+  return g;
+}
+let wmEl=null;addEventListener('hashchange',()=>{lastW=null;wmEl?.classList.remove('show')});
+function wm(){
+  if(!wmEl){wmEl=document.createElement('div');wmEl.id='wm';wmEl.setAttribute('aria-hidden','true');wmEl.dir='ltr';document.body.appendChild(wmEl);addEventListener('scroll',()=>requestAnimationFrame(wmPos),{passive:true});addEventListener('resize',wmPos)}
+  const w=lastW,g=wmOn&&w&&L&&$('text')&&mode!=='en'&&!$('card').classList.contains('show')?meaning(w):'';
+  if(!g){wmEl.classList.remove('show');return}
+  wmEl.textContent=g;wmEl.classList.add('show');wmPos();
+}
+function wmPos(){if(!wmEl||!wmEl.classList.contains('show')||!lastW)return;const r=lastW.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight){wmEl.style.visibility='hidden';return}wmEl.style.visibility='';
+  const bw=wmEl.offsetWidth,x=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2));
+  const above=r.top-wmEl.offsetHeight-8;wmEl.style.left=x+'px';wmEl.style.top=(above>70?above:r.bottom+8)+'px'}
 
 /* ---------- word card ---------- */
 const NO_ROOT=new Set(['preposition','conjunction','pronoun','demonstrative','relative pronoun','question word','particle','negation','article','interjection','part_fut','part_voc','quantifier','abbreviation']);
 const BW={'ء':'A','ا':'A','أ':'A','إ':'A','آ':'A','ب':'b','ت':'t','ث':'v','ج':'j','ح':'H','خ':'x','د':'d','ذ':'*','ر':'r','ز':'z','س':'s','ش':'$','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'E','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'y','ؤ':'w','ئ':'y'};
 const POS={noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'};
 let picked=null;
-function closeCard(){$('card').classList.remove('show');picked?.classList.remove('pick');picked=null}
+function closeCard(){$('card').classList.remove('show');picked?.classList.remove('pick');picked=null;wm()}
 async function openCard(w){
   picked?.classList.remove('pick');picked=w;w.classList.add('pick');
   const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
@@ -718,11 +883,11 @@ async function openCard(w){
   const t=w.dataset.t;
   $('card').innerHTML=`<button class="x" aria-label="${t('close')}">×</button>
     <div class="wd">${esc(w.textContent)}</div>
-    ${v?`<div class="lm"><span class="am">${esc(v[0])}</span> · ${esc(t('pos')[v[2]]||v[2])}</div><div class="gl">${esc(v[3])}<small>${t('gloss')}</small></div>`:`<div class="gl"><small>${t('noreading')}</small></div>`}
+    ${v?`<div class="lm"><span class="am">${esc(v[0])}</span> · ${esc(t('pos')[v[2]]||v[2])}</div><div class="gl">${esc(fx&&fx[2]?(sense?sense[0]:''):(glossEnglish(v[3],v[2],v[0])||v[3]))}<small>${fx&&fx[2]?'Lane':t('gloss')}</small></div>`:`<div class="gl"><small>${t('noreading')}</small></div>`}
     ${rootKey?`<div class="rt"><span class="k">${t('root')}</span><span class="r">${esc([...rootKey].join(' '))}</span>${sense?`<span class="k">${t('sense')}</span><span class="s">${esc(sense[0])} <small>— ${sense[1]==='lane'?'Lane':'checked'}</small></span>`:''}</div>`:''}
     <div class="acts">${t?`<button class="pri" data-hear="${t}">${t('hear')}</button>`:''}${rootKey?`<button data-lane="${esc(rootKey)}">${t('lane')}</button>`:''}${bw?`<a href="http://ejtaal.net/aa/#bwq=${encodeURIComponent(bw)}" target="_blank" rel="noopener">Hans Wehr ↗</a>`:''}</div>
     <div class="lane" id="lanebox"></div>`;
-  $('card').classList.add('show');
+  $('card').classList.add('show');wm();
 }
 $('card').addEventListener('click',async e=>{
   e.stopPropagation();
