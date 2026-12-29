@@ -18,7 +18,7 @@
     {
       "verse": "75:16",
       "paraIndex": 8,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "75:19",
@@ -33,7 +33,7 @@
     {
       "verse": "42:11",
       "paraIndex": 12,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "16:98",
@@ -248,6 +248,11 @@
       "editorial": true
     },
     {
+      "verse": "26:136",
+      "paraIndex": 8,
+      "editorial": true
+    },
+    {
       "verse": "52:16",
       "paraIndex": 8,
       "editorial": true
@@ -310,6 +315,11 @@
     {
       "verse": "75:32",
       "paraIndex": 19,
+      "editorial": true
+    },
+    {
+      "verse": "19:59",
+      "paraIndex": 20,
       "editorial": true
     },
     {
@@ -402,6 +412,11 @@
     {
       "verse": "79:30",
       "paraIndex": 7,
+      "editorial": true
+    },
+    {
+      "verse": "2:30",
+      "paraIndex": 8,
       "editorial": true
     },
     {
@@ -637,11 +652,6 @@
       "editorial": true
     },
     {
-      "verse": "2:62",
-      "paraIndex": 12,
-      "uncertain": true
-    },
-    {
       "verse": "2:63",
       "paraIndex": 12,
       "uncertain": true
@@ -662,22 +672,22 @@
       "editorial": true
     },
     {
-      "verse": "5:79",
-      "paraIndex": 16,
-      "editorial": true
-    },
-    {
       "verse": "15:46",
       "paraIndex": 16,
       "editorial": true
     },
     {
-      "verse": "2:72",
+      "verse": "5:79",
+      "paraIndex": 16,
+      "editorial": true
+    },
+    {
+      "verse": "2:67",
       "paraIndex": 17,
       "uncertain": true
     },
     {
-      "verse": "2:67",
+      "verse": "2:72",
       "paraIndex": 17,
       "uncertain": true
     },
@@ -719,7 +729,7 @@
     {
       "verse": "2:77",
       "paraIndex": 31,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:78",
@@ -748,7 +758,7 @@
     },
     {
       "verse": "2:83",
-      "paraIndex": 40,
+      "paraIndex": 42,
       "uncertain": true
     },
     {
@@ -758,11 +768,6 @@
     },
     {
       "verse": "2:85",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "2:83",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -842,17 +847,12 @@
       "uncertain": true
     },
     {
-      "verse": "2:98",
+      "verse": "2:102",
       "paraIndex": 57,
       "uncertain": true
     },
     {
       "verse": "2:99",
-      "paraIndex": 57,
-      "uncertain": true
-    },
-    {
-      "verse": "2:102",
       "paraIndex": 57,
       "uncertain": true
     },
@@ -1014,14 +1014,19 @@
       "uncertain": true
     },
     {
+      "verse": "2:127",
+      "paraIndex": 44,
+      "uncertain": true
+    },
+    {
       "verse": "2:128",
       "paraIndex": 44,
       "uncertain": true
     },
     {
-      "verse": "2:127",
-      "paraIndex": 44,
-      "uncertain": true
+      "verse": "2:128",
+      "paraIndex": 45,
+      "editorial": true
     },
     {
       "verse": "2:129",
@@ -1097,11 +1102,6 @@
       "verse": "3:61",
       "paraIndex": 71,
       "editorial": true
-    },
-    {
-      "verse": "2:140",
-      "paraIndex": 73,
-      "uncertain": true
     },
     {
       "verse": "5:27",
@@ -1369,6 +1369,11 @@
       "uncertain": true
     },
     {
+      "verse": "2:185",
+      "paraIndex": 111,
+      "editorial": true
+    },
+    {
       "verse": "2:186",
       "paraIndex": 111,
       "uncertain": true
@@ -1429,6 +1434,11 @@
       "uncertain": true
     },
     {
+      "verse": "2:196",
+      "paraIndex": 118,
+      "editorial": true
+    },
+    {
       "verse": "2:197",
       "paraIndex": 118,
       "uncertain": true
@@ -1447,6 +1457,11 @@
       "verse": "2:200",
       "paraIndex": 118,
       "uncertain": true
+    },
+    {
+      "verse": "2:200",
+      "paraIndex": 119,
+      "editorial": true
     },
     {
       "verse": "2:201",
@@ -1556,11 +1571,6 @@
       "uncertain": true
     },
     {
-      "verse": "2:217",
-      "paraIndex": 20,
-      "uncertain": true
-    },
-    {
       "verse": "2:218",
       "paraIndex": 26,
       "uncertain": true
@@ -1586,6 +1596,11 @@
       "editorial": true
     },
     {
+      "verse": "5:90",
+      "paraIndex": 35,
+      "editorial": true
+    },
+    {
       "verse": "2:220",
       "paraIndex": 46,
       "uncertain": true
@@ -1593,6 +1608,11 @@
     {
       "verse": "4:10",
       "paraIndex": 46,
+      "editorial": true
+    },
+    {
+      "verse": "4:10",
+      "paraIndex": 47,
       "editorial": true
     },
     {
@@ -1631,11 +1651,6 @@
       "uncertain": true
     },
     {
-      "verse": "2:244",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
       "verse": "2:228",
       "paraIndex": 62,
       "uncertain": true
@@ -1669,6 +1684,11 @@
       "verse": "2:233",
       "paraIndex": 76,
       "uncertain": true
+    },
+    {
+      "verse": "2:233",
+      "paraIndex": 77,
+      "editorial": true
     },
     {
       "verse": "2:234",
@@ -1726,12 +1746,12 @@
       "uncertain": true
     },
     {
-      "verse": "2:245",
+      "verse": "2:244",
       "paraIndex": 98,
       "uncertain": true
     },
     {
-      "verse": "2:244",
+      "verse": "2:245",
       "paraIndex": 98,
       "uncertain": true
     },
@@ -1743,6 +1763,11 @@
     {
       "verse": "2:261",
       "paraIndex": 104,
+      "editorial": true
+    },
+    {
+      "verse": "2:246",
+      "paraIndex": 105,
       "editorial": true
     },
     {
@@ -1780,7 +1805,7 @@
     {
       "verse": "2:253",
       "paraIndex": 0,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "21:107",
@@ -1803,17 +1828,17 @@
       "editorial": true
     },
     {
+      "verse": "108:1",
+      "paraIndex": 2,
+      "editorial": true
+    },
+    {
       "verse": "3:110",
       "paraIndex": 2,
       "editorial": true
     },
     {
       "verse": "94:4",
-      "paraIndex": 2,
-      "editorial": true
-    },
-    {
-      "verse": "108:1",
       "paraIndex": 2,
       "editorial": true
     },
@@ -1868,11 +1893,6 @@
       "editorial": true
     },
     {
-      "verse": "94:4",
-      "paraIndex": 7,
-      "editorial": true
-    },
-    {
       "verse": "93:5",
       "paraIndex": 9,
       "editorial": true
@@ -1900,7 +1920,7 @@
     {
       "verse": "2:253",
       "paraIndex": 12,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "2:253",
@@ -1914,23 +1934,23 @@
     },
     {
       "verse": "2:255",
+      "paraIndex": 20,
+      "editorial": true
+    },
+    {
+      "verse": "2:255",
       "paraIndex": 21,
       "uncertain": true
     },
     {
       "verse": "2:255",
       "paraIndex": 24,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "2:256",
       "paraIndex": 29,
-      "editorial": true
-    },
-    {
-      "verse": "2:258",
-      "paraIndex": 29,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:257",
@@ -1938,9 +1958,19 @@
       "uncertain": true
     },
     {
+      "verse": "2:258",
+      "paraIndex": 29,
+      "uncertain": true
+    },
+    {
+      "verse": "2:258",
+      "paraIndex": 30,
+      "editorial": true
+    },
+    {
       "verse": "2:259",
       "paraIndex": 32,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:259",
@@ -1949,6 +1979,11 @@
     },
     {
       "verse": "2:259",
+      "paraIndex": 36,
+      "editorial": true
+    },
+    {
+      "verse": "2:260",
       "paraIndex": 36,
       "editorial": true
     },
@@ -1965,7 +2000,7 @@
     {
       "verse": "2:260",
       "paraIndex": 39,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "15:44",
@@ -1975,7 +2010,7 @@
     {
       "verse": "2:261",
       "paraIndex": 41,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:261",
@@ -1985,27 +2020,27 @@
     {
       "verse": "2:262",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:263",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:264",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:265",
       "paraIndex": 44,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:266",
       "paraIndex": 45,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:267",
@@ -2020,7 +2055,7 @@
     {
       "verse": "2:269",
       "paraIndex": 48,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:270",
@@ -2033,6 +2068,11 @@
       "uncertain": true
     },
     {
+      "verse": "2:271",
+      "paraIndex": 49,
+      "editorial": true
+    },
+    {
       "verse": "2:272",
       "paraIndex": 51,
       "uncertain": true
@@ -2040,7 +2080,7 @@
     {
       "verse": "2:273",
       "paraIndex": 52,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:273",
@@ -2050,7 +2090,7 @@
     {
       "verse": "2:274",
       "paraIndex": 54,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:275",
@@ -2058,24 +2098,19 @@
       "uncertain": true
     },
     {
-      "verse": "2:275",
+      "verse": "2:276",
       "paraIndex": 57,
       "uncertain": true
     },
     {
-      "verse": "2:276",
-      "paraIndex": 57,
-      "editorial": true
-    },
-    {
       "verse": "2:277",
       "paraIndex": 57,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:278",
       "paraIndex": 57,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "2:279",
@@ -2155,7 +2190,7 @@
     {
       "verse": "3:7",
       "paraIndex": 73,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:5",
@@ -2171,11 +2206,6 @@
       "verse": "6:144",
       "paraIndex": 76,
       "editorial": true
-    },
-    {
-      "verse": "3:7",
-      "paraIndex": 77,
-      "uncertain": true
     },
     {
       "verse": "3:7",
@@ -2250,6 +2280,11 @@
       "uncertain": true
     },
     {
+      "verse": "3:19",
+      "paraIndex": 7,
+      "editorial": true
+    },
+    {
       "verse": "3:20",
       "paraIndex": 7,
       "uncertain": true
@@ -2273,6 +2308,11 @@
       "verse": "3:24",
       "paraIndex": 10,
       "uncertain": true
+    },
+    {
+      "verse": "3:24",
+      "paraIndex": 11,
+      "editorial": true
     },
     {
       "verse": "3:25",
@@ -2315,17 +2355,27 @@
       "uncertain": true
     },
     {
+      "verse": "3:29",
+      "paraIndex": 30,
+      "editorial": true
+    },
+    {
+      "verse": "3:30",
+      "paraIndex": 30,
+      "editorial": true
+    },
+    {
       "verse": "3:31",
       "paraIndex": 30,
       "uncertain": true
     },
     {
-      "verse": "5:30",
+      "verse": "11:98",
       "paraIndex": 32,
       "editorial": true
     },
     {
-      "verse": "11:98",
+      "verse": "5:30",
       "paraIndex": 32,
       "editorial": true
     },
@@ -2440,6 +2490,16 @@
       "uncertain": true
     },
     {
+      "verse": "3:50",
+      "paraIndex": 58,
+      "editorial": true
+    },
+    {
+      "verse": "3:51",
+      "paraIndex": 58,
+      "uncertain": true
+    },
+    {
       "verse": "3:52",
       "paraIndex": 58,
       "uncertain": true
@@ -2456,6 +2516,11 @@
     },
     {
       "verse": "3:55",
+      "paraIndex": 58,
+      "uncertain": true
+    },
+    {
+      "verse": "3:56",
       "paraIndex": 58,
       "uncertain": true
     },
@@ -2485,19 +2550,19 @@
       "uncertain": true
     },
     {
-      "verse": "3:51",
-      "paraIndex": 58,
-      "uncertain": true
+      "verse": "3:55",
+      "paraIndex": 59,
+      "editorial": true
     },
     {
-      "verse": "3:56",
-      "paraIndex": 58,
-      "uncertain": true
+      "verse": "3:61",
+      "paraIndex": 59,
+      "editorial": true
     },
     {
       "verse": "3:62",
       "paraIndex": 59,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "3:63",
@@ -2508,6 +2573,11 @@
       "verse": "3:64",
       "paraIndex": 59,
       "uncertain": true
+    },
+    {
+      "verse": "3:62",
+      "paraIndex": 60,
+      "editorial": true
     },
     {
       "verse": "3:65",
@@ -2530,6 +2600,16 @@
       "uncertain": true
     },
     {
+      "verse": "3:65",
+      "paraIndex": 61,
+      "editorial": true
+    },
+    {
+      "verse": "3:66",
+      "paraIndex": 61,
+      "editorial": true
+    },
+    {
       "verse": "3:69",
       "paraIndex": 61,
       "uncertain": true
@@ -2545,6 +2625,11 @@
       "uncertain": true
     },
     {
+      "verse": "3:71",
+      "paraIndex": 62,
+      "editorial": true
+    },
+    {
       "verse": "3:72",
       "paraIndex": 62,
       "uncertain": true
@@ -2553,6 +2638,11 @@
       "verse": "3:73",
       "paraIndex": 64,
       "uncertain": true
+    },
+    {
+      "verse": "3:73",
+      "paraIndex": 65,
+      "editorial": true
     },
     {
       "verse": "3:74",
@@ -2635,6 +2725,11 @@
       "uncertain": true
     },
     {
+      "verse": "3:84",
+      "paraIndex": 75,
+      "editorial": true
+    },
+    {
       "verse": "3:90",
       "paraIndex": 76,
       "uncertain": true
@@ -2659,7 +2754,7 @@
     {
       "verse": "3:94",
       "paraIndex": 8,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "3:95",
@@ -2879,7 +2974,7 @@
     {
       "verse": "3:132",
       "paraIndex": 58,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "3:133",
@@ -2952,17 +3047,17 @@
       "uncertain": true
     },
     {
+      "verse": "3:147",
+      "paraIndex": 67,
+      "uncertain": true
+    },
+    {
       "verse": "3:148",
       "paraIndex": 67,
       "uncertain": true
     },
     {
       "verse": "3:149",
-      "paraIndex": 67,
-      "uncertain": true
-    },
-    {
-      "verse": "3:147",
       "paraIndex": 67,
       "uncertain": true
     },
@@ -3241,7 +3336,7 @@
     {
       "verse": "3:198",
       "paraIndex": 30,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "3:199",
@@ -3483,7 +3578,7 @@
     {
       "verse": "4:39",
       "paraIndex": 24,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "4:40",
@@ -3666,6 +3761,11 @@
       "uncertain": true
     },
     {
+      "verse": "4:73",
+      "paraIndex": 74,
+      "editorial": true
+    },
+    {
       "verse": "4:74",
       "paraIndex": 75,
       "uncertain": true
@@ -3684,6 +3784,11 @@
       "verse": "4:77",
       "paraIndex": 77,
       "uncertain": true
+    },
+    {
+      "verse": "4:77",
+      "paraIndex": 78,
+      "editorial": true
     },
     {
       "verse": "4:78",
@@ -3708,7 +3813,7 @@
     {
       "verse": "4:82",
       "paraIndex": 79,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "4:83",
@@ -3823,6 +3928,11 @@
       "uncertain": true
     },
     {
+      "verse": "4:100",
+      "paraIndex": 16,
+      "uncertain": true
+    },
+    {
       "verse": "4:98",
       "paraIndex": 16,
       "uncertain": true
@@ -3834,13 +3944,8 @@
     },
     {
       "verse": "4:100",
-      "paraIndex": 16,
-      "uncertain": true
-    },
-    {
-      "verse": "4:100",
       "paraIndex": 18,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "4:100",
@@ -3863,6 +3968,11 @@
       "uncertain": true
     },
     {
+      "verse": "4:103",
+      "paraIndex": 26,
+      "editorial": true
+    },
+    {
       "verse": "6:160",
       "paraIndex": 26,
       "editorial": true
@@ -3873,18 +3983,8 @@
       "editorial": true
     },
     {
-      "verse": "4:103",
-      "paraIndex": 29,
-      "uncertain": true
-    },
-    {
       "verse": "4:104",
       "paraIndex": 29,
-      "editorial": true
-    },
-    {
-      "verse": "4:104",
-      "paraIndex": 32,
       "uncertain": true
     },
     {
@@ -3905,7 +4005,7 @@
     {
       "verse": "4:108",
       "paraIndex": 34,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "4:109",
@@ -3963,7 +4063,17 @@
       "uncertain": true
     },
     {
+      "verse": "4:117",
+      "paraIndex": 43,
+      "uncertain": true
+    },
+    {
       "verse": "4:118",
+      "paraIndex": 43,
+      "uncertain": true
+    },
+    {
+      "verse": "4:119",
       "paraIndex": 43,
       "uncertain": true
     },
@@ -3979,16 +4089,6 @@
     },
     {
       "verse": "4:122",
-      "paraIndex": 43,
-      "uncertain": true
-    },
-    {
-      "verse": "4:117",
-      "paraIndex": 43,
-      "uncertain": true
-    },
-    {
-      "verse": "4:119",
       "paraIndex": 43,
       "uncertain": true
     },
@@ -4133,11 +4233,6 @@
       "editorial": true
     },
     {
-      "verse": "4:145",
-      "paraIndex": 73,
-      "uncertain": true
-    },
-    {
       "verse": "4:146",
       "paraIndex": 73,
       "uncertain": true
@@ -4152,7 +4247,7 @@
     {
       "verse": "4:148",
       "paraIndex": 0,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "4:149",
@@ -4236,11 +4331,6 @@
     },
     {
       "verse": "4:164",
-      "paraIndex": 25,
-      "uncertain": true
-    },
-    {
-      "verse": "4:164",
       "paraIndex": 28,
       "uncertain": true
     },
@@ -4278,6 +4368,11 @@
       "verse": "4:171",
       "paraIndex": 36,
       "uncertain": true
+    },
+    {
+      "verse": "4:171",
+      "paraIndex": 37,
+      "editorial": true
     },
     {
       "verse": "45:13",
@@ -4362,7 +4457,7 @@
     {
       "verse": "5:2",
       "paraIndex": 60,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "5:3",
@@ -4456,7 +4551,7 @@
     },
     {
       "verse": "5:20",
-      "paraIndex": 105,
+      "paraIndex": 107,
       "uncertain": true
     },
     {
@@ -4466,11 +4561,6 @@
     },
     {
       "verse": "5:22",
-      "paraIndex": 107,
-      "uncertain": true
-    },
-    {
-      "verse": "5:20",
       "paraIndex": 107,
       "uncertain": true
     }
@@ -4509,7 +4599,7 @@
     {
       "verse": "5:28",
       "paraIndex": 13,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "5:29",
@@ -4542,22 +4632,22 @@
       "uncertain": true
     },
     {
-      "verse": "5:35",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
       "verse": "5:34",
       "paraIndex": 18,
       "uncertain": true
     },
     {
-      "verse": "5:37",
-      "paraIndex": 19,
+      "verse": "5:35",
+      "paraIndex": 18,
       "uncertain": true
     },
     {
       "verse": "5:36",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
+      "verse": "5:37",
       "paraIndex": 19,
       "uncertain": true
     },
@@ -4652,6 +4742,11 @@
       "uncertain": true
     },
     {
+      "verse": "5:51",
+      "paraIndex": 54,
+      "editorial": true
+    },
+    {
       "verse": "5:52",
       "paraIndex": 54,
       "uncertain": true
@@ -4687,12 +4782,12 @@
       "uncertain": true
     },
     {
-      "verse": "5:60",
+      "verse": "5:59",
       "paraIndex": 69,
       "uncertain": true
     },
     {
-      "verse": "5:59",
+      "verse": "5:60",
       "paraIndex": 69,
       "uncertain": true
     },
@@ -5004,11 +5099,6 @@
       "uncertain": true
     },
     {
-      "verse": "5:115",
-      "paraIndex": 69,
-      "uncertain": true
-    },
-    {
       "verse": "5:116",
       "paraIndex": 75,
       "uncertain": true
@@ -5106,7 +5196,7 @@
     {
       "verse": "6:11",
       "paraIndex": 95,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "6:12",
@@ -5124,17 +5214,17 @@
       "uncertain": true
     },
     {
-      "verse": "6:17",
-      "paraIndex": 96,
-      "uncertain": true
-    },
-    {
       "verse": "6:15",
       "paraIndex": 96,
       "uncertain": true
     },
     {
       "verse": "6:16",
+      "paraIndex": 96,
+      "uncertain": true
+    },
+    {
+      "verse": "6:17",
       "paraIndex": 96,
       "uncertain": true
     },
@@ -5189,6 +5279,11 @@
       "uncertain": true
     },
     {
+      "verse": "6:27",
+      "paraIndex": 105,
+      "uncertain": true
+    },
+    {
       "verse": "6:28",
       "paraIndex": 105,
       "uncertain": true
@@ -5205,11 +5300,6 @@
     },
     {
       "verse": "6:31",
-      "paraIndex": 105,
-      "uncertain": true
-    },
-    {
-      "verse": "6:27",
       "paraIndex": 105,
       "uncertain": true
     },
@@ -5377,8 +5467,8 @@
     },
     {
       "verse": "6:54",
-      "paraIndex": 40,
-      "uncertain": true
+      "paraIndex": 38,
+      "editorial": true
     },
     {
       "verse": "6:56",
@@ -5404,11 +5494,6 @@
       "verse": "31:34",
       "paraIndex": 44,
       "editorial": true
-    },
-    {
-      "verse": "6:59",
-      "paraIndex": 46,
-      "uncertain": true
     },
     {
       "verse": "6:59",
@@ -5621,6 +5706,11 @@
       "uncertain": true
     },
     {
+      "verse": "6:91",
+      "paraIndex": 84,
+      "editorial": true
+    },
+    {
       "verse": "6:92",
       "paraIndex": 85,
       "uncertain": true
@@ -5634,6 +5724,11 @@
       "verse": "6:93",
       "paraIndex": 93,
       "uncertain": true
+    },
+    {
+      "verse": "6:93",
+      "paraIndex": 94,
+      "editorial": true
     },
     {
       "verse": "6:94",
@@ -5728,11 +5823,6 @@
       "uncertain": true
     },
     {
-      "verse": "6:111",
-      "paraIndex": 5,
-      "uncertain": true
-    },
-    {
       "verse": "6:112",
       "paraIndex": 7,
       "uncertain": true
@@ -5780,11 +5870,6 @@
     {
       "verse": "6:120",
       "paraIndex": 12,
-      "uncertain": true
-    },
-    {
-      "verse": "6:120",
-      "paraIndex": 14,
       "uncertain": true
     },
     {
@@ -6065,6 +6150,11 @@
       "uncertain": true
     },
     {
+      "verse": "7:2",
+      "paraIndex": 5,
+      "editorial": true
+    },
+    {
       "verse": "7:3",
       "paraIndex": 6,
       "uncertain": true
@@ -6120,6 +6210,11 @@
       "uncertain": true
     },
     {
+      "verse": "7:11",
+      "paraIndex": 15,
+      "editorial": true
+    },
+    {
       "verse": "7:12",
       "paraIndex": 15,
       "uncertain": true
@@ -6173,6 +6268,11 @@
       "verse": "7:20",
       "paraIndex": 19,
       "uncertain": true
+    },
+    {
+      "verse": "7:20",
+      "paraIndex": 20,
+      "editorial": true
     },
     {
       "verse": "20:120",
@@ -6278,6 +6378,11 @@
       "verse": "7:40",
       "paraIndex": 39,
       "uncertain": true
+    },
+    {
+      "verse": "7:40",
+      "paraIndex": 40,
+      "editorial": true
     },
     {
       "verse": "7:41",
@@ -6408,11 +6513,6 @@
       "verse": "29:14",
       "paraIndex": 60,
       "editorial": true
-    },
-    {
-      "verse": "7:65",
-      "paraIndex": 60,
-      "uncertain": true
     },
     {
       "verse": "7:66",
@@ -6607,6 +6707,11 @@
       "editorial": true
     },
     {
+      "verse": "6:82",
+      "paraIndex": 19,
+      "editorial": true
+    },
+    {
       "verse": "7:99",
       "paraIndex": 19,
       "editorial": true
@@ -6762,6 +6867,11 @@
       "uncertain": true
     },
     {
+      "verse": "7:128",
+      "paraIndex": 34,
+      "editorial": true
+    },
+    {
       "verse": "7:131",
       "paraIndex": 34,
       "uncertain": true
@@ -6800,6 +6910,11 @@
       "verse": "7:137",
       "paraIndex": 48,
       "uncertain": true
+    },
+    {
+      "verse": "7:137",
+      "paraIndex": 49,
+      "editorial": true
     },
     {
       "verse": "7:138",
@@ -6907,6 +7022,11 @@
       "uncertain": true
     },
     {
+      "verse": "7:154",
+      "paraIndex": 74,
+      "editorial": true
+    },
+    {
       "verse": "7:156",
       "paraIndex": 76,
       "uncertain": true
@@ -6920,6 +7040,11 @@
       "verse": "7:158",
       "paraIndex": 77,
       "uncertain": true
+    },
+    {
+      "verse": "7:158",
+      "paraIndex": 78,
+      "editorial": true
     },
     {
       "verse": "7:159",
@@ -6947,9 +7072,19 @@
       "uncertain": true
     },
     {
+      "verse": "7:163",
+      "paraIndex": 83,
+      "editorial": true
+    },
+    {
       "verse": "7:164",
       "paraIndex": 83,
       "uncertain": true
+    },
+    {
+      "verse": "7:164",
+      "paraIndex": 84,
+      "editorial": true
     },
     {
       "verse": "7:165",
@@ -7024,17 +7159,17 @@
       "editorial": true
     },
     {
+      "verse": "7:177",
+      "paraIndex": 10,
+      "uncertain": true
+    },
+    {
       "verse": "7:178",
       "paraIndex": 10,
       "uncertain": true
     },
     {
       "verse": "7:179",
-      "paraIndex": 10,
-      "uncertain": true
-    },
-    {
-      "verse": "7:177",
       "paraIndex": 10,
       "uncertain": true
     },
@@ -7049,14 +7184,9 @@
       "uncertain": true
     },
     {
-      "verse": "7:180",
-      "paraIndex": 16,
-      "uncertain": true
-    },
-    {
       "verse": "7:181",
       "paraIndex": 17,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "7:182",
@@ -7102,6 +7232,11 @@
       "verse": "7:188",
       "paraIndex": 24,
       "uncertain": true
+    },
+    {
+      "verse": "7:188",
+      "paraIndex": 25,
+      "editorial": true
     },
     {
       "verse": "7:189",
@@ -7174,17 +7309,17 @@
       "uncertain": true
     },
     {
+      "verse": "7:202",
+      "paraIndex": 31,
+      "uncertain": true
+    },
+    {
       "verse": "7:203",
       "paraIndex": 31,
       "uncertain": true
     },
     {
       "verse": "7:204",
-      "paraIndex": 31,
-      "uncertain": true
-    },
-    {
-      "verse": "7:202",
       "paraIndex": 31,
       "uncertain": true
     },
@@ -7294,6 +7429,11 @@
       "uncertain": true
     },
     {
+      "verse": "8:17",
+      "paraIndex": 53,
+      "editorial": true
+    },
+    {
       "verse": "8:18",
       "paraIndex": 53,
       "uncertain": true
@@ -7325,6 +7465,11 @@
     },
     {
       "verse": "67:10",
+      "paraIndex": 55,
+      "editorial": true
+    },
+    {
+      "verse": "8:23",
       "paraIndex": 55,
       "editorial": true
     },
@@ -7364,11 +7509,6 @@
       "uncertain": true
     },
     {
-      "verse": "8:30",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
       "verse": "8:31",
       "paraIndex": 61,
       "uncertain": true
@@ -7377,6 +7517,11 @@
       "verse": "8:32",
       "paraIndex": 61,
       "uncertain": true
+    },
+    {
+      "verse": "8:32",
+      "paraIndex": 62,
+      "editorial": true
     },
     {
       "verse": "8:33",
@@ -7391,7 +7536,7 @@
     {
       "verse": "8:35",
       "paraIndex": 64,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "8:36",
@@ -7626,18 +7771,13 @@
       "uncertain": true
     },
     {
-      "verse": "8:75",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
       "verse": "8:74",
       "paraIndex": 41,
       "uncertain": true
     },
     {
-      "verse": "5:44",
-      "paraIndex": 42,
+      "verse": "8:75",
+      "paraIndex": 41,
       "uncertain": true
     },
     {
@@ -7686,6 +7826,11 @@
       "uncertain": true
     },
     {
+      "verse": "9:11",
+      "paraIndex": 53,
+      "uncertain": true
+    },
+    {
       "verse": "9:12",
       "paraIndex": 53,
       "uncertain": true
@@ -7697,11 +7842,6 @@
     },
     {
       "verse": "9:9",
-      "paraIndex": 53,
-      "uncertain": true
-    },
-    {
-      "verse": "9:11",
       "paraIndex": 53,
       "uncertain": true
     },
@@ -7748,7 +7888,7 @@
     {
       "verse": "9:21",
       "paraIndex": 68,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "9:22",
@@ -7804,6 +7944,11 @@
       "verse": "9:32",
       "paraIndex": 75,
       "uncertain": true
+    },
+    {
+      "verse": "9:32",
+      "paraIndex": 76,
+      "editorial": true
     },
     {
       "verse": "9:33",
@@ -7978,6 +8123,11 @@
       "editorial": true
     },
     {
+      "verse": "9:62",
+      "paraIndex": 44,
+      "editorial": true
+    },
+    {
       "verse": "9:63",
       "paraIndex": 45,
       "uncertain": true
@@ -8078,11 +8228,6 @@
       "editorial": true
     },
     {
-      "verse": "9:79",
-      "paraIndex": 73,
-      "uncertain": true
-    },
-    {
       "verse": "9:80",
       "paraIndex": 73,
       "uncertain": true
@@ -8163,6 +8308,11 @@
       "uncertain": true
     },
     {
+      "verse": "9:92",
+      "paraIndex": 91,
+      "editorial": true
+    },
+    {
       "verse": "12:108",
       "paraIndex": 92,
       "editorial": true
@@ -8192,7 +8342,7 @@
     {
       "verse": "9:95",
       "paraIndex": 4,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "9:96",
@@ -8201,6 +8351,11 @@
     },
     {
       "verse": "24:39",
+      "paraIndex": 5,
+      "editorial": true
+    },
+    {
+      "verse": "9:96",
       "paraIndex": 5,
       "editorial": true
     },
@@ -8250,11 +8405,6 @@
       "editorial": true
     },
     {
-      "verse": "9:103",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
       "verse": "9:104",
       "paraIndex": 18,
       "uncertain": true
@@ -8282,11 +8432,6 @@
     {
       "verse": "9:107",
       "paraIndex": 23,
-      "editorial": true
-    },
-    {
-      "verse": "9:107",
-      "paraIndex": 26,
       "uncertain": true
     },
     {
@@ -8298,6 +8443,11 @@
       "verse": "9:109",
       "paraIndex": 27,
       "uncertain": true
+    },
+    {
+      "verse": "9:109",
+      "paraIndex": 28,
+      "editorial": true
     },
     {
       "verse": "9:110",
@@ -8327,11 +8477,6 @@
     {
       "verse": "9:113",
       "paraIndex": 34,
-      "uncertain": true
-    },
-    {
-      "verse": "9:113",
-      "paraIndex": 36,
       "uncertain": true
     },
     {
@@ -8380,6 +8525,11 @@
       "uncertain": true
     },
     {
+      "verse": "9:121",
+      "paraIndex": 52,
+      "editorial": true
+    },
+    {
       "verse": "9:122",
       "paraIndex": 52,
       "uncertain": true
@@ -8422,11 +8572,16 @@
     {
       "verse": "10:2",
       "paraIndex": 67,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "43:31",
       "paraIndex": 67,
+      "editorial": true
+    },
+    {
+      "verse": "10:2",
+      "paraIndex": 68,
       "editorial": true
     },
     {
@@ -8437,7 +8592,7 @@
     {
       "verse": "10:3",
       "paraIndex": 72,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "10:4",
@@ -8525,6 +8680,11 @@
       "uncertain": true
     },
     {
+      "verse": "10:21",
+      "paraIndex": 87,
+      "uncertain": true
+    },
+    {
       "verse": "10:22",
       "paraIndex": 87,
       "uncertain": true
@@ -8536,11 +8696,6 @@
     },
     {
       "verse": "10:24",
-      "paraIndex": 87,
-      "uncertain": true
-    },
-    {
-      "verse": "10:21",
       "paraIndex": 87,
       "uncertain": true
     },
@@ -8572,12 +8727,12 @@
       "uncertain": true
     },
     {
-      "verse": "10:28",
+      "verse": "10:29",
       "paraIndex": 7,
       "uncertain": true
     },
     {
-      "verse": "10:29",
+      "verse": "10:30",
       "paraIndex": 7,
       "uncertain": true
     },
@@ -8585,11 +8740,6 @@
       "verse": "36:59",
       "paraIndex": 7,
       "editorial": true
-    },
-    {
-      "verse": "10:30",
-      "paraIndex": 7,
-      "uncertain": true
     },
     {
       "verse": "10:30",
@@ -8604,7 +8754,7 @@
     {
       "verse": "10:31",
       "paraIndex": 10,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "10:32",
@@ -8657,22 +8807,22 @@
       "uncertain": true
     },
     {
-      "verse": "10:43",
-      "paraIndex": 13,
-      "uncertain": true
-    },
-    {
-      "verse": "10:45",
-      "paraIndex": 13,
-      "uncertain": true
-    },
-    {
       "verse": "10:42",
       "paraIndex": 13,
       "uncertain": true
     },
     {
+      "verse": "10:43",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
       "verse": "10:44",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
+      "verse": "10:45",
       "paraIndex": 13,
       "uncertain": true
     },
@@ -8684,12 +8834,12 @@
     {
       "verse": "10:47",
       "paraIndex": 16,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:48",
       "paraIndex": 16,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:49",
@@ -8729,7 +8879,7 @@
     {
       "verse": "10:56",
       "paraIndex": 20,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:57",
@@ -8739,11 +8889,6 @@
     {
       "verse": "10:58",
       "paraIndex": 20,
-      "uncertain": true
-    },
-    {
-      "verse": "10:58",
-      "paraIndex": 21,
       "uncertain": true
     },
     {
@@ -8787,11 +8932,6 @@
       "editorial": true
     },
     {
-      "verse": "10:63",
-      "paraIndex": 32,
-      "editorial": true
-    },
-    {
       "verse": "19:71",
       "paraIndex": 32,
       "editorial": true
@@ -8800,11 +8940,6 @@
       "verse": "10:64",
       "paraIndex": 35,
       "editorial": true
-    },
-    {
-      "verse": "10:64",
-      "paraIndex": 36,
-      "uncertain": true
     },
     {
       "verse": "10:65",
@@ -8819,7 +8954,7 @@
     {
       "verse": "10:67",
       "paraIndex": 37,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:68",
@@ -8869,7 +9004,7 @@
     {
       "verse": "10:74",
       "paraIndex": 43,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "10:75",
@@ -8877,14 +9012,9 @@
       "uncertain": true
     },
     {
-      "verse": "10:75",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
       "verse": "10:76",
       "paraIndex": 44,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:77",
@@ -8894,11 +9024,6 @@
     {
       "verse": "10:78",
       "paraIndex": 44,
-      "uncertain": true
-    },
-    {
-      "verse": "10:78",
-      "paraIndex": 45,
       "uncertain": true
     },
     {
@@ -8953,21 +9078,16 @@
     },
     {
       "verse": "10:88",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
-      "verse": "10:88",
       "paraIndex": 48,
       "editorial": true
     },
     {
-      "verse": "10:90",
+      "verse": "10:89",
       "paraIndex": 48,
       "uncertain": true
     },
     {
-      "verse": "10:89",
+      "verse": "10:90",
       "paraIndex": 48,
       "uncertain": true
     },
@@ -8979,7 +9099,7 @@
     {
       "verse": "10:91",
       "paraIndex": 54,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:92",
@@ -8999,7 +9119,7 @@
     {
       "verse": "10:94",
       "paraIndex": 59,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "10:95",
@@ -9014,7 +9134,7 @@
     {
       "verse": "10:97",
       "paraIndex": 59,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "10:98",
@@ -9047,12 +9167,12 @@
       "editorial": true
     },
     {
-      "verse": "10:101",
+      "verse": "10:100",
       "paraIndex": 62,
       "uncertain": true
     },
     {
-      "verse": "10:100",
+      "verse": "10:101",
       "paraIndex": 62,
       "uncertain": true
     },
@@ -9144,11 +9264,6 @@
       "editorial": true
     },
     {
-      "verse": "37:164",
-      "paraIndex": 6,
-      "editorial": true
-    },
-    {
       "verse": "11:8",
       "paraIndex": 7,
       "uncertain": true
@@ -9229,17 +9344,17 @@
       "uncertain": true
     },
     {
+      "verse": "11:22",
+      "paraIndex": 26,
+      "uncertain": true
+    },
+    {
       "verse": "11:23",
       "paraIndex": 26,
       "uncertain": true
     },
     {
       "verse": "11:24",
-      "paraIndex": 26,
-      "uncertain": true
-    },
-    {
-      "verse": "11:22",
       "paraIndex": 26,
       "uncertain": true
     },
@@ -9284,6 +9399,11 @@
       "uncertain": true
     },
     {
+      "verse": "11:32",
+      "paraIndex": 34,
+      "uncertain": true
+    },
+    {
       "verse": "11:33",
       "paraIndex": 34,
       "uncertain": true
@@ -9309,22 +9429,17 @@
       "editorial": true
     },
     {
-      "verse": "11:32",
-      "paraIndex": 34,
-      "uncertain": true
-    },
-    {
       "verse": "11:38",
       "paraIndex": 38,
       "uncertain": true
     },
     {
-      "verse": "11:40",
+      "verse": "11:39",
       "paraIndex": 38,
       "uncertain": true
     },
     {
-      "verse": "11:39",
+      "verse": "11:40",
       "paraIndex": 38,
       "uncertain": true
     },
@@ -9381,7 +9496,12 @@
     {
       "verse": "11:49",
       "paraIndex": 48,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "11:50",
+      "paraIndex": 48,
+      "uncertain": true
     },
     {
       "verse": "11:51",
@@ -9390,11 +9510,6 @@
     },
     {
       "verse": "11:52",
-      "paraIndex": 48,
-      "uncertain": true
-    },
-    {
-      "verse": "11:50",
       "paraIndex": 48,
       "uncertain": true
     },
@@ -9426,7 +9541,7 @@
     {
       "verse": "11:58",
       "paraIndex": 54,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "11:59",
@@ -9434,12 +9549,12 @@
       "uncertain": true
     },
     {
-      "verse": "11:61",
+      "verse": "11:60",
       "paraIndex": 54,
       "uncertain": true
     },
     {
-      "verse": "11:60",
+      "verse": "11:61",
       "paraIndex": 54,
       "uncertain": true
     },
@@ -9494,11 +9609,6 @@
       "uncertain": true
     },
     {
-      "verse": "11:73",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
       "verse": "11:71",
       "paraIndex": 61,
       "uncertain": true
@@ -9509,12 +9619,17 @@
       "uncertain": true
     },
     {
-      "verse": "11:75",
-      "paraIndex": 62,
+      "verse": "11:73",
+      "paraIndex": 61,
       "uncertain": true
     },
     {
       "verse": "11:74",
+      "paraIndex": 62,
+      "uncertain": true
+    },
+    {
+      "verse": "11:75",
       "paraIndex": 62,
       "uncertain": true
     },
@@ -9524,14 +9639,14 @@
       "uncertain": true
     },
     {
-      "verse": "29:32",
-      "paraIndex": 64,
-      "editorial": true
-    },
-    {
       "verse": "11:77",
       "paraIndex": 64,
       "uncertain": true
+    },
+    {
+      "verse": "29:32",
+      "paraIndex": 64,
+      "editorial": true
     },
     {
       "verse": "11:78",
@@ -9546,7 +9661,7 @@
     {
       "verse": "11:80",
       "paraIndex": 70,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "11:81",
@@ -9611,6 +9726,11 @@
       "uncertain": true
     },
     {
+      "verse": "11:93",
+      "paraIndex": 17,
+      "editorial": true
+    },
+    {
       "verse": "11:94",
       "paraIndex": 17,
       "uncertain": true
@@ -9666,6 +9786,11 @@
       "editorial": true
     },
     {
+      "verse": "15:43",
+      "paraIndex": 24,
+      "editorial": true
+    },
+    {
       "verse": "19:59",
       "paraIndex": 24,
       "editorial": true
@@ -9682,11 +9807,6 @@
     },
     {
       "verse": "7:176",
-      "paraIndex": 24,
-      "editorial": true
-    },
-    {
-      "verse": "15:43",
       "paraIndex": 24,
       "editorial": true
     },
@@ -9756,6 +9876,11 @@
       "uncertain": true
     },
     {
+      "verse": "11:115",
+      "paraIndex": 42,
+      "uncertain": true
+    },
+    {
       "verse": "11:116",
       "paraIndex": 42,
       "uncertain": true
@@ -9772,11 +9897,6 @@
     },
     {
       "verse": "11:119",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "11:115",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -9953,7 +10073,7 @@
     {
       "verse": "12:33",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "12:34",
@@ -10163,11 +10283,6 @@
       "uncertain": true
     },
     {
-      "verse": "12:71",
-      "paraIndex": 32,
-      "uncertain": true
-    },
-    {
       "verse": "12:72",
       "paraIndex": 32,
       "uncertain": true
@@ -10258,6 +10373,11 @@
       "uncertain": true
     },
     {
+      "verse": "12:90",
+      "paraIndex": 47,
+      "editorial": true
+    },
+    {
       "verse": "12:91",
       "paraIndex": 48,
       "uncertain": true
@@ -10300,7 +10420,7 @@
     {
       "verse": "12:99",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "12:101",
@@ -10378,9 +10498,19 @@
       "uncertain": true
     },
     {
+      "verse": "13:4",
+      "paraIndex": 84,
+      "editorial": true
+    },
+    {
       "verse": "13:5",
       "paraIndex": 87,
       "uncertain": true
+    },
+    {
+      "verse": "13:5",
+      "paraIndex": 88,
+      "editorial": true
     },
     {
       "verse": "13:6",
@@ -10560,6 +10690,11 @@
       "uncertain": true
     },
     {
+      "verse": "13:33",
+      "paraIndex": 24,
+      "editorial": true
+    },
+    {
       "verse": "13:34",
       "paraIndex": 24,
       "uncertain": true
@@ -10582,11 +10717,6 @@
     {
       "verse": "13:38",
       "paraIndex": 28,
-      "uncertain": true
-    },
-    {
-      "verse": "13:38",
-      "paraIndex": 30,
       "uncertain": true
     },
     {
@@ -10750,9 +10880,19 @@
       "editorial": true
     },
     {
+      "verse": "14:22",
+      "paraIndex": 54,
+      "editorial": true
+    },
+    {
       "verse": "14:23",
       "paraIndex": 54,
       "uncertain": true
+    },
+    {
+      "verse": "26:136",
+      "paraIndex": 54,
+      "editorial": true
     },
     {
       "verse": "14:21",
@@ -10773,6 +10913,11 @@
       "verse": "14:25",
       "paraIndex": 56,
       "uncertain": true
+    },
+    {
+      "verse": "36:58",
+      "paraIndex": 56,
+      "editorial": true
     },
     {
       "verse": "14:26",
@@ -10815,12 +10960,12 @@
       "uncertain": true
     },
     {
-      "verse": "14:34",
+      "verse": "14:33",
       "paraIndex": 66,
       "uncertain": true
     },
     {
-      "verse": "14:33",
+      "verse": "14:34",
       "paraIndex": 66,
       "uncertain": true
     },
@@ -10865,6 +11010,11 @@
       "uncertain": true
     },
     {
+      "verse": "14:43",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
       "verse": "14:44",
       "paraIndex": 75,
       "uncertain": true
@@ -10886,11 +11036,6 @@
     },
     {
       "verse": "14:48",
-      "paraIndex": 75,
-      "uncertain": true
-    },
-    {
-      "verse": "14:43",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -10925,6 +11070,11 @@
       "verse": "15:2",
       "paraIndex": 1,
       "uncertain": true
+    },
+    {
+      "verse": "15:2",
+      "paraIndex": 2,
+      "editorial": true
     },
     {
       "verse": "15:4",
@@ -11067,6 +11217,11 @@
       "uncertain": true
     },
     {
+      "verse": "15:32",
+      "paraIndex": 21,
+      "uncertain": true
+    },
+    {
       "verse": "15:33",
       "paraIndex": 21,
       "uncertain": true
@@ -11083,11 +11238,6 @@
     },
     {
       "verse": "15:36",
-      "paraIndex": 21,
-      "uncertain": true
-    },
-    {
-      "verse": "15:32",
       "paraIndex": 21,
       "uncertain": true
     },
@@ -11117,18 +11267,13 @@
       "editorial": true
     },
     {
-      "verse": "15:37",
-      "paraIndex": 24,
-      "editorial": true
-    },
-    {
-      "verse": "15:38",
-      "paraIndex": 24,
-      "editorial": true
-    },
-    {
       "verse": "15:39",
       "paraIndex": 24,
+      "uncertain": true
+    },
+    {
+      "verse": "15:40",
+      "paraIndex": 25,
       "uncertain": true
     },
     {
@@ -11152,17 +11297,12 @@
       "uncertain": true
     },
     {
-      "verse": "15:40",
-      "paraIndex": 25,
-      "uncertain": true
-    },
-    {
-      "verse": "15:47",
+      "verse": "15:45",
       "paraIndex": 32,
       "uncertain": true
     },
     {
-      "verse": "15:45",
+      "verse": "15:47",
       "paraIndex": 32,
       "uncertain": true
     },
@@ -11224,7 +11364,12 @@
     {
       "verse": "15:59",
       "paraIndex": 36,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "15:60",
+      "paraIndex": 36,
+      "uncertain": true
     },
     {
       "verse": "15:61",
@@ -11233,11 +11378,6 @@
     },
     {
       "verse": "15:62",
-      "paraIndex": 36,
-      "uncertain": true
-    },
-    {
-      "verse": "15:60",
       "paraIndex": 36,
       "uncertain": true
     },
@@ -11267,14 +11407,19 @@
       "uncertain": true
     },
     {
+      "verse": "15:68",
+      "paraIndex": 39,
+      "uncertain": true
+    },
+    {
       "verse": "15:69",
       "paraIndex": 39,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "15:70",
       "paraIndex": 39,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "15:71",
@@ -11283,11 +11428,6 @@
     },
     {
       "verse": "15:72",
-      "paraIndex": 39,
-      "uncertain": true
-    },
-    {
-      "verse": "15:68",
       "paraIndex": 39,
       "uncertain": true
     },
@@ -11382,19 +11522,19 @@
       "uncertain": true
     },
     {
-      "verse": "15:91",
+      "verse": "15:89",
       "paraIndex": 47,
       "uncertain": true
     },
     {
-      "verse": "15:89",
+      "verse": "15:91",
       "paraIndex": 47,
       "uncertain": true
     },
     {
       "verse": "15:92",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "15:93",
@@ -11432,19 +11572,14 @@
       "uncertain": true
     },
     {
+      "verse": "16:1",
+      "paraIndex": 52,
+      "uncertain": true
+    },
+    {
       "verse": "54:1",
       "paraIndex": 52,
-      "uncertain": true
-    },
-    {
-      "verse": "16:1",
-      "paraIndex": 52,
-      "uncertain": true
-    },
-    {
-      "verse": "16:1",
-      "paraIndex": 55,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "16:2",
@@ -11452,14 +11587,14 @@
       "uncertain": true
     },
     {
-      "verse": "20:14",
-      "paraIndex": 57,
-      "editorial": true
-    },
-    {
       "verse": "16:3",
       "paraIndex": 57,
       "uncertain": true
+    },
+    {
+      "verse": "20:14",
+      "paraIndex": 57,
+      "editorial": true
     },
     {
       "verse": "16:4",
@@ -11497,12 +11632,12 @@
       "editorial": true
     },
     {
-      "verse": "16:9",
+      "verse": "16:10",
       "paraIndex": 68,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "16:10",
+      "verse": "16:9",
       "paraIndex": 68,
       "uncertain": true
     },
@@ -11528,6 +11663,11 @@
     },
     {
       "verse": "16:16",
+      "paraIndex": 78,
+      "uncertain": true
+    },
+    {
+      "verse": "16:17",
       "paraIndex": 78,
       "uncertain": true
     },
@@ -11562,14 +11702,9 @@
       "uncertain": true
     },
     {
-      "verse": "16:17",
-      "paraIndex": 78,
-      "uncertain": true
-    },
-    {
       "verse": "16:24",
       "paraIndex": 79,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "16:25",
@@ -11580,6 +11715,11 @@
       "verse": "16:26",
       "paraIndex": 79,
       "uncertain": true
+    },
+    {
+      "verse": "16:26",
+      "paraIndex": 80,
+      "editorial": true
     },
     {
       "verse": "16:27",
@@ -11677,11 +11817,6 @@
       "uncertain": true
     },
     {
-      "verse": "16:45",
-      "paraIndex": 91,
-      "uncertain": true
-    },
-    {
       "verse": "16:46",
       "paraIndex": 91,
       "uncertain": true
@@ -11709,7 +11844,7 @@
     {
       "verse": "16:51",
       "paraIndex": 91,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "16:52",
@@ -11724,7 +11859,7 @@
     {
       "verse": "16:54",
       "paraIndex": 93,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "16:55",
@@ -11742,17 +11877,17 @@
       "uncertain": true
     },
     {
-      "verse": "16:60",
-      "paraIndex": 94,
-      "uncertain": true
-    },
-    {
       "verse": "16:58",
       "paraIndex": 94,
       "uncertain": true
     },
     {
       "verse": "16:59",
+      "paraIndex": 94,
+      "uncertain": true
+    },
+    {
+      "verse": "16:60",
       "paraIndex": 94,
       "uncertain": true
     },
@@ -11797,12 +11932,12 @@
       "uncertain": true
     },
     {
-      "verse": "16:69",
+      "verse": "16:68",
       "paraIndex": 102,
       "uncertain": true
     },
     {
-      "verse": "16:68",
+      "verse": "16:69",
       "paraIndex": 102,
       "uncertain": true
     },
@@ -11867,6 +12002,11 @@
       "uncertain": true
     },
     {
+      "verse": "16:83",
+      "paraIndex": 111,
+      "uncertain": true
+    },
+    {
       "verse": "16:84",
       "paraIndex": 111,
       "uncertain": true
@@ -11878,11 +12018,6 @@
     },
     {
       "verse": "16:86",
-      "paraIndex": 111,
-      "uncertain": true
-    },
-    {
-      "verse": "16:83",
       "paraIndex": 111,
       "uncertain": true
     },
@@ -11934,11 +12069,6 @@
       "uncertain": true
     },
     {
-      "verse": "16:92",
-      "paraIndex": 13,
-      "uncertain": true
-    },
-    {
       "verse": "16:93",
       "paraIndex": 13,
       "uncertain": true
@@ -11954,22 +12084,22 @@
       "uncertain": true
     },
     {
-      "verse": "16:97",
-      "paraIndex": 15,
-      "uncertain": true
-    },
-    {
       "verse": "16:96",
       "paraIndex": 15,
       "uncertain": true
     },
     {
-      "verse": "16:99",
-      "paraIndex": 17,
+      "verse": "16:97",
+      "paraIndex": 15,
       "uncertain": true
     },
     {
       "verse": "16:98",
+      "paraIndex": 17,
+      "uncertain": true
+    },
+    {
+      "verse": "16:99",
       "paraIndex": 17,
       "uncertain": true
     },
@@ -11996,26 +12126,16 @@
     {
       "verse": "16:104",
       "paraIndex": 22,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "16:105",
       "paraIndex": 22,
-      "editorial": true
-    },
-    {
-      "verse": "16:105",
-      "paraIndex": 24,
       "uncertain": true
     },
     {
       "verse": "16:106",
       "paraIndex": 25,
-      "uncertain": true
-    },
-    {
-      "verse": "16:106",
-      "paraIndex": 26,
       "uncertain": true
     },
     {
@@ -12041,11 +12161,6 @@
     {
       "verse": "16:111",
       "paraIndex": 26,
-      "uncertain": true
-    },
-    {
-      "verse": "16:111",
-      "paraIndex": 27,
       "uncertain": true
     },
     {
@@ -12189,6 +12304,11 @@
       "editorial": true
     },
     {
+      "verse": "1:6",
+      "paraIndex": 71,
+      "editorial": true
+    },
+    {
       "verse": "17:2",
       "paraIndex": 71,
       "uncertain": true
@@ -12197,11 +12317,6 @@
       "verse": "17:3",
       "paraIndex": 71,
       "uncertain": true
-    },
-    {
-      "verse": "1:6",
-      "paraIndex": 71,
-      "editorial": true
     },
     {
       "verse": "17:4",
@@ -12219,12 +12334,12 @@
       "uncertain": true
     },
     {
-      "verse": "17:8",
+      "verse": "17:7",
       "paraIndex": 77,
       "uncertain": true
     },
     {
-      "verse": "17:7",
+      "verse": "17:8",
       "paraIndex": 77,
       "uncertain": true
     },
@@ -12296,7 +12411,7 @@
     {
       "verse": "17:22",
       "paraIndex": 84,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "17:23",
@@ -12329,6 +12444,11 @@
       "uncertain": true
     },
     {
+      "verse": "17:28",
+      "paraIndex": 85,
+      "uncertain": true
+    },
+    {
       "verse": "17:29",
       "paraIndex": 85,
       "uncertain": true
@@ -12341,16 +12461,6 @@
     {
       "verse": "17:31",
       "paraIndex": 85,
-      "uncertain": true
-    },
-    {
-      "verse": "17:28",
-      "paraIndex": 85,
-      "uncertain": true
-    },
-    {
-      "verse": "17:32",
-      "paraIndex": 86,
       "uncertain": true
     },
     {
@@ -12389,6 +12499,16 @@
       "uncertain": true
     },
     {
+      "verse": "17:40",
+      "paraIndex": 88,
+      "uncertain": true
+    },
+    {
+      "verse": "17:41",
+      "paraIndex": 88,
+      "uncertain": true
+    },
+    {
       "verse": "17:42",
       "paraIndex": 88,
       "uncertain": true
@@ -12396,20 +12516,10 @@
     {
       "verse": "17:43",
       "paraIndex": 88,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "17:44",
-      "paraIndex": 88,
-      "uncertain": true
-    },
-    {
-      "verse": "17:40",
-      "paraIndex": 88,
-      "uncertain": true
-    },
-    {
-      "verse": "17:41",
       "paraIndex": 88,
       "uncertain": true
     },
@@ -12509,11 +12619,6 @@
       "uncertain": true
     },
     {
-      "verse": "17:64",
-      "paraIndex": 100,
-      "uncertain": true
-    },
-    {
       "verse": "17:65",
       "paraIndex": 100,
       "uncertain": true
@@ -12526,11 +12631,6 @@
     {
       "verse": "17:67",
       "paraIndex": 100,
-      "uncertain": true
-    },
-    {
-      "verse": "17:67",
-      "paraIndex": 101,
       "uncertain": true
     },
     {
@@ -12569,11 +12669,6 @@
       "uncertain": true
     },
     {
-      "verse": "17:72",
-      "paraIndex": 108,
-      "uncertain": true
-    },
-    {
       "verse": "17:73",
       "paraIndex": 109,
       "uncertain": true
@@ -12586,7 +12681,7 @@
     {
       "verse": "17:75",
       "paraIndex": 111,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "17:76",
@@ -12614,6 +12709,11 @@
       "uncertain": true
     },
     {
+      "verse": "17:81",
+      "paraIndex": 113,
+      "uncertain": true
+    },
+    {
       "verse": "17:82",
       "paraIndex": 113,
       "uncertain": true
@@ -12625,11 +12725,6 @@
     },
     {
       "verse": "17:84",
-      "paraIndex": 113,
-      "uncertain": true
-    },
-    {
-      "verse": "17:81",
       "paraIndex": 113,
       "uncertain": true
     },
@@ -12779,11 +12874,6 @@
       "uncertain": true
     },
     {
-      "verse": "17:110",
-      "paraIndex": 128,
-      "uncertain": true
-    },
-    {
       "verse": "2:163",
       "paraIndex": 128,
       "editorial": true
@@ -12824,6 +12914,11 @@
       "verse": "18:2",
       "paraIndex": 10,
       "uncertain": true
+    },
+    {
+      "verse": "18:2",
+      "paraIndex": 11,
+      "editorial": true
     },
     {
       "verse": "17:29",
@@ -12871,17 +12966,17 @@
       "editorial": true
     },
     {
+      "verse": "18:11",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
       "verse": "18:13",
       "paraIndex": 19,
       "uncertain": true
     },
     {
       "verse": "18:14",
-      "paraIndex": 19,
-      "uncertain": true
-    },
-    {
-      "verse": "18:11",
       "paraIndex": 19,
       "uncertain": true
     },
@@ -12971,6 +13066,11 @@
       "uncertain": true
     },
     {
+      "verse": "18:33",
+      "paraIndex": 38,
+      "uncertain": true
+    },
+    {
       "verse": "18:34",
       "paraIndex": 38,
       "uncertain": true
@@ -12991,14 +13091,9 @@
       "uncertain": true
     },
     {
-      "verse": "18:33",
-      "paraIndex": 38,
-      "uncertain": true
-    },
-    {
       "verse": "18:38",
       "paraIndex": 39,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "18:39",
@@ -13024,6 +13119,11 @@
       "verse": "18:43",
       "paraIndex": 39,
       "uncertain": true
+    },
+    {
+      "verse": "18:39",
+      "paraIndex": 40,
+      "editorial": true
     },
     {
       "verse": "18:44",
@@ -13071,6 +13171,11 @@
       "uncertain": true
     },
     {
+      "verse": "18:53",
+      "paraIndex": 43,
+      "uncertain": true
+    },
+    {
       "verse": "18:54",
       "paraIndex": 43,
       "uncertain": true
@@ -13082,11 +13187,6 @@
     },
     {
       "verse": "18:56",
-      "paraIndex": 43,
-      "uncertain": true
-    },
-    {
-      "verse": "18:53",
       "paraIndex": 43,
       "uncertain": true
     },
@@ -13148,7 +13248,7 @@
     {
       "verse": "18:66",
       "paraIndex": 50,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "18:67",
@@ -13163,7 +13263,12 @@
     {
       "verse": "18:69",
       "paraIndex": 50,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "18:70",
+      "paraIndex": 50,
+      "uncertain": true
     },
     {
       "verse": "5:26",
@@ -13172,7 +13277,17 @@
     },
     {
       "verse": "18:70",
-      "paraIndex": 50,
+      "paraIndex": 51,
+      "editorial": true
+    },
+    {
+      "verse": "18:71",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
+      "verse": "18:72",
+      "paraIndex": 51,
       "uncertain": true
     },
     {
@@ -13211,16 +13326,6 @@
       "uncertain": true
     },
     {
-      "verse": "18:71",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
-      "verse": "18:72",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
       "verse": "18:80",
       "paraIndex": 52,
       "uncertain": true
@@ -13234,6 +13339,11 @@
       "verse": "18:82",
       "paraIndex": 53,
       "uncertain": true
+    },
+    {
+      "verse": "18:82",
+      "paraIndex": 54,
+      "editorial": true
     },
     {
       "verse": "18:83",
@@ -13276,6 +13386,11 @@
       "uncertain": true
     },
     {
+      "verse": "18:90",
+      "paraIndex": 57,
+      "uncertain": true
+    },
+    {
       "verse": "18:91",
       "paraIndex": 57,
       "uncertain": true
@@ -13287,11 +13402,6 @@
     },
     {
       "verse": "18:93",
-      "paraIndex": 57,
-      "uncertain": true
-    },
-    {
-      "verse": "18:90",
       "paraIndex": 57,
       "uncertain": true
     },
@@ -13331,6 +13441,21 @@
       "uncertain": true
     },
     {
+      "verse": "18:103",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "18:104",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "18:105",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
       "verse": "18:106",
       "paraIndex": 61,
       "uncertain": true
@@ -13338,7 +13463,7 @@
     {
       "verse": "18:107",
       "paraIndex": 61,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "18:108",
@@ -13353,25 +13478,10 @@
     {
       "verse": "18:110",
       "paraIndex": 61,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "18:99",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "18:103",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "18:104",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "18:105",
       "paraIndex": 61,
       "uncertain": true
     }
@@ -13410,7 +13520,7 @@
     {
       "verse": "19:8",
       "paraIndex": 10,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "19:10",
@@ -13440,7 +13550,7 @@
     {
       "verse": "19:15",
       "paraIndex": 19,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "19:16",
@@ -13448,14 +13558,14 @@
       "uncertain": true
     },
     {
-      "verse": "3:43",
-      "paraIndex": 22,
-      "editorial": true
-    },
-    {
       "verse": "19:17",
       "paraIndex": 22,
       "uncertain": true
+    },
+    {
+      "verse": "3:43",
+      "paraIndex": 22,
+      "editorial": true
     },
     {
       "verse": "19:18",
@@ -13478,12 +13588,12 @@
       "uncertain": true
     },
     {
-      "verse": "19:23",
+      "verse": "19:22",
       "paraIndex": 24,
       "uncertain": true
     },
     {
-      "verse": "19:22",
+      "verse": "19:23",
       "paraIndex": 24,
       "uncertain": true
     },
@@ -13535,7 +13645,7 @@
     {
       "verse": "19:33",
       "paraIndex": 28,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "19:34",
@@ -13548,17 +13658,17 @@
       "uncertain": true
     },
     {
+      "verse": "19:36",
+      "paraIndex": 28,
+      "uncertain": true
+    },
+    {
       "verse": "19:37",
       "paraIndex": 28,
       "uncertain": true
     },
     {
       "verse": "19:38",
-      "paraIndex": 28,
-      "uncertain": true
-    },
-    {
-      "verse": "19:36",
       "paraIndex": 28,
       "uncertain": true
     },
@@ -13585,7 +13695,7 @@
     {
       "verse": "19:43",
       "paraIndex": 33,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "19:44",
@@ -13613,6 +13723,11 @@
       "uncertain": true
     },
     {
+      "verse": "19:49",
+      "paraIndex": 33,
+      "uncertain": true
+    },
+    {
       "verse": "19:50",
       "paraIndex": 33,
       "uncertain": true
@@ -13623,27 +13738,22 @@
       "uncertain": true
     },
     {
-      "verse": "19:54",
-      "paraIndex": 33,
-      "uncertain": true
-    },
-    {
-      "verse": "19:55",
-      "paraIndex": 33,
-      "uncertain": true
-    },
-    {
-      "verse": "19:49",
-      "paraIndex": 33,
-      "uncertain": true
-    },
-    {
       "verse": "19:52",
       "paraIndex": 33,
       "uncertain": true
     },
     {
       "verse": "19:53",
+      "paraIndex": 33,
+      "uncertain": true
+    },
+    {
+      "verse": "19:54",
+      "paraIndex": 33,
+      "uncertain": true
+    },
+    {
+      "verse": "19:55",
       "paraIndex": 33,
       "uncertain": true
     },
@@ -13678,6 +13788,11 @@
       "uncertain": true
     },
     {
+      "verse": "19:60",
+      "paraIndex": 41,
+      "uncertain": true
+    },
+    {
       "verse": "19:61",
       "paraIndex": 41,
       "uncertain": true
@@ -13693,14 +13808,9 @@
       "editorial": true
     },
     {
-      "verse": "19:60",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
       "verse": "19:63",
       "paraIndex": 42,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "19:64",
@@ -13713,12 +13823,12 @@
       "uncertain": true
     },
     {
-      "verse": "19:67",
+      "verse": "19:66",
       "paraIndex": 42,
       "uncertain": true
     },
     {
-      "verse": "19:66",
+      "verse": "19:67",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -13778,11 +13888,6 @@
       "uncertain": true
     },
     {
-      "verse": "19:80",
-      "paraIndex": 49,
-      "uncertain": true
-    },
-    {
       "verse": "19:78",
       "paraIndex": 49,
       "uncertain": true
@@ -13793,8 +13898,18 @@
       "uncertain": true
     },
     {
+      "verse": "19:80",
+      "paraIndex": 49,
+      "uncertain": true
+    },
+    {
       "verse": "19:81",
       "paraIndex": 49,
+      "uncertain": true
+    },
+    {
+      "verse": "19:82",
+      "paraIndex": 50,
       "uncertain": true
     },
     {
@@ -13818,8 +13933,13 @@
       "uncertain": true
     },
     {
-      "verse": "19:82",
-      "paraIndex": 50,
+      "verse": "19:87",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
+      "verse": "19:88",
+      "paraIndex": 51,
       "uncertain": true
     },
     {
@@ -13838,26 +13958,6 @@
       "uncertain": true
     },
     {
-      "verse": "19:95",
-      "paraIndex": 51,
-      "editorial": true
-    },
-    {
-      "verse": "19:96",
-      "paraIndex": 51,
-      "editorial": true
-    },
-    {
-      "verse": "19:87",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
-      "verse": "19:88",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
       "verse": "19:92",
       "paraIndex": 51,
       "uncertain": true
@@ -13869,6 +13969,16 @@
     },
     {
       "verse": "19:94",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
+      "verse": "19:95",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
+      "verse": "19:96",
       "paraIndex": 51,
       "uncertain": true
     },
@@ -13905,7 +14015,7 @@
     {
       "verse": "20:4",
       "paraIndex": 60,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:5",
@@ -13916,6 +14026,11 @@
       "verse": "20:6",
       "paraIndex": 61,
       "uncertain": true
+    },
+    {
+      "verse": "20:6",
+      "paraIndex": 62,
+      "editorial": true
     },
     {
       "verse": "20:7",
@@ -13933,16 +14048,6 @@
       "uncertain": true
     },
     {
-      "verse": "20:9",
-      "paraIndex": 65,
-      "editorial": true
-    },
-    {
-      "verse": "21:20",
-      "paraIndex": 65,
-      "editorial": true
-    },
-    {
       "verse": "20:11",
       "paraIndex": 65,
       "uncertain": true
@@ -13951,6 +14056,16 @@
       "verse": "20:12",
       "paraIndex": 65,
       "uncertain": true
+    },
+    {
+      "verse": "20:9",
+      "paraIndex": 65,
+      "uncertain": true
+    },
+    {
+      "verse": "21:20",
+      "paraIndex": 65,
+      "editorial": true
     },
     {
       "verse": "20:13",
@@ -13985,7 +14100,7 @@
     {
       "verse": "20:19",
       "paraIndex": 68,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:20",
@@ -14040,32 +14155,32 @@
     {
       "verse": "20:31",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:32",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:33",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:34",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:35",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:36",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:37",
@@ -14083,17 +14198,22 @@
       "uncertain": true
     },
     {
+      "verse": "20:39",
+      "paraIndex": 72,
+      "editorial": true
+    },
+    {
       "verse": "20:40",
       "paraIndex": 72,
       "uncertain": true
     },
     {
-      "verse": "20:42",
+      "verse": "20:41",
       "paraIndex": 72,
       "uncertain": true
     },
     {
-      "verse": "20:41",
+      "verse": "20:42",
       "paraIndex": 72,
       "uncertain": true
     },
@@ -14130,7 +14250,7 @@
     {
       "verse": "20:49",
       "paraIndex": 75,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:50",
@@ -14148,12 +14268,12 @@
       "uncertain": true
     },
     {
-      "verse": "20:54",
+      "verse": "20:53",
       "paraIndex": 75,
       "uncertain": true
     },
     {
-      "verse": "20:53",
+      "verse": "20:54",
       "paraIndex": 75,
       "uncertain": true
     }
@@ -14200,11 +14320,6 @@
       "uncertain": true
     },
     {
-      "verse": "20:64",
-      "paraIndex": 11,
-      "uncertain": true
-    },
-    {
       "verse": "20:65",
       "paraIndex": 12,
       "uncertain": true
@@ -14240,11 +14355,6 @@
       "uncertain": true
     },
     {
-      "verse": "20:71",
-      "paraIndex": 15,
-      "uncertain": true
-    },
-    {
       "verse": "20:72",
       "paraIndex": 17,
       "uncertain": true
@@ -14252,7 +14362,7 @@
     {
       "verse": "20:73",
       "paraIndex": 18,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:74",
@@ -14335,6 +14445,11 @@
       "uncertain": true
     },
     {
+      "verse": "20:91",
+      "paraIndex": 39,
+      "uncertain": true
+    },
+    {
       "verse": "20:92",
       "paraIndex": 39,
       "uncertain": true
@@ -14345,17 +14460,12 @@
       "uncertain": true
     },
     {
-      "verse": "20:96",
-      "paraIndex": 39,
-      "uncertain": true
-    },
-    {
-      "verse": "20:91",
-      "paraIndex": 39,
-      "uncertain": true
-    },
-    {
       "verse": "20:95",
+      "paraIndex": 39,
+      "uncertain": true
+    },
+    {
+      "verse": "20:96",
       "paraIndex": 39,
       "uncertain": true
     },
@@ -14382,7 +14492,7 @@
     {
       "verse": "20:98",
       "paraIndex": 41,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:99",
@@ -14425,13 +14535,18 @@
       "uncertain": true
     },
     {
+      "verse": "20:111",
+      "paraIndex": 46,
+      "uncertain": true
+    },
+    {
       "verse": "20:112",
       "paraIndex": 46,
       "uncertain": true
     },
     {
-      "verse": "20:111",
-      "paraIndex": 46,
+      "verse": "20:113",
+      "paraIndex": 47,
       "uncertain": true
     },
     {
@@ -14445,23 +14560,18 @@
       "editorial": true
     },
     {
-      "verse": "20:113",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
       "verse": "20:115",
       "paraIndex": 49,
       "uncertain": true
     },
     {
-      "verse": "20:116",
+      "verse": "20:117",
       "paraIndex": 50,
       "uncertain": true
     },
     {
-      "verse": "20:117",
-      "paraIndex": 50,
+      "verse": "20:118",
+      "paraIndex": 51,
       "uncertain": true
     },
     {
@@ -14475,18 +14585,18 @@
       "uncertain": true
     },
     {
+      "verse": "20:121",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
       "verse": "20:122",
       "paraIndex": 51,
       "uncertain": true
     },
     {
-      "verse": "20:118",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
-      "verse": "20:121",
-      "paraIndex": 51,
+      "verse": "20:123",
+      "paraIndex": 53,
       "uncertain": true
     },
     {
@@ -14500,9 +14610,14 @@
       "uncertain": true
     },
     {
+      "verse": "20:126",
+      "paraIndex": 53,
+      "uncertain": true
+    },
+    {
       "verse": "20:127",
       "paraIndex": 53,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "20:128",
@@ -14516,16 +14631,6 @@
     },
     {
       "verse": "20:130",
-      "paraIndex": 53,
-      "uncertain": true
-    },
-    {
-      "verse": "20:123",
-      "paraIndex": 53,
-      "uncertain": true
-    },
-    {
-      "verse": "20:126",
       "paraIndex": 53,
       "uncertain": true
     },
@@ -14555,12 +14660,12 @@
       "uncertain": true
     },
     {
-      "verse": "21:2",
+      "verse": "21:1",
       "paraIndex": 68,
       "uncertain": true
     },
     {
-      "verse": "21:1",
+      "verse": "21:2",
       "paraIndex": 68,
       "uncertain": true
     },
@@ -14572,6 +14677,11 @@
     {
       "verse": "21:4",
       "paraIndex": 71,
+      "uncertain": true
+    },
+    {
+      "verse": "21:10",
+      "paraIndex": 72,
       "uncertain": true
     },
     {
@@ -14621,11 +14731,6 @@
     },
     {
       "verse": "21:9",
-      "paraIndex": 72,
-      "uncertain": true
-    },
-    {
-      "verse": "21:10",
       "paraIndex": 72,
       "uncertain": true
     },
@@ -14850,6 +14955,11 @@
       "uncertain": true
     },
     {
+      "verse": "21:59",
+      "paraIndex": 94,
+      "uncertain": true
+    },
+    {
       "verse": "21:60",
       "paraIndex": 94,
       "uncertain": true
@@ -14866,11 +14976,6 @@
     },
     {
       "verse": "21:63",
-      "paraIndex": 94,
-      "uncertain": true
-    },
-    {
-      "verse": "21:59",
       "paraIndex": 94,
       "uncertain": true
     }
@@ -14997,11 +15102,6 @@
       "uncertain": true
     },
     {
-      "verse": "21:85",
-      "paraIndex": 22,
-      "uncertain": true
-    },
-    {
       "verse": "21:86",
       "paraIndex": 22,
       "uncertain": true
@@ -15062,12 +15162,12 @@
       "uncertain": true
     },
     {
-      "verse": "21:93",
+      "verse": "21:92",
       "paraIndex": 33,
       "uncertain": true
     },
     {
-      "verse": "21:92",
+      "verse": "21:93",
       "paraIndex": 33,
       "uncertain": true
     },
@@ -15089,7 +15189,7 @@
     {
       "verse": "21:100",
       "paraIndex": 37,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "21:101",
@@ -15137,14 +15237,14 @@
       "uncertain": true
     },
     {
-      "verse": "21:98",
-      "paraIndex": 39,
-      "editorial": true
-    },
-    {
       "verse": "21:106",
       "paraIndex": 39,
       "uncertain": true
+    },
+    {
+      "verse": "21:98",
+      "paraIndex": 39,
+      "editorial": true
     },
     {
       "verse": "21:108",
@@ -15177,12 +15277,12 @@
       "uncertain": true
     },
     {
-      "verse": "22:2",
+      "verse": "22:1",
       "paraIndex": 47,
       "uncertain": true
     },
     {
-      "verse": "22:1",
+      "verse": "22:2",
       "paraIndex": 47,
       "uncertain": true
     },
@@ -15242,6 +15342,11 @@
       "uncertain": true
     },
     {
+      "verse": "22:13",
+      "paraIndex": 56,
+      "uncertain": true
+    },
+    {
       "verse": "22:14",
       "paraIndex": 56,
       "uncertain": true
@@ -15262,9 +15367,9 @@
       "uncertain": true
     },
     {
-      "verse": "22:13",
-      "paraIndex": 56,
-      "uncertain": true
+      "verse": "22:17",
+      "paraIndex": 57,
+      "editorial": true
     },
     {
       "verse": "22:18",
@@ -15387,17 +15492,17 @@
       "uncertain": true
     },
     {
+      "verse": "22:42",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
       "verse": "22:43",
       "paraIndex": 75,
       "uncertain": true
     },
     {
       "verse": "22:44",
-      "paraIndex": 75,
-      "uncertain": true
-    },
-    {
-      "verse": "22:42",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -15447,6 +15552,11 @@
       "editorial": true
     },
     {
+      "verse": "15:9",
+      "paraIndex": 77,
+      "editorial": true
+    },
+    {
       "verse": "22:52",
       "paraIndex": 77,
       "uncertain": true
@@ -15478,11 +15588,6 @@
     },
     {
       "verse": "69:46",
-      "paraIndex": 77,
-      "editorial": true
-    },
-    {
-      "verse": "15:9",
       "paraIndex": 77,
       "editorial": true
     },
@@ -15557,17 +15662,17 @@
       "uncertain": true
     },
     {
+      "verse": "22:70",
+      "paraIndex": 85,
+      "uncertain": true
+    },
+    {
       "verse": "22:71",
       "paraIndex": 85,
       "uncertain": true
     },
     {
       "verse": "22:72",
-      "paraIndex": 85,
-      "uncertain": true
-    },
-    {
-      "verse": "22:70",
       "paraIndex": 85,
       "uncertain": true
     },
@@ -15716,7 +15821,7 @@
     {
       "verse": "23:16",
       "paraIndex": 5,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "23:17",
@@ -15730,11 +15835,6 @@
     },
     {
       "verse": "23:19",
-      "paraIndex": 5,
-      "uncertain": true
-    },
-    {
-      "verse": "23:20",
       "paraIndex": 5,
       "uncertain": true
     },
@@ -15804,12 +15904,12 @@
       "uncertain": true
     },
     {
-      "verse": "23:35",
+      "verse": "23:34",
       "paraIndex": 12,
       "uncertain": true
     },
     {
-      "verse": "23:34",
+      "verse": "23:35",
       "paraIndex": 12,
       "uncertain": true
     },
@@ -15829,6 +15929,11 @@
       "uncertain": true
     },
     {
+      "verse": "23:42",
+      "paraIndex": 15,
+      "uncertain": true
+    },
+    {
       "verse": "23:43",
       "paraIndex": 15,
       "uncertain": true
@@ -15839,12 +15944,17 @@
       "uncertain": true
     },
     {
-      "verse": "23:42",
-      "paraIndex": 15,
+      "verse": "23:45",
+      "paraIndex": 18,
       "uncertain": true
     },
     {
-      "verse": "23:45",
+      "verse": "23:46",
+      "paraIndex": 18,
+      "uncertain": true
+    },
+    {
+      "verse": "23:47",
       "paraIndex": 18,
       "uncertain": true
     },
@@ -15860,16 +15970,6 @@
     },
     {
       "verse": "23:50",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
-      "verse": "23:46",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
-      "verse": "23:47",
       "paraIndex": 18,
       "uncertain": true
     },
@@ -15911,7 +16011,12 @@
     {
       "verse": "23:57",
       "paraIndex": 31,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "23:58",
+      "paraIndex": 31,
+      "uncertain": true
     },
     {
       "verse": "23:59",
@@ -15922,11 +16027,6 @@
       "verse": "40:43",
       "paraIndex": 31,
       "editorial": true
-    },
-    {
-      "verse": "23:58",
-      "paraIndex": 31,
-      "uncertain": true
     },
     {
       "verse": "23:60",
@@ -15966,7 +16066,12 @@
     {
       "verse": "23:68",
       "paraIndex": 38,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "23:69",
+      "paraIndex": 38,
+      "uncertain": true
     },
     {
       "verse": "23:70",
@@ -15980,11 +16085,6 @@
     },
     {
       "verse": "23:72",
-      "paraIndex": 38,
-      "uncertain": true
-    },
-    {
-      "verse": "23:69",
       "paraIndex": 38,
       "uncertain": true
     },
@@ -16041,7 +16141,7 @@
     {
       "verse": "23:81",
       "paraIndex": 46,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "23:82",
@@ -16064,6 +16164,16 @@
       "uncertain": true
     },
     {
+      "verse": "23:86",
+      "paraIndex": 47,
+      "uncertain": true
+    },
+    {
+      "verse": "23:87",
+      "paraIndex": 47,
+      "uncertain": true
+    },
+    {
       "verse": "23:88",
       "paraIndex": 47,
       "uncertain": true
@@ -16075,16 +16185,6 @@
     },
     {
       "verse": "23:90",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
-      "verse": "23:86",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
-      "verse": "23:87",
       "paraIndex": 47,
       "uncertain": true
     },
@@ -16176,7 +16276,7 @@
     {
       "verse": "23:107",
       "paraIndex": 53,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "23:108",
@@ -16219,17 +16319,17 @@
       "uncertain": true
     },
     {
-      "verse": "23:118",
-      "paraIndex": 55,
-      "uncertain": true
-    },
-    {
       "verse": "23:116",
       "paraIndex": 55,
       "uncertain": true
     },
     {
       "verse": "23:117",
+      "paraIndex": 55,
+      "uncertain": true
+    },
+    {
+      "verse": "23:118",
       "paraIndex": 55,
       "uncertain": true
     },
@@ -16286,11 +16386,6 @@
     {
       "verse": "24:11",
       "paraIndex": 60,
-      "uncertain": true
-    },
-    {
-      "verse": "24:11",
-      "paraIndex": 63,
       "uncertain": true
     },
     {
@@ -16576,12 +16671,12 @@
       "editorial": true
     },
     {
-      "verse": "26:101",
+      "verse": "26:100",
       "paraIndex": 24,
       "editorial": true
     },
     {
-      "verse": "26:100",
+      "verse": "26:101",
       "paraIndex": 24,
       "editorial": true
     },
@@ -16626,12 +16721,12 @@
       "uncertain": true
     },
     {
-      "verse": "25:4",
+      "verse": "25:3",
       "paraIndex": 35,
       "uncertain": true
     },
     {
-      "verse": "25:3",
+      "verse": "25:4",
       "paraIndex": 35,
       "uncertain": true
     },
@@ -16643,6 +16738,11 @@
     {
       "verse": "25:6",
       "paraIndex": 37,
+      "uncertain": true
+    },
+    {
+      "verse": "25:10",
+      "paraIndex": 39,
       "uncertain": true
     },
     {
@@ -16661,11 +16761,6 @@
       "uncertain": true
     },
     {
-      "verse": "25:10",
-      "paraIndex": 39,
-      "uncertain": true
-    },
-    {
       "verse": "29:14",
       "paraIndex": 41,
       "editorial": true
@@ -16673,20 +16768,10 @@
     {
       "verse": "25:10",
       "paraIndex": 42,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "25:11",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "25:13",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "25:15",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -16696,7 +16781,17 @@
       "uncertain": true
     },
     {
+      "verse": "25:13",
+      "paraIndex": 42,
+      "uncertain": true
+    },
+    {
       "verse": "25:14",
+      "paraIndex": 42,
+      "uncertain": true
+    },
+    {
+      "verse": "25:15",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -16751,12 +16846,12 @@
       "uncertain": true
     },
     {
-      "verse": "25:26",
+      "verse": "25:25",
       "paraIndex": 49,
       "uncertain": true
     },
     {
-      "verse": "25:25",
+      "verse": "25:26",
       "paraIndex": 49,
       "uncertain": true
     },
@@ -16823,7 +16918,7 @@
     {
       "verse": "25:36",
       "paraIndex": 58,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "25:37",
@@ -16883,10 +16978,20 @@
     {
       "verse": "25:48",
       "paraIndex": 67,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "25:49",
+      "paraIndex": 67,
+      "uncertain": true
     },
     {
       "verse": "25:50",
+      "paraIndex": 67,
+      "uncertain": true
+    },
+    {
+      "verse": "25:51",
       "paraIndex": 67,
       "uncertain": true
     },
@@ -16911,17 +17016,12 @@
       "editorial": true
     },
     {
-      "verse": "25:49",
-      "paraIndex": 67,
-      "uncertain": true
-    },
-    {
-      "verse": "25:51",
-      "paraIndex": 67,
-      "uncertain": true
-    },
-    {
       "verse": "25:55",
+      "paraIndex": 69,
+      "uncertain": true
+    },
+    {
+      "verse": "25:56",
       "paraIndex": 69,
       "uncertain": true
     },
@@ -16951,11 +17051,6 @@
       "editorial": true
     },
     {
-      "verse": "25:56",
-      "paraIndex": 69,
-      "uncertain": true
-    },
-    {
       "verse": "25:61",
       "paraIndex": 70,
       "uncertain": true
@@ -16978,12 +17073,17 @@
     {
       "verse": "25:65",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "25:66",
       "paraIndex": 71,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "25:67",
+      "paraIndex": 71,
+      "uncertain": true
     },
     {
       "verse": "25:68",
@@ -16997,11 +17097,6 @@
     },
     {
       "verse": "25:70",
-      "paraIndex": 71,
-      "uncertain": true
-    },
-    {
-      "verse": "25:67",
       "paraIndex": 71,
       "uncertain": true
     },
@@ -17046,11 +17141,6 @@
       "editorial": true
     },
     {
-      "verse": "25:67",
-      "paraIndex": 74,
-      "uncertain": true
-    },
-    {
       "verse": "25:68",
       "paraIndex": 74,
       "editorial": true
@@ -17078,12 +17168,12 @@
       "uncertain": true
     },
     {
-      "verse": "26:7",
+      "verse": "26:6",
       "paraIndex": 2,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "26:6",
+      "verse": "26:7",
       "paraIndex": 2,
       "uncertain": true
     },
@@ -17113,17 +17203,17 @@
       "uncertain": true
     },
     {
+      "verse": "26:15",
+      "paraIndex": 6,
+      "uncertain": true
+    },
+    {
       "verse": "26:16",
       "paraIndex": 6,
       "uncertain": true
     },
     {
       "verse": "26:17",
-      "paraIndex": 6,
-      "uncertain": true
-    },
-    {
-      "verse": "26:15",
       "paraIndex": 6,
       "uncertain": true
     },
@@ -17153,6 +17243,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:22",
+      "paraIndex": 8,
+      "editorial": true
+    },
+    {
       "verse": "26:23",
       "paraIndex": 9,
       "uncertain": true
@@ -17168,6 +17263,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:27",
+      "paraIndex": 11,
+      "uncertain": true
+    },
+    {
       "verse": "26:28",
       "paraIndex": 11,
       "uncertain": true
@@ -17178,17 +17278,17 @@
       "uncertain": true
     },
     {
-      "verse": "26:27",
-      "paraIndex": 11,
-      "uncertain": true
-    },
-    {
       "verse": "26:30",
       "paraIndex": 12,
       "uncertain": true
     },
     {
       "verse": "26:31",
+      "paraIndex": 12,
+      "uncertain": true
+    },
+    {
+      "verse": "26:32",
       "paraIndex": 12,
       "uncertain": true
     },
@@ -17208,11 +17308,6 @@
       "uncertain": true
     },
     {
-      "verse": "26:32",
-      "paraIndex": 12,
-      "uncertain": true
-    },
-    {
       "verse": "26:36",
       "paraIndex": 13,
       "uncertain": true
@@ -17225,7 +17320,7 @@
     {
       "verse": "26:38",
       "paraIndex": 13,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:39",
@@ -17260,7 +17355,7 @@
     {
       "verse": "26:46",
       "paraIndex": 16,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:47",
@@ -17360,7 +17455,12 @@
     {
       "verse": "26:72",
       "paraIndex": 30,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "26:73",
+      "paraIndex": 30,
+      "uncertain": true
     },
     {
       "verse": "26:74",
@@ -17370,15 +17470,10 @@
     {
       "verse": "26:75",
       "paraIndex": 30,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:76",
-      "paraIndex": 30,
-      "editorial": true
-    },
-    {
-      "verse": "26:73",
       "paraIndex": 30,
       "uncertain": true
     },
@@ -17448,6 +17543,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:89",
+      "paraIndex": 33,
+      "uncertain": true
+    },
+    {
       "verse": "33:33",
       "paraIndex": 33,
       "editorial": true
@@ -17488,11 +17588,6 @@
       "editorial": true
     },
     {
-      "verse": "26:89",
-      "paraIndex": 33,
-      "uncertain": true
-    },
-    {
       "verse": "26:90",
       "paraIndex": 34,
       "uncertain": true
@@ -17505,7 +17600,7 @@
     {
       "verse": "26:92",
       "paraIndex": 34,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:93",
@@ -17548,6 +17643,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:103",
+      "paraIndex": 37,
+      "uncertain": true
+    },
+    {
       "verse": "26:105",
       "paraIndex": 37,
       "uncertain": true
@@ -17555,15 +17655,10 @@
     {
       "verse": "26:106",
       "paraIndex": 37,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:107",
-      "paraIndex": 37,
-      "editorial": true
-    },
-    {
-      "verse": "26:103",
       "paraIndex": 37,
       "uncertain": true
     },
@@ -17583,6 +17678,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:113",
+      "paraIndex": 38,
+      "uncertain": true
+    },
+    {
       "verse": "26:114",
       "paraIndex": 38,
       "uncertain": true
@@ -17594,11 +17694,6 @@
     },
     {
       "verse": "26:116",
-      "paraIndex": 38,
-      "uncertain": true
-    },
-    {
-      "verse": "26:113",
       "paraIndex": 38,
       "uncertain": true
     },
@@ -17638,6 +17733,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:124",
+      "paraIndex": 40,
+      "uncertain": true
+    },
+    {
       "verse": "26:125",
       "paraIndex": 40,
       "uncertain": true
@@ -17659,11 +17759,6 @@
     },
     {
       "verse": "26:132",
-      "paraIndex": 40,
-      "uncertain": true
-    },
-    {
-      "verse": "26:124",
       "paraIndex": 40,
       "uncertain": true
     },
@@ -17713,6 +17808,11 @@
       "editorial": true
     },
     {
+      "verse": "26:142",
+      "paraIndex": 42,
+      "editorial": true
+    },
+    {
       "verse": "26:143",
       "paraIndex": 42,
       "editorial": true
@@ -17753,22 +17853,17 @@
       "uncertain": true
     },
     {
+      "verse": "26:154",
+      "paraIndex": 42,
+      "uncertain": true
+    },
+    {
       "verse": "26:155",
       "paraIndex": 42,
       "uncertain": true
     },
     {
       "verse": "26:156",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "26:142",
-      "paraIndex": 42,
-      "editorial": true
-    },
-    {
-      "verse": "26:154",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -17888,17 +17983,17 @@
       "uncertain": true
     },
     {
-      "verse": "26:188",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
       "verse": "26:186",
       "paraIndex": 47,
       "uncertain": true
     },
     {
       "verse": "26:187",
+      "paraIndex": 47,
+      "uncertain": true
+    },
+    {
+      "verse": "26:188",
       "paraIndex": 47,
       "uncertain": true
     },
@@ -17910,12 +18005,12 @@
     {
       "verse": "26:190",
       "paraIndex": 48,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:191",
       "paraIndex": 48,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:192",
@@ -17925,7 +18020,7 @@
     {
       "verse": "26:193",
       "paraIndex": 48,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:194",
@@ -17938,11 +18033,6 @@
       "uncertain": true
     },
     {
-      "verse": "26:198",
-      "paraIndex": 48,
-      "uncertain": true
-    },
-    {
       "verse": "26:196",
       "paraIndex": 48,
       "uncertain": true
@@ -17950,6 +18040,16 @@
     {
       "verse": "26:197",
       "paraIndex": 48,
+      "uncertain": true
+    },
+    {
+      "verse": "26:198",
+      "paraIndex": 48,
+      "uncertain": true
+    },
+    {
+      "verse": "26:199",
+      "paraIndex": 49,
       "uncertain": true
     },
     {
@@ -17965,12 +18065,12 @@
     {
       "verse": "26:202",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:203",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "26:205",
@@ -17994,11 +18094,6 @@
     },
     {
       "verse": "26:209",
-      "paraIndex": 49,
-      "uncertain": true
-    },
-    {
-      "verse": "26:199",
       "paraIndex": 49,
       "uncertain": true
     },
@@ -18038,6 +18133,11 @@
       "uncertain": true
     },
     {
+      "verse": "26:218",
+      "paraIndex": 52,
+      "uncertain": true
+    },
+    {
       "verse": "26:220",
       "paraIndex": 52,
       "uncertain": true
@@ -18046,11 +18146,6 @@
       "verse": "6:74",
       "paraIndex": 52,
       "editorial": true
-    },
-    {
-      "verse": "26:218",
-      "paraIndex": 52,
-      "uncertain": true
     },
     {
       "verse": "26:221",
@@ -18108,6 +18203,11 @@
       "editorial": true
     },
     {
+      "verse": "20:18",
+      "paraIndex": 64,
+      "editorial": true
+    },
+    {
       "verse": "27:10",
       "paraIndex": 64,
       "uncertain": true
@@ -18143,11 +18243,6 @@
       "editorial": true
     },
     {
-      "verse": "20:18",
-      "paraIndex": 64,
-      "editorial": true
-    },
-    {
       "verse": "27:11",
       "paraIndex": 66,
       "uncertain": true
@@ -18158,17 +18253,17 @@
       "uncertain": true
     },
     {
+      "verse": "27:13",
+      "paraIndex": 67,
+      "uncertain": true
+    },
+    {
       "verse": "27:14",
       "paraIndex": 67,
       "uncertain": true
     },
     {
       "verse": "27:15",
-      "paraIndex": 67,
-      "uncertain": true
-    },
-    {
-      "verse": "27:13",
       "paraIndex": 67,
       "uncertain": true
     },
@@ -18225,7 +18320,7 @@
     {
       "verse": "27:26",
       "paraIndex": 70,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "27:27",
@@ -18385,18 +18480,13 @@
       "uncertain": true
     },
     {
-      "verse": "27:59",
-      "paraIndex": 0,
-      "uncertain": true
-    },
-    {
       "verse": "27:58",
       "paraIndex": 0,
       "uncertain": true
     },
     {
-      "verse": "27:61",
-      "paraIndex": 3,
+      "verse": "27:59",
+      "paraIndex": 0,
       "uncertain": true
     },
     {
@@ -18405,9 +18495,19 @@
       "uncertain": true
     },
     {
+      "verse": "27:61",
+      "paraIndex": 3,
+      "uncertain": true
+    },
+    {
       "verse": "27:62",
       "paraIndex": 4,
       "uncertain": true
+    },
+    {
+      "verse": "27:62",
+      "paraIndex": 5,
+      "editorial": true
     },
     {
       "verse": "27:63",
@@ -18570,11 +18670,6 @@
       "editorial": true
     },
     {
-      "verse": "27:92",
-      "paraIndex": 28,
-      "uncertain": true
-    },
-    {
       "verse": "27:93",
       "paraIndex": 28,
       "uncertain": true
@@ -18630,14 +18725,14 @@
       "uncertain": true
     },
     {
-      "verse": "28:7",
-      "paraIndex": 40,
-      "editorial": true
-    },
-    {
       "verse": "28:11",
       "paraIndex": 40,
       "uncertain": true
+    },
+    {
+      "verse": "28:7",
+      "paraIndex": 40,
+      "editorial": true
     },
     {
       "verse": "28:12",
@@ -18900,22 +18995,12 @@
       "uncertain": true
     },
     {
-      "verse": "28:62",
-      "paraIndex": 74,
-      "uncertain": true
-    },
-    {
       "verse": "28:63",
       "paraIndex": 74,
       "uncertain": true
     },
     {
       "verse": "28:64",
-      "paraIndex": 74,
-      "uncertain": true
-    },
-    {
-      "verse": "28:65",
       "paraIndex": 74,
       "uncertain": true
     },
@@ -18940,14 +19025,9 @@
       "editorial": true
     },
     {
-      "verse": "28:70",
-      "paraIndex": 78,
-      "uncertain": true
-    },
-    {
       "verse": "28:71",
       "paraIndex": 79,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "28:72",
@@ -18957,11 +19037,6 @@
     {
       "verse": "28:73",
       "paraIndex": 80,
-      "uncertain": true
-    },
-    {
-      "verse": "28:74",
-      "paraIndex": 81,
       "uncertain": true
     },
     {
@@ -19000,9 +19075,24 @@
       "uncertain": true
     },
     {
-      "verse": "28:82",
+      "verse": "28:81",
       "paraIndex": 88,
       "editorial": true
+    },
+    {
+      "verse": "28:82",
+      "paraIndex": 88,
+      "uncertain": true
+    },
+    {
+      "verse": "28:83",
+      "paraIndex": 88,
+      "uncertain": true
+    },
+    {
+      "verse": "28:84",
+      "paraIndex": 88,
+      "uncertain": true
     },
     {
       "verse": "28:85",
@@ -19016,16 +19106,6 @@
     },
     {
       "verse": "28:87",
-      "paraIndex": 88,
-      "uncertain": true
-    },
-    {
-      "verse": "28:83",
-      "paraIndex": 88,
-      "uncertain": true
-    },
-    {
-      "verse": "28:84",
       "paraIndex": 88,
       "uncertain": true
     },
@@ -19132,6 +19212,11 @@
       "uncertain": true
     },
     {
+      "verse": "29:21",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
       "verse": "29:22",
       "paraIndex": 13,
       "uncertain": true
@@ -19152,11 +19237,6 @@
       "uncertain": true
     },
     {
-      "verse": "29:21",
-      "paraIndex": 13,
-      "uncertain": true
-    },
-    {
       "verse": "29:26",
       "paraIndex": 14,
       "uncertain": true
@@ -19169,7 +19249,7 @@
     {
       "verse": "29:28",
       "paraIndex": 17,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "29:29",
@@ -19197,13 +19277,18 @@
       "uncertain": true
     },
     {
+      "verse": "29:34",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
       "verse": "29:35",
       "paraIndex": 19,
       "uncertain": true
     },
     {
-      "verse": "29:34",
-      "paraIndex": 19,
+      "verse": "29:36",
+      "paraIndex": 20,
       "uncertain": true
     },
     {
@@ -19223,11 +19308,6 @@
     },
     {
       "verse": "29:40",
-      "paraIndex": 20,
-      "uncertain": true
-    },
-    {
-      "verse": "29:36",
       "paraIndex": 20,
       "uncertain": true
     },
@@ -19407,11 +19487,6 @@
       "uncertain": true
     },
     {
-      "verse": "30:4",
-      "paraIndex": 60,
-      "uncertain": true
-    },
-    {
       "verse": "30:5",
       "paraIndex": 60,
       "uncertain": true
@@ -19467,11 +19542,6 @@
       "uncertain": true
     },
     {
-      "verse": "83:14",
-      "paraIndex": 66,
-      "editorial": true
-    },
-    {
       "verse": "30:15",
       "paraIndex": 66,
       "uncertain": true
@@ -19480,6 +19550,11 @@
       "verse": "30:16",
       "paraIndex": 66,
       "uncertain": true
+    },
+    {
+      "verse": "83:14",
+      "paraIndex": 66,
+      "editorial": true
     },
     {
       "verse": "30:18",
@@ -19649,7 +19724,7 @@
     {
       "verse": "30:50",
       "paraIndex": 76,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "30:51",
@@ -19672,6 +19747,11 @@
       "uncertain": true
     },
     {
+      "verse": "30:55",
+      "paraIndex": 79,
+      "uncertain": true
+    },
+    {
       "verse": "30:56",
       "paraIndex": 79,
       "uncertain": true
@@ -19683,11 +19763,6 @@
     },
     {
       "verse": "30:58",
-      "paraIndex": 79,
-      "uncertain": true
-    },
-    {
-      "verse": "30:55",
       "paraIndex": 79,
       "uncertain": true
     },
@@ -19816,7 +19891,7 @@
     {
       "verse": "31:23",
       "paraIndex": 1,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "31:24",
@@ -19991,7 +20066,7 @@
     {
       "verse": "32:20",
       "paraIndex": 36,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "32:21",
@@ -20124,9 +20199,14 @@
       "uncertain": true
     },
     {
-      "verse": "33:12",
+      "verse": "33:11",
       "paraIndex": 58,
       "uncertain": true
+    },
+    {
+      "verse": "33:12",
+      "paraIndex": 58,
+      "editorial": true
     },
     {
       "verse": "33:13",
@@ -20140,11 +20220,6 @@
     },
     {
       "verse": "8:49",
-      "paraIndex": 58,
-      "uncertain": true
-    },
-    {
-      "verse": "33:11",
       "paraIndex": 58,
       "uncertain": true
     },
@@ -20211,7 +20286,7 @@
     {
       "verse": "33:27",
       "paraIndex": 66,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "33:28",
@@ -20288,15 +20363,15 @@
     {
       "verse": "33:38",
       "paraIndex": 31,
-      "uncertain": true
+      "editorial": true
     },
     {
-      "verse": "33:40",
+      "verse": "33:39",
       "paraIndex": 31,
       "uncertain": true
     },
     {
-      "verse": "33:39",
+      "verse": "33:40",
       "paraIndex": 31,
       "uncertain": true
     },
@@ -20321,12 +20396,12 @@
       "uncertain": true
     },
     {
-      "verse": "33:46",
+      "verse": "33:45",
       "paraIndex": 38,
       "uncertain": true
     },
     {
-      "verse": "33:45",
+      "verse": "33:46",
       "paraIndex": 38,
       "uncertain": true
     },
@@ -20366,6 +20441,11 @@
       "editorial": true
     },
     {
+      "verse": "33:53",
+      "paraIndex": 47,
+      "editorial": true
+    },
+    {
       "verse": "33:54",
       "paraIndex": 47,
       "uncertain": true
@@ -20378,7 +20458,7 @@
     {
       "verse": "33:56",
       "paraIndex": 47,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "33:57",
@@ -20423,15 +20503,20 @@
     {
       "verse": "33:65",
       "paraIndex": 53,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "33:66",
       "paraIndex": 53,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "33:67",
+      "paraIndex": 53,
+      "uncertain": true
+    },
+    {
+      "verse": "33:68",
       "paraIndex": 53,
       "uncertain": true
     },
@@ -20451,11 +20536,6 @@
       "uncertain": true
     },
     {
-      "verse": "33:68",
-      "paraIndex": 53,
-      "uncertain": true
-    },
-    {
       "verse": "33:72",
       "paraIndex": 54,
       "uncertain": true
@@ -20463,7 +20543,7 @@
     {
       "verse": "33:73",
       "paraIndex": 55,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "34:1",
@@ -20511,17 +20591,22 @@
       "uncertain": true
     },
     {
-      "verse": "34:6",
-      "paraIndex": 63,
-      "uncertain": true
-    },
-    {
       "verse": "34:5",
       "paraIndex": 63,
       "uncertain": true
     },
     {
+      "verse": "34:6",
+      "paraIndex": 63,
+      "uncertain": true
+    },
+    {
       "verse": "34:10",
+      "paraIndex": 64,
+      "uncertain": true
+    },
+    {
+      "verse": "34:11",
       "paraIndex": 64,
       "uncertain": true
     },
@@ -20536,12 +20621,12 @@
       "uncertain": true
     },
     {
-      "verse": "34:7",
+      "verse": "34:6",
       "paraIndex": 64,
-      "uncertain": true
+      "editorial": true
     },
     {
-      "verse": "34:9",
+      "verse": "34:7",
       "paraIndex": 64,
       "uncertain": true
     },
@@ -20551,7 +20636,7 @@
       "uncertain": true
     },
     {
-      "verse": "34:11",
+      "verse": "34:9",
       "paraIndex": 64,
       "uncertain": true
     },
@@ -20559,6 +20644,11 @@
       "verse": "34:14",
       "paraIndex": 65,
       "uncertain": true
+    },
+    {
+      "verse": "34:14",
+      "paraIndex": 66,
+      "editorial": true
     },
     {
       "verse": "34:15",
@@ -20569,6 +20659,11 @@
       "verse": "34:16",
       "paraIndex": 67,
       "uncertain": true
+    },
+    {
+      "verse": "34:16",
+      "paraIndex": 68,
+      "editorial": true
     },
     {
       "verse": "34:17",
@@ -20586,6 +20681,11 @@
       "uncertain": true
     },
     {
+      "verse": "34:20",
+      "paraIndex": 70,
+      "uncertain": true
+    },
+    {
       "verse": "34:21",
       "paraIndex": 70,
       "uncertain": true
@@ -20597,11 +20697,6 @@
     },
     {
       "verse": "34:23",
-      "paraIndex": 70,
-      "editorial": true
-    },
-    {
-      "verse": "34:20",
       "paraIndex": 70,
       "uncertain": true
     },
@@ -20696,6 +20791,11 @@
       "uncertain": true
     },
     {
+      "verse": "34:42",
+      "paraIndex": 73,
+      "uncertain": true
+    },
+    {
       "verse": "34:43",
       "paraIndex": 73,
       "uncertain": true
@@ -20716,22 +20816,17 @@
       "uncertain": true
     },
     {
+      "verse": "34:47",
+      "paraIndex": 73,
+      "uncertain": true
+    },
+    {
       "verse": "34:48",
       "paraIndex": 73,
       "uncertain": true
     },
     {
       "verse": "34:49",
-      "paraIndex": 73,
-      "uncertain": true
-    },
-    {
-      "verse": "34:42",
-      "paraIndex": 73,
-      "uncertain": true
-    },
-    {
-      "verse": "34:47",
       "paraIndex": 73,
       "uncertain": true
     },
@@ -20776,9 +20871,14 @@
       "uncertain": true
     },
     {
+      "verse": "35:4",
+      "paraIndex": 78,
+      "uncertain": true
+    },
+    {
       "verse": "35:5",
       "paraIndex": 78,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "35:6",
@@ -20787,11 +20887,6 @@
     },
     {
       "verse": "35:7",
-      "paraIndex": 78,
-      "uncertain": true
-    },
-    {
-      "verse": "35:4",
       "paraIndex": 78,
       "uncertain": true
     },
@@ -20913,6 +21008,11 @@
       "uncertain": true
     },
     {
+      "verse": "35:28",
+      "paraIndex": 9,
+      "editorial": true
+    },
+    {
       "verse": "35:29",
       "paraIndex": 10,
       "uncertain": true
@@ -20960,7 +21060,7 @@
     {
       "verse": "35:38",
       "paraIndex": 16,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "35:39",
@@ -20985,11 +21085,6 @@
     {
       "verse": "35:43",
       "paraIndex": 20,
-      "uncertain": true
-    },
-    {
-      "verse": "35:43",
-      "paraIndex": 23,
       "uncertain": true
     },
     {
@@ -21068,11 +21163,6 @@
       "uncertain": true
     },
     {
-      "verse": "36:14",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
       "verse": "36:15",
       "paraIndex": 44,
       "uncertain": true
@@ -21128,12 +21218,22 @@
       "uncertain": true
     },
     {
+      "verse": "36:26",
+      "paraIndex": 46,
+      "uncertain": true
+    },
+    {
       "verse": "36:27",
       "paraIndex": 46,
       "uncertain": true
     },
     {
       "verse": "36:28",
+      "paraIndex": 46,
+      "uncertain": true
+    },
+    {
+      "verse": "36:29",
       "paraIndex": 46,
       "uncertain": true
     },
@@ -21164,16 +21264,6 @@
     },
     {
       "verse": "36:35",
-      "paraIndex": 46,
-      "uncertain": true
-    },
-    {
-      "verse": "36:26",
-      "paraIndex": 46,
-      "uncertain": true
-    },
-    {
-      "verse": "36:29",
       "paraIndex": 46,
       "uncertain": true
     },
@@ -21218,17 +21308,17 @@
       "uncertain": true
     },
     {
+      "verse": "36:45",
+      "paraIndex": 50,
+      "uncertain": true
+    },
+    {
       "verse": "36:46",
       "paraIndex": 50,
       "uncertain": true
     },
     {
       "verse": "36:47",
-      "paraIndex": 50,
-      "uncertain": true
-    },
-    {
-      "verse": "36:45",
       "paraIndex": 50,
       "uncertain": true
     },
@@ -21290,7 +21380,7 @@
     {
       "verse": "36:59",
       "paraIndex": 54,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "36:60",
@@ -21378,12 +21468,12 @@
       "editorial": true
     },
     {
-      "verse": "36:73",
+      "verse": "36:72",
       "paraIndex": 69,
       "uncertain": true
     },
     {
-      "verse": "36:72",
+      "verse": "36:73",
       "paraIndex": 69,
       "uncertain": true
     },
@@ -21400,7 +21490,7 @@
     {
       "verse": "36:76",
       "paraIndex": 72,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "36:77",
@@ -21425,7 +21515,7 @@
     {
       "verse": "36:80",
       "paraIndex": 79,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "36:81",
@@ -21440,7 +21530,7 @@
     {
       "verse": "36:83",
       "paraIndex": 80,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:1",
@@ -21455,12 +21545,12 @@
     {
       "verse": "37:4",
       "paraIndex": 84,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:5",
       "paraIndex": 84,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "55:17",
@@ -21543,12 +21633,12 @@
       "uncertain": true
     },
     {
-      "verse": "37:28",
+      "verse": "37:27",
       "paraIndex": 97,
       "uncertain": true
     },
     {
-      "verse": "37:27",
+      "verse": "37:28",
       "paraIndex": 97,
       "uncertain": true
     },
@@ -21585,22 +21675,22 @@
     {
       "verse": "37:37",
       "paraIndex": 104,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:38",
       "paraIndex": 104,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:39",
       "paraIndex": 104,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:40",
       "paraIndex": 104,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:43",
@@ -21625,7 +21715,7 @@
     {
       "verse": "37:51",
       "paraIndex": 107,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:52",
@@ -21678,6 +21768,11 @@
       "uncertain": true
     },
     {
+      "verse": "37:62",
+      "paraIndex": 109,
+      "uncertain": true
+    },
+    {
       "verse": "37:63",
       "paraIndex": 109,
       "uncertain": true
@@ -21689,11 +21784,6 @@
     },
     {
       "verse": "37:65",
-      "paraIndex": 109,
-      "uncertain": true
-    },
-    {
-      "verse": "37:62",
       "paraIndex": 109,
       "uncertain": true
     },
@@ -21745,7 +21835,7 @@
     {
       "verse": "37:76",
       "paraIndex": 111,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:77",
@@ -21870,7 +21960,7 @@
     {
       "verse": "37:104",
       "paraIndex": 115,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:105",
@@ -22010,17 +22100,22 @@
     {
       "verse": "37:137",
       "paraIndex": 118,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "37:138",
+      "paraIndex": 118,
+      "uncertain": true
     },
     {
       "verse": "37:139",
       "paraIndex": 118,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:140",
       "paraIndex": 118,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:141",
@@ -22041,11 +22136,6 @@
       "verse": "37:79",
       "paraIndex": 118,
       "editorial": true
-    },
-    {
-      "verse": "37:138",
-      "paraIndex": 118,
-      "uncertain": true
     }
   ],
   "43": [
@@ -22170,12 +22260,12 @@
       "uncertain": true
     },
     {
-      "verse": "37:172",
+      "verse": "37:171",
       "paraIndex": 8,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "37:171",
+      "verse": "37:172",
       "paraIndex": 8,
       "uncertain": true
     },
@@ -22187,7 +22277,7 @@
     {
       "verse": "37:176",
       "paraIndex": 9,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "37:177",
@@ -22220,6 +22310,16 @@
       "uncertain": true
     },
     {
+      "verse": "38:1",
+      "paraIndex": 14,
+      "uncertain": true
+    },
+    {
+      "verse": "38:2",
+      "paraIndex": 14,
+      "uncertain": true
+    },
+    {
       "verse": "38:3",
       "paraIndex": 14,
       "uncertain": true
@@ -22240,22 +22340,17 @@
       "uncertain": true
     },
     {
-      "verse": "38:1",
-      "paraIndex": 14,
-      "uncertain": true
-    },
-    {
-      "verse": "38:2",
-      "paraIndex": 14,
-      "uncertain": true
-    },
-    {
       "verse": "38:7",
       "paraIndex": 15,
       "uncertain": true
     },
     {
       "verse": "38:10",
+      "paraIndex": 20,
+      "uncertain": true
+    },
+    {
+      "verse": "38:11",
       "paraIndex": 20,
       "uncertain": true
     },
@@ -22270,12 +22365,12 @@
       "uncertain": true
     },
     {
-      "verse": "38:11",
-      "paraIndex": 20,
+      "verse": "38:12",
+      "paraIndex": 21,
       "uncertain": true
     },
     {
-      "verse": "38:12",
+      "verse": "38:13",
       "paraIndex": 21,
       "uncertain": true
     },
@@ -22290,17 +22385,12 @@
       "uncertain": true
     },
     {
-      "verse": "38:17",
-      "paraIndex": 21,
-      "uncertain": true
-    },
-    {
-      "verse": "38:13",
-      "paraIndex": 21,
-      "uncertain": true
-    },
-    {
       "verse": "38:16",
+      "paraIndex": 21,
+      "uncertain": true
+    },
+    {
+      "verse": "38:17",
       "paraIndex": 21,
       "uncertain": true
     },
@@ -22310,12 +22400,12 @@
       "uncertain": true
     },
     {
-      "verse": "38:22",
+      "verse": "38:21",
       "paraIndex": 28,
       "uncertain": true
     },
     {
-      "verse": "38:21",
+      "verse": "38:22",
       "paraIndex": 28,
       "uncertain": true
     },
@@ -22407,7 +22497,7 @@
     {
       "verse": "38:40",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "38:41",
@@ -22462,7 +22552,7 @@
     {
       "verse": "38:54",
       "paraIndex": 53,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "38:55",
@@ -22500,22 +22590,17 @@
       "uncertain": true
     },
     {
-      "verse": "38:64",
-      "paraIndex": 56,
-      "uncertain": true
-    },
-    {
       "verse": "38:63",
       "paraIndex": 56,
       "uncertain": true
     },
     {
-      "verse": "38:65",
-      "paraIndex": 57,
+      "verse": "38:64",
+      "paraIndex": 56,
       "uncertain": true
     },
     {
-      "verse": "38:69",
+      "verse": "38:65",
       "paraIndex": 57,
       "uncertain": true
     },
@@ -22535,7 +22620,17 @@
       "uncertain": true
     },
     {
+      "verse": "38:69",
+      "paraIndex": 57,
+      "uncertain": true
+    },
+    {
       "verse": "38:70",
+      "paraIndex": 58,
+      "uncertain": true
+    },
+    {
+      "verse": "38:71",
       "paraIndex": 58,
       "uncertain": true
     },
@@ -22565,11 +22660,6 @@
       "uncertain": true
     },
     {
-      "verse": "38:71",
-      "paraIndex": 58,
-      "uncertain": true
-    },
-    {
       "verse": "15:32",
       "paraIndex": 59,
       "editorial": true
@@ -22580,32 +22670,17 @@
       "editorial": true
     },
     {
+      "verse": "38:77",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
       "verse": "38:78",
       "paraIndex": 61,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "38:79",
-      "paraIndex": 61,
-      "editorial": true
-    },
-    {
-      "verse": "38:83",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "38:84",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "38:85",
-      "paraIndex": 61,
-      "uncertain": true
-    },
-    {
-      "verse": "38:77",
       "paraIndex": 61,
       "uncertain": true
     },
@@ -22621,6 +22696,21 @@
     },
     {
       "verse": "38:82",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "38:83",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "38:84",
+      "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "38:85",
       "paraIndex": 61,
       "uncertain": true
     },
@@ -22707,7 +22797,7 @@
     {
       "verse": "39:16",
       "paraIndex": 75,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "39:17",
@@ -22721,6 +22811,11 @@
     },
     {
       "verse": "39:19",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
+      "verse": "39:20",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -22740,9 +22835,9 @@
       "uncertain": true
     },
     {
-      "verse": "39:20",
-      "paraIndex": 75,
-      "uncertain": true
+      "verse": "39:23",
+      "paraIndex": 76,
+      "editorial": true
     },
     {
       "verse": "112:1",
@@ -22845,6 +22940,11 @@
       "uncertain": true
     },
     {
+      "verse": "23:101",
+      "paraIndex": 90,
+      "editorial": true
+    },
+    {
       "verse": "28:78",
       "paraIndex": 90,
       "editorial": true
@@ -22853,6 +22953,11 @@
       "verse": "3:106",
       "paraIndex": 90,
       "editorial": true
+    },
+    {
+      "verse": "39:43",
+      "paraIndex": 90,
+      "uncertain": true
     },
     {
       "verse": "39:44",
@@ -22890,16 +22995,6 @@
       "editorial": true
     },
     {
-      "verse": "23:101",
-      "paraIndex": 90,
-      "editorial": true
-    },
-    {
-      "verse": "39:43",
-      "paraIndex": 90,
-      "uncertain": true
-    },
-    {
       "verse": "39:50",
       "paraIndex": 91,
       "uncertain": true
@@ -22930,6 +23025,11 @@
       "uncertain": true
     },
     {
+      "verse": "39:55",
+      "paraIndex": 95,
+      "uncertain": true
+    },
+    {
       "verse": "39:56",
       "paraIndex": 95,
       "uncertain": true
@@ -22948,11 +23048,6 @@
       "verse": "99:8",
       "paraIndex": 95,
       "editorial": true
-    },
-    {
-      "verse": "39:55",
-      "paraIndex": 95,
-      "uncertain": true
     },
     {
       "verse": "39:56",
@@ -22990,9 +23085,14 @@
       "uncertain": true
     },
     {
+      "verse": "39:63",
+      "paraIndex": 99,
+      "uncertain": true
+    },
+    {
       "verse": "39:64",
       "paraIndex": 99,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "39:65",
@@ -23006,11 +23106,6 @@
     },
     {
       "verse": "39:67",
-      "paraIndex": 99,
-      "uncertain": true
-    },
-    {
-      "verse": "39:63",
       "paraIndex": 99,
       "uncertain": true
     },
@@ -23077,11 +23172,6 @@
   ],
   "44": [
     {
-      "verse": "41:16",
-      "paraIndex": 2,
-      "uncertain": true
-    },
-    {
       "verse": "40:3",
       "paraIndex": 6,
       "uncertain": true
@@ -23110,11 +23200,6 @@
       "verse": "21:69",
       "paraIndex": 8,
       "editorial": true
-    },
-    {
-      "verse": "40:7",
-      "paraIndex": 9,
-      "uncertain": true
     },
     {
       "verse": "9:126",
@@ -23297,12 +23382,12 @@
       "uncertain": true
     },
     {
-      "verse": "40:37",
+      "verse": "40:36",
       "paraIndex": 39,
       "uncertain": true
     },
     {
-      "verse": "40:36",
+      "verse": "40:37",
       "paraIndex": 39,
       "uncertain": true
     },
@@ -23313,6 +23398,11 @@
     },
     {
       "verse": "40:39",
+      "paraIndex": 40,
+      "uncertain": true
+    },
+    {
+      "verse": "40:40",
       "paraIndex": 40,
       "uncertain": true
     },
@@ -23332,13 +23422,13 @@
       "uncertain": true
     },
     {
-      "verse": "40:40",
-      "paraIndex": 40,
+      "verse": "40:44",
+      "paraIndex": 41,
       "uncertain": true
     },
     {
-      "verse": "40:44",
-      "paraIndex": 41,
+      "verse": "40:45",
+      "paraIndex": 43,
       "uncertain": true
     },
     {
@@ -23352,13 +23442,13 @@
       "uncertain": true
     },
     {
-      "verse": "40:45",
-      "paraIndex": 43,
+      "verse": "40:48",
+      "paraIndex": 44,
       "uncertain": true
     },
     {
-      "verse": "40:48",
-      "paraIndex": 44,
+      "verse": "40:49",
+      "paraIndex": 45,
       "uncertain": true
     },
     {
@@ -23377,11 +23467,6 @@
       "uncertain": true
     },
     {
-      "verse": "40:49",
-      "paraIndex": 45,
-      "uncertain": true
-    },
-    {
       "verse": "40:53",
       "paraIndex": 46,
       "uncertain": true
@@ -23394,11 +23479,6 @@
     {
       "verse": "40:55",
       "paraIndex": 47,
-      "uncertain": true
-    },
-    {
-      "verse": "40:69",
-      "paraIndex": 48,
       "uncertain": true
     },
     {
@@ -23459,7 +23539,7 @@
     {
       "verse": "40:66",
       "paraIndex": 57,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "95:4",
@@ -23497,12 +23577,12 @@
       "uncertain": true
     },
     {
-      "verse": "40:74",
+      "verse": "40:73",
       "paraIndex": 60,
       "uncertain": true
     },
     {
-      "verse": "40:73",
+      "verse": "40:74",
       "paraIndex": 60,
       "uncertain": true
     },
@@ -23567,11 +23647,6 @@
       "editorial": true
     },
     {
-      "verse": "41:13",
-      "paraIndex": 70,
-      "editorial": true
-    },
-    {
       "verse": "41:2",
       "paraIndex": 72,
       "uncertain": true
@@ -23607,6 +23682,11 @@
       "uncertain": true
     },
     {
+      "verse": "41:6",
+      "paraIndex": 73,
+      "uncertain": true
+    },
+    {
       "verse": "41:7",
       "paraIndex": 73,
       "uncertain": true
@@ -23622,17 +23702,12 @@
       "uncertain": true
     },
     {
-      "verse": "41:6",
-      "paraIndex": 73,
+      "verse": "41:13",
+      "paraIndex": 75,
       "uncertain": true
     },
     {
       "verse": "41:14",
-      "paraIndex": 75,
-      "editorial": true
-    },
-    {
-      "verse": "41:13",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -23856,11 +23931,16 @@
     {
       "verse": "41:53",
       "paraIndex": 6,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "41:54",
       "paraIndex": 7,
+      "uncertain": true
+    },
+    {
+      "verse": "42:3",
+      "paraIndex": 11,
       "uncertain": true
     },
     {
@@ -23870,8 +23950,13 @@
     },
     {
       "verse": "42:3",
-      "paraIndex": 11,
-      "uncertain": true
+      "paraIndex": 12,
+      "editorial": true
+    },
+    {
+      "verse": "42:5",
+      "paraIndex": 12,
+      "editorial": true
     },
     {
       "verse": "42:6",
@@ -23919,6 +24004,11 @@
       "uncertain": true
     },
     {
+      "verse": "42:13",
+      "paraIndex": 20,
+      "editorial": true
+    },
+    {
       "verse": "17:1",
       "paraIndex": 23,
       "editorial": true
@@ -23934,12 +24024,12 @@
       "editorial": true
     },
     {
-      "verse": "6:79",
+      "verse": "20:17",
       "paraIndex": 30,
       "editorial": true
     },
     {
-      "verse": "20:17",
+      "verse": "6:79",
       "paraIndex": 30,
       "editorial": true
     },
@@ -23974,6 +24064,11 @@
       "editorial": true
     },
     {
+      "verse": "42:16",
+      "paraIndex": 37,
+      "editorial": true
+    },
+    {
       "verse": "42:18",
       "paraIndex": 37,
       "uncertain": true
@@ -23987,6 +24082,11 @@
       "verse": "42:20",
       "paraIndex": 37,
       "uncertain": true
+    },
+    {
+      "verse": "42:20",
+      "paraIndex": 38,
+      "editorial": true
     },
     {
       "verse": "42:21",
@@ -24074,17 +24174,17 @@
       "uncertain": true
     },
     {
+      "verse": "42:35",
+      "paraIndex": 50,
+      "uncertain": true
+    },
+    {
       "verse": "42:36",
       "paraIndex": 50,
       "uncertain": true
     },
     {
       "verse": "42:37",
-      "paraIndex": 50,
-      "uncertain": true
-    },
-    {
-      "verse": "42:35",
       "paraIndex": 50,
       "uncertain": true
     },
@@ -24134,12 +24234,12 @@
       "uncertain": true
     },
     {
-      "verse": "42:48",
+      "verse": "42:47",
       "paraIndex": 58,
       "uncertain": true
     },
     {
-      "verse": "42:47",
+      "verse": "42:48",
       "paraIndex": 58,
       "uncertain": true
     },
@@ -24214,14 +24314,19 @@
       "uncertain": true
     },
     {
+      "verse": "43:13",
+      "paraIndex": 71,
+      "uncertain": true
+    },
+    {
       "verse": "43:14",
       "paraIndex": 71,
       "uncertain": true
     },
     {
       "verse": "43:13",
-      "paraIndex": 71,
-      "uncertain": true
+      "paraIndex": 72,
+      "editorial": true
     },
     {
       "verse": "43:13",
@@ -24234,17 +24339,17 @@
       "uncertain": true
     },
     {
+      "verse": "43:16",
+      "paraIndex": 76,
+      "uncertain": true
+    },
+    {
       "verse": "43:17",
       "paraIndex": 76,
       "uncertain": true
     },
     {
       "verse": "43:18",
-      "paraIndex": 76,
-      "uncertain": true
-    },
-    {
-      "verse": "43:16",
       "paraIndex": 76,
       "uncertain": true
     },
@@ -24281,7 +24386,7 @@
     {
       "verse": "43:24",
       "paraIndex": 79,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "43:25",
@@ -24289,7 +24394,17 @@
       "uncertain": true
     },
     {
+      "verse": "43:24",
+      "paraIndex": 80,
+      "editorial": true
+    },
+    {
       "verse": "43:28",
+      "paraIndex": 80,
+      "uncertain": true
+    },
+    {
+      "verse": "43:29",
       "paraIndex": 80,
       "uncertain": true
     },
@@ -24305,11 +24420,6 @@
     },
     {
       "verse": "43:32",
-      "paraIndex": 80,
-      "uncertain": true
-    },
-    {
-      "verse": "43:29",
       "paraIndex": 80,
       "uncertain": true
     },
@@ -24339,12 +24449,12 @@
       "uncertain": true
     },
     {
-      "verse": "43:38",
+      "verse": "43:37",
       "paraIndex": 83,
       "uncertain": true
     },
     {
-      "verse": "43:37",
+      "verse": "43:38",
       "paraIndex": 83,
       "uncertain": true
     },
@@ -24397,6 +24507,11 @@
       "verse": "43:49",
       "paraIndex": 88,
       "uncertain": true
+    },
+    {
+      "verse": "43:48",
+      "paraIndex": 89,
+      "editorial": true
     },
     {
       "verse": "43:50",
@@ -24459,6 +24574,11 @@
       "uncertain": true
     },
     {
+      "verse": "43:62",
+      "paraIndex": 94,
+      "uncertain": true
+    },
+    {
       "verse": "43:63",
       "paraIndex": 94,
       "uncertain": true
@@ -24480,8 +24600,13 @@
     },
     {
       "verse": "43:62",
-      "paraIndex": 94,
-      "uncertain": true
+      "paraIndex": 95,
+      "editorial": true
+    },
+    {
+      "verse": "43:66",
+      "paraIndex": 95,
+      "editorial": true
     },
     {
       "verse": "43:67",
@@ -24504,19 +24629,24 @@
       "uncertain": true
     },
     {
+      "verse": "43:71",
+      "paraIndex": 97,
+      "uncertain": true
+    },
+    {
       "verse": "43:72",
       "paraIndex": 97,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "43:73",
       "paraIndex": 97,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "43:74",
       "paraIndex": 97,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "43:75",
@@ -24524,12 +24654,17 @@
       "uncertain": true
     },
     {
-      "verse": "43:71",
-      "paraIndex": 97,
-      "uncertain": true
+      "verse": "43:74",
+      "paraIndex": 98,
+      "editorial": true
     },
     {
       "verse": "43:76",
+      "paraIndex": 98,
+      "uncertain": true
+    },
+    {
+      "verse": "43:77",
       "paraIndex": 98,
       "uncertain": true
     },
@@ -24561,7 +24696,12 @@
     {
       "verse": "43:83",
       "paraIndex": 98,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "43:84",
+      "paraIndex": 98,
+      "uncertain": true
     },
     {
       "verse": "43:85",
@@ -24584,16 +24724,6 @@
       "uncertain": true
     },
     {
-      "verse": "43:77",
-      "paraIndex": 98,
-      "uncertain": true
-    },
-    {
-      "verse": "43:84",
-      "paraIndex": 98,
-      "uncertain": true
-    },
-    {
       "verse": "43:89",
       "paraIndex": 99,
       "uncertain": true
@@ -24606,22 +24736,32 @@
     {
       "verse": "44:10",
       "paraIndex": 103,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:11",
       "paraIndex": 103,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:12",
       "paraIndex": 103,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "44:13",
+      "paraIndex": 103,
+      "uncertain": true
     },
     {
       "verse": "44:14",
       "paraIndex": 103,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "44:15",
+      "paraIndex": 103,
+      "uncertain": true
     },
     {
       "verse": "44:16",
@@ -24671,7 +24811,7 @@
     {
       "verse": "44:7",
       "paraIndex": 103,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:8",
@@ -24679,14 +24819,24 @@
       "uncertain": true
     },
     {
-      "verse": "44:13",
-      "paraIndex": 103,
-      "uncertain": true
+      "verse": "44:11",
+      "paraIndex": 104,
+      "editorial": true
     },
     {
-      "verse": "44:15",
-      "paraIndex": 103,
-      "uncertain": true
+      "verse": "44:12",
+      "paraIndex": 104,
+      "editorial": true
+    },
+    {
+      "verse": "44:13",
+      "paraIndex": 104,
+      "editorial": true
+    },
+    {
+      "verse": "44:14",
+      "paraIndex": 104,
+      "editorial": true
     },
     {
       "verse": "44:21",
@@ -24697,6 +24847,11 @@
       "verse": "44:22",
       "paraIndex": 104,
       "uncertain": true
+    },
+    {
+      "verse": "44:8",
+      "paraIndex": 104,
+      "editorial": true
     },
     {
       "verse": "44:23",
@@ -24743,7 +24898,7 @@
     {
       "verse": "44:33",
       "paraIndex": 2,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:35",
@@ -24771,17 +24926,17 @@
       "uncertain": true
     },
     {
+      "verse": "44:41",
+      "paraIndex": 6,
+      "uncertain": true
+    },
+    {
       "verse": "44:42",
       "paraIndex": 6,
       "uncertain": true
     },
     {
       "verse": "44:43",
-      "paraIndex": 6,
-      "uncertain": true
-    },
-    {
-      "verse": "44:41",
       "paraIndex": 6,
       "uncertain": true
     },
@@ -24798,7 +24953,7 @@
     {
       "verse": "44:46",
       "paraIndex": 7,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:47",
@@ -24808,7 +24963,7 @@
     {
       "verse": "44:48",
       "paraIndex": 7,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "44:49",
@@ -24863,7 +25018,7 @@
     {
       "verse": "73:5",
       "paraIndex": 8,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "45:3",
@@ -24926,11 +25081,6 @@
       "editorial": true
     },
     {
-      "verse": "45:14",
-      "paraIndex": 24,
-      "uncertain": true
-    },
-    {
       "verse": "45:15",
       "paraIndex": 24,
       "uncertain": true
@@ -24951,28 +25101,18 @@
       "uncertain": true
     },
     {
-      "verse": "45:20",
+      "verse": "45:19",
       "paraIndex": 28,
       "uncertain": true
     },
     {
-      "verse": "45:19",
+      "verse": "45:20",
       "paraIndex": 28,
       "uncertain": true
     },
     {
       "verse": "45:21",
       "paraIndex": 29,
-      "uncertain": true
-    },
-    {
-      "verse": "45:22",
-      "paraIndex": 30,
-      "uncertain": true
-    },
-    {
-      "verse": "45:23",
-      "paraIndex": 30,
       "uncertain": true
     },
     {
@@ -25011,17 +25151,17 @@
       "uncertain": true
     },
     {
+      "verse": "45:25",
+      "paraIndex": 42,
+      "uncertain": true
+    },
+    {
       "verse": "45:26",
       "paraIndex": 42,
       "uncertain": true
     },
     {
       "verse": "45:27",
-      "paraIndex": 42,
-      "uncertain": true
-    },
-    {
-      "verse": "45:25",
       "paraIndex": 42,
       "uncertain": true
     },
@@ -25066,12 +25206,12 @@
       "uncertain": true
     },
     {
-      "verse": "45:37",
+      "verse": "45:36",
       "paraIndex": 44,
       "uncertain": true
     },
     {
-      "verse": "45:36",
+      "verse": "45:37",
       "paraIndex": 44,
       "uncertain": true
     },
@@ -25094,6 +25234,11 @@
       "verse": "46:4",
       "paraIndex": 48,
       "uncertain": true
+    },
+    {
+      "verse": "46:4",
+      "paraIndex": 49,
+      "editorial": true
     },
     {
       "verse": "46:5",
@@ -25148,7 +25293,7 @@
     {
       "verse": "46:14",
       "paraIndex": 59,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "46:15",
@@ -25296,17 +25441,17 @@
       "uncertain": true
     },
     {
+      "verse": "47:5",
+      "paraIndex": 92,
+      "uncertain": true
+    },
+    {
       "verse": "47:6",
       "paraIndex": 92,
       "uncertain": true
     },
     {
       "verse": "47:7",
-      "paraIndex": 92,
-      "uncertain": true
-    },
-    {
-      "verse": "47:5",
       "paraIndex": 92,
       "uncertain": true
     },
@@ -25376,6 +25521,16 @@
       "uncertain": true
     },
     {
+      "verse": "47:22",
+      "paraIndex": 98,
+      "uncertain": true
+    },
+    {
+      "verse": "47:23",
+      "paraIndex": 98,
+      "uncertain": true
+    },
+    {
       "verse": "47:24",
       "paraIndex": 98,
       "uncertain": true
@@ -25383,7 +25538,7 @@
     {
       "verse": "47:25",
       "paraIndex": 98,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "47:26",
@@ -25401,16 +25556,6 @@
       "uncertain": true
     },
     {
-      "verse": "47:22",
-      "paraIndex": 98,
-      "uncertain": true
-    },
-    {
-      "verse": "47:23",
-      "paraIndex": 98,
-      "uncertain": true
-    },
-    {
       "verse": "47:30",
       "paraIndex": 99,
       "uncertain": true
@@ -25423,17 +25568,17 @@
     {
       "verse": "47:32",
       "paraIndex": 100,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "47:33",
       "paraIndex": 100,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "47:34",
       "paraIndex": 100,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "47:35",
@@ -25473,7 +25618,7 @@
     {
       "verse": "48:4",
       "paraIndex": 109,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "8:10",
@@ -25496,17 +25641,17 @@
       "editorial": true
     },
     {
-      "verse": "48:5",
-      "paraIndex": 112,
-      "uncertain": true
-    },
-    {
       "verse": "48:10",
       "paraIndex": 113,
       "uncertain": true
     },
     {
       "verse": "48:6",
+      "paraIndex": 113,
+      "uncertain": true
+    },
+    {
+      "verse": "48:7",
       "paraIndex": 113,
       "uncertain": true
     },
@@ -25521,14 +25666,14 @@
       "uncertain": true
     },
     {
-      "verse": "48:7",
-      "paraIndex": 113,
-      "uncertain": true
+      "verse": "48:10",
+      "paraIndex": 114,
+      "editorial": true
     },
     {
       "verse": "48:11",
       "paraIndex": 114,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "48:12",
@@ -25558,7 +25703,7 @@
     {
       "verse": "48:17",
       "paraIndex": 116,
-      "editorial": true
+      "uncertain": true
     }
   ],
   "47": [
@@ -25608,6 +25753,11 @@
       "uncertain": true
     },
     {
+      "verse": "48:25",
+      "paraIndex": 15,
+      "editorial": true
+    },
+    {
       "verse": "48:26",
       "paraIndex": 15,
       "uncertain": true
@@ -25625,7 +25775,7 @@
     {
       "verse": "48:27",
       "paraIndex": 18,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "48:28",
@@ -25639,17 +25789,17 @@
     },
     {
       "verse": "48:29",
+      "paraIndex": 20,
+      "editorial": true
+    },
+    {
+      "verse": "48:29",
       "paraIndex": 24,
       "editorial": true
     },
     {
       "verse": "49:1",
       "paraIndex": 32,
-      "editorial": true
-    },
-    {
-      "verse": "49:1",
-      "paraIndex": 34,
       "uncertain": true
     },
     {
@@ -25670,7 +25820,7 @@
     {
       "verse": "49:5",
       "paraIndex": 36,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "49:6",
@@ -25688,6 +25838,11 @@
       "editorial": true
     },
     {
+      "verse": "17:16",
+      "paraIndex": 41,
+      "editorial": true
+    },
+    {
       "verse": "49:7",
       "paraIndex": 42,
       "uncertain": true
@@ -25698,12 +25853,12 @@
       "uncertain": true
     },
     {
-      "verse": "49:9",
+      "verse": "49:8",
       "paraIndex": 44,
       "uncertain": true
     },
     {
-      "verse": "49:8",
+      "verse": "49:9",
       "paraIndex": 44,
       "uncertain": true
     },
@@ -25716,6 +25871,11 @@
       "verse": "49:12",
       "paraIndex": 48,
       "uncertain": true
+    },
+    {
+      "verse": "49:12",
+      "paraIndex": 49,
+      "editorial": true
     },
     {
       "verse": "49:13",
@@ -25746,6 +25906,11 @@
       "verse": "49:17",
       "paraIndex": 55,
       "uncertain": true
+    },
+    {
+      "verse": "49:15",
+      "paraIndex": 56,
+      "editorial": true
     },
     {
       "verse": "49:18",
@@ -25838,12 +26003,17 @@
       "uncertain": true
     },
     {
-      "verse": "50:7",
+      "verse": "50:11",
       "paraIndex": 71,
       "uncertain": true
     },
     {
       "verse": "50:6",
+      "paraIndex": 71,
+      "uncertain": true
+    },
+    {
+      "verse": "50:7",
       "paraIndex": 71,
       "uncertain": true
     },
@@ -25854,11 +26024,6 @@
     },
     {
       "verse": "50:9",
-      "paraIndex": 71,
-      "uncertain": true
-    },
-    {
-      "verse": "50:11",
       "paraIndex": 71,
       "uncertain": true
     },
@@ -25883,14 +26048,19 @@
       "uncertain": true
     },
     {
+      "verse": "50:16",
+      "paraIndex": 72,
+      "uncertain": true
+    },
+    {
       "verse": "56:85",
       "paraIndex": 72,
       "editorial": true
     },
     {
       "verse": "50:16",
-      "paraIndex": 72,
-      "uncertain": true
+      "paraIndex": 73,
+      "editorial": true
     },
     {
       "verse": "50:17",
@@ -25908,12 +26078,22 @@
       "uncertain": true
     },
     {
+      "verse": "50:19",
+      "paraIndex": 74,
+      "editorial": true
+    },
+    {
       "verse": "50:20",
       "paraIndex": 75,
       "uncertain": true
     },
     {
       "verse": "50:21",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
+      "verse": "50:22",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -25930,7 +26110,7 @@
     {
       "verse": "50:26",
       "paraIndex": 75,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "50:27",
@@ -25938,9 +26118,14 @@
       "uncertain": true
     },
     {
-      "verse": "50:22",
-      "paraIndex": 75,
-      "uncertain": true
+      "verse": "50:24",
+      "paraIndex": 76,
+      "editorial": true
+    },
+    {
+      "verse": "50:26",
+      "paraIndex": 76,
+      "editorial": true
     },
     {
       "verse": "50:28",
@@ -26170,7 +26355,17 @@
       "uncertain": true
     },
     {
+      "verse": "51:37",
+      "paraIndex": 2,
+      "uncertain": true
+    },
+    {
       "verse": "51:38",
+      "paraIndex": 2,
+      "uncertain": true
+    },
+    {
+      "verse": "51:40",
       "paraIndex": 2,
       "uncertain": true
     },
@@ -26210,13 +26405,13 @@
       "uncertain": true
     },
     {
-      "verse": "51:37",
-      "paraIndex": 2,
+      "verse": "51:49",
+      "paraIndex": 6,
       "uncertain": true
     },
     {
-      "verse": "51:40",
-      "paraIndex": 2,
+      "verse": "51:50",
+      "paraIndex": 6,
       "uncertain": true
     },
     {
@@ -26230,24 +26425,14 @@
       "uncertain": true
     },
     {
-      "verse": "9:118",
-      "paraIndex": 6,
-      "editorial": true
-    },
-    {
-      "verse": "51:49",
-      "paraIndex": 6,
-      "uncertain": true
-    },
-    {
-      "verse": "51:50",
-      "paraIndex": 6,
-      "uncertain": true
-    },
-    {
       "verse": "51:53",
       "paraIndex": 6,
       "uncertain": true
+    },
+    {
+      "verse": "9:118",
+      "paraIndex": 6,
+      "editorial": true
     },
     {
       "verse": "51:54",
@@ -26292,11 +26477,6 @@
     {
       "verse": "52:1",
       "paraIndex": 18,
-      "editorial": true
-    },
-    {
-      "verse": "52:4",
-      "paraIndex": 18,
       "uncertain": true
     },
     {
@@ -26306,6 +26486,11 @@
     },
     {
       "verse": "52:3",
+      "paraIndex": 18,
+      "uncertain": true
+    },
+    {
+      "verse": "52:4",
       "paraIndex": 18,
       "uncertain": true
     },
@@ -26327,7 +26512,7 @@
     {
       "verse": "52:10",
       "paraIndex": 21,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "52:12",
@@ -26335,9 +26520,14 @@
       "uncertain": true
     },
     {
+      "verse": "52:13",
+      "paraIndex": 21,
+      "uncertain": true
+    },
+    {
       "verse": "52:14",
       "paraIndex": 21,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "52:15",
@@ -26361,11 +26551,6 @@
     },
     {
       "verse": "52:9",
-      "paraIndex": 21,
-      "uncertain": true
-    },
-    {
-      "verse": "52:13",
       "paraIndex": 21,
       "uncertain": true
     },
@@ -26550,22 +26735,17 @@
       "uncertain": true
     },
     {
+      "verse": "53:2",
+      "paraIndex": 30,
+      "uncertain": true
+    },
+    {
       "verse": "53:3",
       "paraIndex": 30,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "53:4",
-      "paraIndex": 30,
-      "uncertain": true
-    },
-    {
-      "verse": "53:7",
-      "paraIndex": 30,
-      "uncertain": true
-    },
-    {
-      "verse": "53:2",
       "paraIndex": 30,
       "uncertain": true
     },
@@ -26576,6 +26756,11 @@
     },
     {
       "verse": "53:6",
+      "paraIndex": 30,
+      "uncertain": true
+    },
+    {
+      "verse": "53:7",
       "paraIndex": 30,
       "uncertain": true
     },
@@ -26635,12 +26820,12 @@
       "uncertain": true
     },
     {
-      "verse": "53:18",
+      "verse": "53:17",
       "paraIndex": 39,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "53:17",
+      "verse": "53:18",
       "paraIndex": 39,
       "uncertain": true
     },
@@ -26705,6 +26890,11 @@
       "uncertain": true
     },
     {
+      "verse": "53:30",
+      "paraIndex": 46,
+      "editorial": true
+    },
+    {
       "verse": "53:31",
       "paraIndex": 46,
       "uncertain": true
@@ -26767,7 +26957,7 @@
     {
       "verse": "53:42",
       "paraIndex": 51,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "53:43",
@@ -26785,6 +26975,11 @@
       "uncertain": true
     },
     {
+      "verse": "53:46",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
       "verse": "87:18",
       "paraIndex": 51,
       "editorial": true
@@ -26793,11 +26988,6 @@
       "verse": "87:19",
       "paraIndex": 51,
       "editorial": true
-    },
-    {
-      "verse": "53:46",
-      "paraIndex": 51,
-      "uncertain": true
     },
     {
       "verse": "53:48",
@@ -26835,6 +27025,11 @@
       "uncertain": true
     },
     {
+      "verse": "53:56",
+      "paraIndex": 54,
+      "uncertain": true
+    },
+    {
       "verse": "53:57",
       "paraIndex": 54,
       "uncertain": true
@@ -26842,7 +27037,7 @@
     {
       "verse": "53:58",
       "paraIndex": 54,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "53:59",
@@ -26853,11 +27048,6 @@
       "verse": "7:187",
       "paraIndex": 54,
       "editorial": true
-    },
-    {
-      "verse": "53:56",
-      "paraIndex": 54,
-      "uncertain": true
     },
     {
       "verse": "53:61",
@@ -26897,7 +27087,7 @@
     {
       "verse": "54:11",
       "paraIndex": 64,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "54:12",
@@ -26935,6 +27125,16 @@
       "uncertain": true
     },
     {
+      "verse": "54:21",
+      "paraIndex": 69,
+      "uncertain": true
+    },
+    {
+      "verse": "54:22",
+      "paraIndex": 69,
+      "uncertain": true
+    },
+    {
       "verse": "54:23",
       "paraIndex": 69,
       "uncertain": true
@@ -26946,16 +27146,6 @@
     },
     {
       "verse": "54:25",
-      "paraIndex": 69,
-      "uncertain": true
-    },
-    {
-      "verse": "54:21",
-      "paraIndex": 69,
-      "uncertain": true
-    },
-    {
-      "verse": "54:22",
       "paraIndex": 69,
       "uncertain": true
     },
@@ -27002,7 +27192,7 @@
     {
       "verse": "54:35",
       "paraIndex": 73,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "54:37",
@@ -27025,11 +27215,6 @@
       "uncertain": true
     },
     {
-      "verse": "54:41",
-      "paraIndex": 75,
-      "uncertain": true
-    },
-    {
       "verse": "54:43",
       "paraIndex": 75,
       "uncertain": true
@@ -27041,6 +27226,11 @@
     },
     {
       "verse": "54:45",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
+      "verse": "54:46",
       "paraIndex": 75,
       "uncertain": true
     },
@@ -27088,11 +27278,6 @@
       "verse": "54:55",
       "paraIndex": 75,
       "uncertain": true
-    },
-    {
-      "verse": "54:46",
-      "paraIndex": 75,
-      "uncertain": true
     }
   ],
   "49": [
@@ -27127,17 +27312,17 @@
       "uncertain": true
     },
     {
+      "verse": "96:1",
+      "paraIndex": 7,
+      "editorial": true
+    },
+    {
       "verse": "96:3",
       "paraIndex": 7,
       "editorial": true
     },
     {
       "verse": "96:4",
-      "paraIndex": 7,
-      "editorial": true
-    },
-    {
-      "verse": "96:1",
       "paraIndex": 7,
       "editorial": true
     },
@@ -27219,15 +27404,15 @@
     {
       "verse": "55:25",
       "paraIndex": 19,
-      "editorial": true
-    },
-    {
-      "verse": "55:27",
-      "paraIndex": 19,
       "uncertain": true
     },
     {
       "verse": "55:26",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
+      "verse": "55:27",
       "paraIndex": 19,
       "uncertain": true
     },
@@ -27244,7 +27429,12 @@
     {
       "verse": "55:30",
       "paraIndex": 26,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "55:31",
+      "paraIndex": 26,
+      "uncertain": true
     },
     {
       "verse": "55:32",
@@ -27253,11 +27443,6 @@
     },
     {
       "verse": "55:33",
-      "paraIndex": 26,
-      "uncertain": true
-    },
-    {
-      "verse": "55:31",
       "paraIndex": 26,
       "uncertain": true
     },
@@ -27274,7 +27459,12 @@
     {
       "verse": "55:36",
       "paraIndex": 28,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "55:37",
+      "paraIndex": 28,
+      "uncertain": true
     },
     {
       "verse": "55:38",
@@ -27302,6 +27492,11 @@
       "uncertain": true
     },
     {
+      "verse": "55:44",
+      "paraIndex": 28,
+      "uncertain": true
+    },
+    {
       "verse": "55:45",
       "paraIndex": 28,
       "uncertain": true
@@ -27312,27 +27507,12 @@
       "uncertain": true
     },
     {
-      "verse": "55:51",
-      "paraIndex": 28,
-      "uncertain": true
-    },
-    {
-      "verse": "6:23",
-      "paraIndex": 28,
-      "editorial": true
-    },
-    {
-      "verse": "55:37",
-      "paraIndex": 28,
-      "uncertain": true
-    },
-    {
-      "verse": "55:44",
-      "paraIndex": 28,
-      "uncertain": true
-    },
-    {
       "verse": "55:48",
+      "paraIndex": 28,
+      "uncertain": true
+    },
+    {
+      "verse": "55:51",
       "paraIndex": 28,
       "uncertain": true
     },
@@ -27340,6 +27520,11 @@
       "verse": "55:52",
       "paraIndex": 28,
       "uncertain": true
+    },
+    {
+      "verse": "6:23",
+      "paraIndex": 28,
+      "editorial": true
     },
     {
       "verse": "55:54",
@@ -27384,12 +27569,12 @@
     {
       "verse": "55:63",
       "paraIndex": 31,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "55:64",
       "paraIndex": 31,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "55:65",
@@ -27404,7 +27589,7 @@
     {
       "verse": "55:67",
       "paraIndex": 31,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "55:68",
@@ -27594,7 +27779,7 @@
     {
       "verse": "56:45",
       "paraIndex": 39,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "56:46",
@@ -27654,7 +27839,7 @@
     {
       "verse": "56:55",
       "paraIndex": 41,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "56:58",
@@ -27692,7 +27877,17 @@
       "uncertain": true
     },
     {
+      "verse": "56:65",
+      "paraIndex": 41,
+      "uncertain": true
+    },
+    {
       "verse": "56:66",
+      "paraIndex": 41,
+      "uncertain": true
+    },
+    {
+      "verse": "56:67",
       "paraIndex": 41,
       "uncertain": true
     },
@@ -27707,16 +27902,6 @@
       "uncertain": true
     },
     {
-      "verse": "56:65",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
-      "verse": "56:67",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
       "verse": "56:70",
       "paraIndex": 41,
       "uncertain": true
@@ -27724,7 +27909,7 @@
     {
       "verse": "56:71",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "56:72",
@@ -27742,17 +27927,17 @@
       "uncertain": true
     },
     {
-      "verse": "56:78",
-      "paraIndex": 45,
-      "editorial": true
-    },
-    {
-      "verse": "56:79",
+      "verse": "56:77",
       "paraIndex": 45,
       "uncertain": true
     },
     {
-      "verse": "56:77",
+      "verse": "56:78",
+      "paraIndex": 45,
+      "uncertain": true
+    },
+    {
+      "verse": "56:79",
       "paraIndex": 45,
       "uncertain": true
     },
@@ -27794,7 +27979,7 @@
     {
       "verse": "56:90",
       "paraIndex": 47,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "56:92",
@@ -27849,7 +28034,7 @@
     {
       "verse": "57:2",
       "paraIndex": 52,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "57:3",
@@ -27882,7 +28067,17 @@
       "uncertain": true
     },
     {
+      "verse": "57:11",
+      "paraIndex": 59,
+      "uncertain": true
+    },
+    {
       "verse": "57:5",
+      "paraIndex": 59,
+      "uncertain": true
+    },
+    {
+      "verse": "57:6",
       "paraIndex": 59,
       "uncertain": true
     },
@@ -27898,16 +28093,6 @@
     },
     {
       "verse": "57:9",
-      "paraIndex": 59,
-      "uncertain": true
-    },
-    {
-      "verse": "57:6",
-      "paraIndex": 59,
-      "uncertain": true
-    },
-    {
-      "verse": "57:11",
       "paraIndex": 59,
       "uncertain": true
     },
@@ -27997,6 +28182,11 @@
       "uncertain": true
     },
     {
+      "verse": "57:27",
+      "paraIndex": 75,
+      "editorial": true
+    },
+    {
       "verse": "57:28",
       "paraIndex": 76,
       "uncertain": true
@@ -28029,6 +28219,11 @@
       "uncertain": true
     },
     {
+      "verse": "58:4",
+      "paraIndex": 6,
+      "editorial": true
+    },
+    {
       "verse": "58:5",
       "paraIndex": 11,
       "uncertain": true
@@ -28047,6 +28242,11 @@
       "verse": "58:8",
       "paraIndex": 15,
       "uncertain": true
+    },
+    {
+      "verse": "58:8",
+      "paraIndex": 16,
+      "editorial": true
     },
     {
       "verse": "58:10",
@@ -28079,11 +28279,6 @@
       "uncertain": true
     },
     {
-      "verse": "60:12",
-      "paraIndex": 22,
-      "uncertain": true
-    },
-    {
       "verse": "58:13",
       "paraIndex": 23,
       "uncertain": true
@@ -28101,7 +28296,7 @@
     {
       "verse": "58:15",
       "paraIndex": 24,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "58:16",
@@ -28124,17 +28319,17 @@
       "uncertain": true
     },
     {
+      "verse": "58:20",
+      "paraIndex": 24,
+      "uncertain": true
+    },
+    {
       "verse": "58:21",
       "paraIndex": 24,
       "uncertain": true
     },
     {
       "verse": "58:22",
-      "paraIndex": 24,
-      "uncertain": true
-    },
-    {
-      "verse": "58:20",
       "paraIndex": 24,
       "uncertain": true
     },
@@ -28172,11 +28367,6 @@
       "verse": "59:4",
       "paraIndex": 42,
       "editorial": true
-    },
-    {
-      "verse": "59:6",
-      "paraIndex": 43,
-      "uncertain": true
     },
     {
       "verse": "59:7",
@@ -28286,11 +28476,6 @@
     {
       "verse": "60:1",
       "paraIndex": 57,
-      "uncertain": true
-    },
-    {
-      "verse": "60:1",
-      "paraIndex": 64,
       "uncertain": true
     },
     {
@@ -28496,9 +28681,19 @@
       "uncertain": true
     },
     {
+      "verse": "62:10",
+      "paraIndex": 22,
+      "editorial": true
+    },
+    {
       "verse": "62:11",
       "paraIndex": 22,
       "uncertain": true
+    },
+    {
+      "verse": "62:11",
+      "paraIndex": 23,
+      "editorial": true
     },
     {
       "verse": "63:1",
@@ -28546,6 +28741,11 @@
       "uncertain": true
     },
     {
+      "verse": "63:7",
+      "paraIndex": 35,
+      "editorial": true
+    },
+    {
       "verse": "63:10",
       "paraIndex": 37,
       "uncertain": true
@@ -28561,22 +28761,17 @@
       "uncertain": true
     },
     {
+      "verse": "64:1",
+      "paraIndex": 41,
+      "uncertain": true
+    },
+    {
       "verse": "64:2",
       "paraIndex": 41,
       "uncertain": true
     },
     {
       "verse": "64:3",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
-      "verse": "64:4",
-      "paraIndex": 41,
-      "uncertain": true
-    },
-    {
-      "verse": "64:1",
       "paraIndex": 41,
       "uncertain": true
     },
@@ -28596,6 +28791,16 @@
       "uncertain": true
     },
     {
+      "verse": "64:11",
+      "paraIndex": 44,
+      "uncertain": true
+    },
+    {
+      "verse": "64:6",
+      "paraIndex": 44,
+      "uncertain": true
+    },
+    {
       "verse": "64:7",
       "paraIndex": 44,
       "uncertain": true
@@ -28611,16 +28816,6 @@
       "uncertain": true
     },
     {
-      "verse": "64:6",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
-      "verse": "64:11",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
       "verse": "64:12",
       "paraIndex": 45,
       "uncertain": true
@@ -28631,17 +28826,22 @@
       "uncertain": true
     },
     {
+      "verse": "64:9",
+      "paraIndex": 45,
+      "editorial": true
+    },
+    {
+      "verse": "64:14",
+      "paraIndex": 46,
+      "uncertain": true
+    },
+    {
       "verse": "64:15",
       "paraIndex": 46,
       "uncertain": true
     },
     {
       "verse": "64:16",
-      "paraIndex": 46,
-      "uncertain": true
-    },
-    {
-      "verse": "64:14",
       "paraIndex": 46,
       "uncertain": true
     },
@@ -28671,9 +28871,9 @@
       "uncertain": true
     },
     {
-      "verse": "65:5",
+      "verse": "65:3",
       "paraIndex": 63,
-      "uncertain": true
+      "editorial": true
     },
     {
       "verse": "65:6",
@@ -28691,12 +28891,12 @@
       "uncertain": true
     },
     {
-      "verse": "65:9",
+      "verse": "65:8",
       "paraIndex": 65,
       "uncertain": true
     },
     {
-      "verse": "65:8",
+      "verse": "65:9",
       "paraIndex": 65,
       "uncertain": true
     },
@@ -28706,6 +28906,11 @@
       "uncertain": true
     },
     {
+      "verse": "65:7",
+      "paraIndex": 66,
+      "editorial": true
+    },
+    {
       "verse": "65:12",
       "paraIndex": 67,
       "uncertain": true
@@ -28713,11 +28918,6 @@
     {
       "verse": "66:1",
       "paraIndex": 71,
-      "uncertain": true
-    },
-    {
-      "verse": "66:1",
-      "paraIndex": 73,
       "uncertain": true
     },
     {
@@ -28806,11 +29006,6 @@
       "uncertain": true
     },
     {
-      "verse": "66:12",
-      "paraIndex": 87,
-      "uncertain": true
-    },
-    {
       "verse": "3:43",
       "paraIndex": 89,
       "editorial": true
@@ -28833,19 +29028,19 @@
       "uncertain": true
     },
     {
-      "verse": "67:5",
+      "verse": "67:4",
       "paraIndex": 8,
       "uncertain": true
     },
     {
-      "verse": "67:4",
+      "verse": "67:5",
       "paraIndex": 8,
       "uncertain": true
     },
     {
       "verse": "67:6",
       "paraIndex": 11,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "67:7",
@@ -29108,17 +29303,17 @@
       "uncertain": true
     },
     {
+      "verse": "68:28",
+      "paraIndex": 51,
+      "uncertain": true
+    },
+    {
       "verse": "68:29",
       "paraIndex": 51,
       "uncertain": true
     },
     {
       "verse": "68:30",
-      "paraIndex": 51,
-      "uncertain": true
-    },
-    {
-      "verse": "68:28",
       "paraIndex": 51,
       "uncertain": true
     },
@@ -29145,10 +29340,15 @@
     {
       "verse": "68:35",
       "paraIndex": 54,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "68:36",
+      "paraIndex": 55,
+      "uncertain": true
+    },
+    {
+      "verse": "68:37",
       "paraIndex": 55,
       "uncertain": true
     },
@@ -29174,11 +29374,6 @@
     },
     {
       "verse": "68:42",
-      "paraIndex": 55,
-      "uncertain": true
-    },
-    {
-      "verse": "68:37",
       "paraIndex": 55,
       "uncertain": true
     },
@@ -29213,17 +29408,17 @@
       "uncertain": true
     },
     {
+      "verse": "68:49",
+      "paraIndex": 58,
+      "uncertain": true
+    },
+    {
       "verse": "68:50",
       "paraIndex": 58,
       "uncertain": true
     },
     {
       "verse": "68:51",
-      "paraIndex": 58,
-      "uncertain": true
-    },
-    {
-      "verse": "68:49",
       "paraIndex": 58,
       "uncertain": true
     },
@@ -29268,17 +29463,17 @@
       "uncertain": true
     },
     {
-      "verse": "69:9",
-      "paraIndex": 65,
-      "uncertain": true
-    },
-    {
       "verse": "69:11",
       "paraIndex": 65,
       "uncertain": true
     },
     {
       "verse": "69:13",
+      "paraIndex": 65,
+      "uncertain": true
+    },
+    {
+      "verse": "69:9",
       "paraIndex": 65,
       "uncertain": true
     },
@@ -29345,7 +29540,7 @@
     {
       "verse": "69:28",
       "paraIndex": 72,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "69:29",
@@ -29355,7 +29550,7 @@
     {
       "verse": "69:31",
       "paraIndex": 73,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "69:32",
@@ -29390,7 +29585,7 @@
     {
       "verse": "69:37",
       "paraIndex": 74,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "69:38",
@@ -29400,7 +29595,7 @@
     {
       "verse": "69:39",
       "paraIndex": 74,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "69:40",
@@ -29463,6 +29658,11 @@
       "uncertain": true
     },
     {
+      "verse": "70:3",
+      "paraIndex": 82,
+      "uncertain": true
+    },
+    {
       "verse": "70:4",
       "paraIndex": 82,
       "uncertain": true
@@ -29488,12 +29688,12 @@
       "editorial": true
     },
     {
-      "verse": "70:3",
-      "paraIndex": 82,
+      "verse": "70:10",
+      "paraIndex": 83,
       "uncertain": true
     },
     {
-      "verse": "70:10",
+      "verse": "70:11",
       "paraIndex": 83,
       "uncertain": true
     },
@@ -29504,6 +29704,11 @@
     },
     {
       "verse": "70:14",
+      "paraIndex": 83,
+      "uncertain": true
+    },
+    {
+      "verse": "70:16",
       "paraIndex": 83,
       "uncertain": true
     },
@@ -29533,6 +29738,16 @@
       "uncertain": true
     },
     {
+      "verse": "70:22",
+      "paraIndex": 83,
+      "uncertain": true
+    },
+    {
+      "verse": "70:23",
+      "paraIndex": 83,
+      "uncertain": true
+    },
+    {
       "verse": "70:24",
       "paraIndex": 83,
       "uncertain": true
@@ -29540,12 +29755,12 @@
     {
       "verse": "70:25",
       "paraIndex": 83,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "70:26",
       "paraIndex": 83,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "70:27",
@@ -29568,32 +29783,12 @@
       "uncertain": true
     },
     {
-      "verse": "70:32",
-      "paraIndex": 83,
-      "uncertain": true
-    },
-    {
-      "verse": "70:11",
-      "paraIndex": 83,
-      "uncertain": true
-    },
-    {
-      "verse": "70:16",
-      "paraIndex": 83,
-      "uncertain": true
-    },
-    {
-      "verse": "70:22",
-      "paraIndex": 83,
-      "uncertain": true
-    },
-    {
-      "verse": "70:23",
-      "paraIndex": 83,
-      "uncertain": true
-    },
-    {
       "verse": "70:31",
+      "paraIndex": 83,
+      "uncertain": true
+    },
+    {
+      "verse": "70:32",
       "paraIndex": 83,
       "uncertain": true
     },
@@ -29625,7 +29820,7 @@
     {
       "verse": "70:37",
       "paraIndex": 84,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "70:38",
@@ -29700,7 +29895,7 @@
     {
       "verse": "71:5",
       "paraIndex": 88,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "71:6",
@@ -29785,7 +29980,7 @@
     {
       "verse": "71:27",
       "paraIndex": 95,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "71:28",
@@ -29817,7 +30012,7 @@
     {
       "verse": "72:5",
       "paraIndex": 9,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "72:6",
@@ -29825,12 +30020,12 @@
       "uncertain": true
     },
     {
-      "verse": "72:8",
+      "verse": "72:7",
       "paraIndex": 9,
       "uncertain": true
     },
     {
-      "verse": "72:7",
+      "verse": "72:8",
       "paraIndex": 9,
       "uncertain": true
     },
@@ -29857,7 +30052,7 @@
     {
       "verse": "72:13",
       "paraIndex": 11,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "72:14",
@@ -29865,12 +30060,12 @@
       "uncertain": true
     },
     {
-      "verse": "72:16",
+      "verse": "72:15",
       "paraIndex": 11,
       "uncertain": true
     },
     {
-      "verse": "72:15",
+      "verse": "72:16",
       "paraIndex": 11,
       "uncertain": true
     },
@@ -29915,6 +30110,11 @@
       "uncertain": true
     },
     {
+      "verse": "72:25",
+      "paraIndex": 18,
+      "uncertain": true
+    },
+    {
       "verse": "72:26",
       "paraIndex": 18,
       "uncertain": true
@@ -29926,11 +30126,6 @@
     },
     {
       "verse": "72:28",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
-      "verse": "72:25",
       "paraIndex": 18,
       "uncertain": true
     },
@@ -29967,7 +30162,7 @@
     {
       "verse": "73:7",
       "paraIndex": 32,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "73:9",
@@ -30025,6 +30220,11 @@
       "uncertain": true
     },
     {
+      "verse": "74:1",
+      "paraIndex": 46,
+      "uncertain": true
+    },
+    {
       "verse": "74:2",
       "paraIndex": 46,
       "uncertain": true
@@ -30040,12 +30240,12 @@
       "uncertain": true
     },
     {
-      "verse": "74:1",
-      "paraIndex": 46,
+      "verse": "74:10",
+      "paraIndex": 47,
       "uncertain": true
     },
     {
-      "verse": "74:10",
+      "verse": "74:11",
       "paraIndex": 47,
       "uncertain": true
     },
@@ -30065,19 +30265,9 @@
       "uncertain": true
     },
     {
-      "verse": "74:11",
-      "paraIndex": 47,
-      "uncertain": true
-    },
-    {
-      "verse": "74:11",
-      "paraIndex": 49,
-      "uncertain": true
-    },
-    {
       "verse": "74:12",
       "paraIndex": 49,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "74:15",
@@ -30117,7 +30307,7 @@
     {
       "verse": "74:28",
       "paraIndex": 51,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "74:30",
@@ -30128,6 +30318,11 @@
       "verse": "74:31",
       "paraIndex": 51,
       "uncertain": true
+    },
+    {
+      "verse": "74:31",
+      "paraIndex": 52,
+      "editorial": true
     },
     {
       "verse": "74:34",
@@ -30197,7 +30392,7 @@
     {
       "verse": "74:48",
       "paraIndex": 56,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "74:49",
@@ -30257,7 +30452,7 @@
     {
       "verse": "75:14",
       "paraIndex": 64,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "75:15",
@@ -30310,17 +30505,17 @@
       "uncertain": true
     },
     {
+      "verse": "89:27",
+      "paraIndex": 64,
+      "editorial": true
+    },
+    {
       "verse": "89:28",
       "paraIndex": 64,
       "editorial": true
     },
     {
       "verse": "89:29",
-      "paraIndex": 64,
-      "editorial": true
-    },
-    {
-      "verse": "89:27",
       "paraIndex": 64,
       "editorial": true
     },
@@ -30345,12 +30540,12 @@
       "uncertain": true
     },
     {
-      "verse": "75:23",
+      "verse": "75:21",
       "paraIndex": 65,
       "uncertain": true
     },
     {
-      "verse": "75:21",
+      "verse": "75:23",
       "paraIndex": 65,
       "uncertain": true
     },
@@ -30367,7 +30562,7 @@
     {
       "verse": "75:29",
       "paraIndex": 67,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "75:30",
@@ -30377,7 +30572,7 @@
     {
       "verse": "75:33",
       "paraIndex": 67,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "75:34",
@@ -30430,16 +30625,6 @@
       "uncertain": true
     },
     {
-      "verse": "76:8",
-      "paraIndex": 75,
-      "uncertain": true
-    },
-    {
-      "verse": "76:9",
-      "paraIndex": 75,
-      "uncertain": true
-    },
-    {
       "verse": "76:6",
       "paraIndex": 75,
       "uncertain": true
@@ -30450,8 +30635,13 @@
       "uncertain": true
     },
     {
-      "verse": "76:13",
-      "paraIndex": 76,
+      "verse": "76:8",
+      "paraIndex": 75,
+      "uncertain": true
+    },
+    {
+      "verse": "76:9",
+      "paraIndex": 75,
       "uncertain": true
     },
     {
@@ -30461,6 +30651,11 @@
     },
     {
       "verse": "76:11",
+      "paraIndex": 76,
+      "uncertain": true
+    },
+    {
+      "verse": "76:13",
       "paraIndex": 76,
       "uncertain": true
     },
@@ -30480,12 +30675,22 @@
       "uncertain": true
     },
     {
+      "verse": "76:17",
+      "paraIndex": 77,
+      "uncertain": true
+    },
+    {
       "verse": "76:18",
       "paraIndex": 77,
       "uncertain": true
     },
     {
       "verse": "76:19",
+      "paraIndex": 77,
+      "uncertain": true
+    },
+    {
+      "verse": "76:20",
       "paraIndex": 77,
       "uncertain": true
     },
@@ -30515,16 +30720,6 @@
       "uncertain": true
     },
     {
-      "verse": "76:17",
-      "paraIndex": 77,
-      "uncertain": true
-    },
-    {
-      "verse": "76:20",
-      "paraIndex": 77,
-      "uncertain": true
-    },
-    {
       "verse": "76:27",
       "paraIndex": 77,
       "uncertain": true
@@ -30535,17 +30730,17 @@
       "uncertain": true
     },
     {
+      "verse": "76:29",
+      "paraIndex": 79,
+      "uncertain": true
+    },
+    {
       "verse": "76:30",
       "paraIndex": 79,
       "uncertain": true
     },
     {
       "verse": "76:31",
-      "paraIndex": 79,
-      "uncertain": true
-    },
-    {
-      "verse": "76:29",
       "paraIndex": 79,
       "uncertain": true
     },
@@ -30582,12 +30777,12 @@
     {
       "verse": "77:10",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:11",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:12",
@@ -30612,7 +30807,7 @@
     {
       "verse": "77:17",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:19",
@@ -30637,12 +30832,17 @@
     {
       "verse": "77:24",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:25",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "77:26",
+      "paraIndex": 85,
+      "uncertain": true
     },
     {
       "verse": "77:27",
@@ -30652,20 +30852,15 @@
     {
       "verse": "77:7",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:8",
       "paraIndex": 85,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:9",
-      "paraIndex": 85,
-      "editorial": true
-    },
-    {
-      "verse": "77:26",
       "paraIndex": 85,
       "uncertain": true
     },
@@ -30702,7 +30897,7 @@
     {
       "verse": "77:36",
       "paraIndex": 88,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "77:37",
@@ -30779,7 +30974,7 @@
     {
       "verse": "78:3",
       "paraIndex": 2,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "78:5",
@@ -30809,10 +31004,15 @@
     {
       "verse": "78:10",
       "paraIndex": 5,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "78:11",
+      "paraIndex": 5,
+      "uncertain": true
+    },
+    {
+      "verse": "78:12",
       "paraIndex": 5,
       "uncertain": true
     },
@@ -30827,17 +31027,12 @@
       "uncertain": true
     },
     {
-      "verse": "78:18",
-      "paraIndex": 5,
-      "uncertain": true
-    },
-    {
-      "verse": "78:12",
-      "paraIndex": 5,
-      "uncertain": true
-    },
-    {
       "verse": "78:17",
+      "paraIndex": 5,
+      "uncertain": true
+    },
+    {
+      "verse": "78:18",
       "paraIndex": 5,
       "uncertain": true
     },
@@ -30857,12 +31052,12 @@
       "uncertain": true
     },
     {
-      "verse": "78:27",
+      "verse": "78:26",
       "paraIndex": 10,
       "uncertain": true
     },
     {
-      "verse": "78:26",
+      "verse": "78:27",
       "paraIndex": 10,
       "uncertain": true
     },
@@ -30922,17 +31117,17 @@
       "uncertain": true
     },
     {
+      "verse": "79:5",
+      "paraIndex": 24,
+      "uncertain": true
+    },
+    {
       "verse": "79:6",
       "paraIndex": 24,
       "uncertain": true
     },
     {
       "verse": "79:7",
-      "paraIndex": 24,
-      "uncertain": true
-    },
-    {
-      "verse": "79:5",
       "paraIndex": 24,
       "uncertain": true
     },
@@ -30992,17 +31187,17 @@
       "uncertain": true
     },
     {
-      "verse": "79:30",
-      "paraIndex": 29,
-      "uncertain": true
-    },
-    {
       "verse": "79:26",
       "paraIndex": 29,
       "uncertain": true
     },
     {
       "verse": "79:27",
+      "paraIndex": 29,
+      "uncertain": true
+    },
+    {
+      "verse": "79:30",
       "paraIndex": 29,
       "uncertain": true
     },
@@ -31052,7 +31247,7 @@
       "uncertain": true
     },
     {
-      "verse": "79:40",
+      "verse": "79:42",
       "paraIndex": 35,
       "uncertain": true
     },
@@ -31077,14 +31272,9 @@
       "uncertain": true
     },
     {
-      "verse": "79:42",
-      "paraIndex": 35,
-      "uncertain": true
-    },
-    {
       "verse": "80:1",
       "paraIndex": 38,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "80:2",
@@ -31172,9 +31362,19 @@
       "uncertain": true
     },
     {
+      "verse": "80:26",
+      "paraIndex": 44,
+      "uncertain": true
+    },
+    {
       "verse": "80:27",
       "paraIndex": 44,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "80:28",
+      "paraIndex": 44,
+      "uncertain": true
     },
     {
       "verse": "80:29",
@@ -31187,19 +31387,9 @@
       "uncertain": true
     },
     {
-      "verse": "80:26",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
-      "verse": "80:28",
-      "paraIndex": 44,
-      "uncertain": true
-    },
-    {
       "verse": "80:24",
       "paraIndex": 46,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "80:33",
@@ -31254,12 +31444,12 @@
     {
       "verse": "81:2",
       "paraIndex": 52,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "81:3",
       "paraIndex": 52,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "81:4",
@@ -31382,11 +31572,6 @@
       "uncertain": true
     },
     {
-      "verse": "82:6",
-      "paraIndex": 66,
-      "uncertain": true
-    },
-    {
       "verse": "82:10",
       "paraIndex": 67,
       "uncertain": true
@@ -31394,7 +31579,7 @@
     {
       "verse": "82:12",
       "paraIndex": 67,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "82:8",
@@ -31407,12 +31592,12 @@
       "uncertain": true
     },
     {
-      "verse": "82:16",
+      "verse": "82:15",
       "paraIndex": 69,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "82:15",
+      "verse": "82:16",
       "paraIndex": 69,
       "uncertain": true
     },
@@ -31462,12 +31647,12 @@
       "uncertain": true
     },
     {
-      "verse": "83:8",
+      "verse": "83:7",
       "paraIndex": 79,
       "uncertain": true
     },
     {
-      "verse": "83:7",
+      "verse": "83:8",
       "paraIndex": 79,
       "uncertain": true
     },
@@ -31547,13 +31732,18 @@
       "uncertain": true
     },
     {
+      "verse": "83:29",
+      "paraIndex": 86,
+      "uncertain": true
+    },
+    {
       "verse": "83:31",
       "paraIndex": 86,
       "uncertain": true
     },
     {
-      "verse": "83:29",
-      "paraIndex": 86,
+      "verse": "83:32",
+      "paraIndex": 87,
       "uncertain": true
     },
     {
@@ -31563,11 +31753,6 @@
     },
     {
       "verse": "83:36",
-      "paraIndex": 87,
-      "editorial": true
-    },
-    {
-      "verse": "83:32",
       "paraIndex": 87,
       "uncertain": true
     },
@@ -31587,6 +31772,11 @@
       "uncertain": true
     },
     {
+      "verse": "84:6",
+      "paraIndex": 91,
+      "uncertain": true
+    },
+    {
       "verse": "84:7",
       "paraIndex": 91,
       "uncertain": true
@@ -31602,22 +31792,17 @@
       "uncertain": true
     },
     {
-      "verse": "84:6",
-      "paraIndex": 91,
-      "uncertain": true
-    },
-    {
       "verse": "84:10",
       "paraIndex": 95,
       "uncertain": true
     },
     {
-      "verse": "84:13",
+      "verse": "84:12",
       "paraIndex": 95,
       "uncertain": true
     },
     {
-      "verse": "84:12",
+      "verse": "84:13",
       "paraIndex": 95,
       "uncertain": true
     },
@@ -31629,10 +31814,15 @@
     {
       "verse": "84:17",
       "paraIndex": 96,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "84:18",
+      "paraIndex": 96,
+      "uncertain": true
+    },
+    {
+      "verse": "84:19",
       "paraIndex": 96,
       "uncertain": true
     },
@@ -31644,15 +31834,10 @@
     {
       "verse": "84:22",
       "paraIndex": 96,
-      "editorial": true
-    },
-    {
-      "verse": "84:23",
-      "paraIndex": 96,
       "uncertain": true
     },
     {
-      "verse": "84:19",
+      "verse": "84:23",
       "paraIndex": 96,
       "uncertain": true
     },
@@ -31667,6 +31852,11 @@
       "uncertain": true
     },
     {
+      "verse": "85:5",
+      "paraIndex": 101,
+      "uncertain": true
+    },
+    {
       "verse": "85:6",
       "paraIndex": 101,
       "uncertain": true
@@ -31677,14 +31867,9 @@
       "uncertain": true
     },
     {
-      "verse": "85:5",
-      "paraIndex": 101,
-      "uncertain": true
-    },
-    {
       "verse": "85:4",
       "paraIndex": 102,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "85:8",
@@ -31709,12 +31894,17 @@
     {
       "verse": "85:17",
       "paraIndex": 106,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "85:18",
       "paraIndex": 106,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "85:19",
+      "paraIndex": 106,
+      "uncertain": true
     },
     {
       "verse": "85:20",
@@ -31728,11 +31918,6 @@
     },
     {
       "verse": "85:22",
-      "paraIndex": 106,
-      "uncertain": true
-    },
-    {
-      "verse": "85:19",
       "paraIndex": 106,
       "uncertain": true
     },
@@ -31764,11 +31949,16 @@
     {
       "verse": "86:8",
       "paraIndex": 112,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "86:9",
       "paraIndex": 112,
+      "uncertain": true
+    },
+    {
+      "verse": "86:10",
+      "paraIndex": 113,
       "uncertain": true
     },
     {
@@ -31783,11 +31973,6 @@
     },
     {
       "verse": "86:14",
-      "paraIndex": 113,
-      "editorial": true
-    },
-    {
-      "verse": "86:10",
       "paraIndex": 113,
       "uncertain": true
     },
@@ -31806,7 +31991,7 @@
     {
       "verse": "87:2",
       "paraIndex": 4,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "87:4",
@@ -31839,6 +32024,11 @@
       "uncertain": true
     },
     {
+      "verse": "87:13",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
       "verse": "87:14",
       "paraIndex": 13,
       "uncertain": true
@@ -31849,7 +32039,17 @@
       "uncertain": true
     },
     {
+      "verse": "87:16",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
       "verse": "87:17",
+      "paraIndex": 13,
+      "uncertain": true
+    },
+    {
+      "verse": "87:18",
       "paraIndex": 13,
       "uncertain": true
     },
@@ -31859,18 +32059,13 @@
       "uncertain": true
     },
     {
-      "verse": "87:13",
-      "paraIndex": 13,
+      "verse": "88:10",
+      "paraIndex": 17,
       "uncertain": true
     },
     {
-      "verse": "87:16",
-      "paraIndex": 13,
-      "uncertain": true
-    },
-    {
-      "verse": "87:18",
-      "paraIndex": 13,
+      "verse": "88:11",
+      "paraIndex": 17,
       "uncertain": true
     },
     {
@@ -31881,7 +32076,7 @@
     {
       "verse": "88:13",
       "paraIndex": 17,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "88:17",
@@ -31896,7 +32091,7 @@
     {
       "verse": "88:4",
       "paraIndex": 17,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "88:5",
@@ -31924,16 +32119,6 @@
       "uncertain": true
     },
     {
-      "verse": "88:10",
-      "paraIndex": 17,
-      "uncertain": true
-    },
-    {
-      "verse": "88:11",
-      "paraIndex": 17,
-      "uncertain": true
-    },
-    {
       "verse": "16:6",
       "paraIndex": 19,
       "editorial": true
@@ -31954,6 +32139,11 @@
       "uncertain": true
     },
     {
+      "verse": "88:21",
+      "paraIndex": 21,
+      "uncertain": true
+    },
+    {
       "verse": "88:22",
       "paraIndex": 21,
       "uncertain": true
@@ -31970,11 +32160,6 @@
     },
     {
       "verse": "88:26",
-      "paraIndex": 21,
-      "editorial": true
-    },
-    {
-      "verse": "88:21",
       "paraIndex": 21,
       "uncertain": true
     },
@@ -31999,6 +32184,11 @@
       "uncertain": true
     },
     {
+      "verse": "89:5",
+      "paraIndex": 25,
+      "uncertain": true
+    },
+    {
       "verse": "89:7",
       "paraIndex": 25,
       "editorial": true
@@ -32009,19 +32199,19 @@
       "uncertain": true
     },
     {
-      "verse": "89:5",
-      "paraIndex": 25,
+      "verse": "89:10",
+      "paraIndex": 26,
       "uncertain": true
     },
     {
-      "verse": "89:10",
+      "verse": "89:11",
       "paraIndex": 26,
       "uncertain": true
     },
     {
       "verse": "89:12",
       "paraIndex": 26,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "89:13",
@@ -32039,11 +32229,6 @@
       "uncertain": true
     },
     {
-      "verse": "89:11",
-      "paraIndex": 26,
-      "uncertain": true
-    },
-    {
       "verse": "89:15",
       "paraIndex": 29,
       "uncertain": true
@@ -32054,22 +32239,22 @@
       "uncertain": true
     },
     {
-      "verse": "89:20",
-      "paraIndex": 30,
-      "uncertain": true
-    },
-    {
-      "verse": "89:23",
-      "paraIndex": 30,
-      "uncertain": true
-    },
-    {
       "verse": "89:17",
       "paraIndex": 30,
       "uncertain": true
     },
     {
+      "verse": "89:20",
+      "paraIndex": 30,
+      "uncertain": true
+    },
+    {
       "verse": "89:21",
+      "paraIndex": 30,
+      "uncertain": true
+    },
+    {
+      "verse": "89:23",
       "paraIndex": 30,
       "uncertain": true
     },
@@ -32099,17 +32284,17 @@
       "uncertain": true
     },
     {
+      "verse": "89:27",
+      "paraIndex": 37,
+      "uncertain": true
+    },
+    {
       "verse": "89:28",
       "paraIndex": 37,
       "uncertain": true
     },
     {
       "verse": "89:29",
-      "paraIndex": 37,
-      "uncertain": true
-    },
-    {
-      "verse": "89:27",
       "paraIndex": 37,
       "uncertain": true
     },
@@ -32136,7 +32321,7 @@
     {
       "verse": "90:11",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "90:5",
@@ -32151,7 +32336,7 @@
     {
       "verse": "90:9",
       "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "90:13",
@@ -32181,7 +32366,7 @@
     {
       "verse": "90:19",
       "paraIndex": 44,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "90:20",
@@ -32281,11 +32466,16 @@
     {
       "verse": "92:12",
       "paraIndex": 61,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "92:13",
       "paraIndex": 61,
+      "uncertain": true
+    },
+    {
+      "verse": "92:16",
+      "paraIndex": 62,
       "uncertain": true
     },
     {
@@ -32296,12 +32486,12 @@
     {
       "verse": "92:18",
       "paraIndex": 62,
-      "editorial": true
+      "uncertain": true
     },
     {
-      "verse": "92:16",
-      "paraIndex": 62,
-      "uncertain": true
+      "verse": "76:10",
+      "paraIndex": 64,
+      "editorial": true
     },
     {
       "verse": "76:9",
@@ -32317,11 +32507,6 @@
       "verse": "92:20",
       "paraIndex": 64,
       "uncertain": true
-    },
-    {
-      "verse": "76:10",
-      "paraIndex": 64,
-      "editorial": true
     },
     {
       "verse": "92:21",
@@ -32411,7 +32596,7 @@
     {
       "verse": "94:8",
       "paraIndex": 80,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "95:2",
@@ -32474,6 +32659,16 @@
       "uncertain": true
     },
     {
+      "verse": "96:15",
+      "paraIndex": 91,
+      "uncertain": true
+    },
+    {
+      "verse": "96:16",
+      "paraIndex": 91,
+      "uncertain": true
+    },
+    {
       "verse": "96:18",
       "paraIndex": 91,
       "uncertain": true
@@ -32494,27 +32689,7 @@
       "uncertain": true
     },
     {
-      "verse": "96:15",
-      "paraIndex": 91,
-      "uncertain": true
-    },
-    {
-      "verse": "96:16",
-      "paraIndex": 91,
-      "uncertain": true
-    },
-    {
-      "verse": "96:10",
-      "paraIndex": 92,
-      "editorial": true
-    },
-    {
       "verse": "96:11",
-      "paraIndex": 92,
-      "editorial": true
-    },
-    {
-      "verse": "96:13",
       "paraIndex": 92,
       "editorial": true
     },
@@ -32571,7 +32746,7 @@
     {
       "verse": "98:7",
       "paraIndex": 99,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "98:8",
@@ -32591,7 +32766,12 @@
     {
       "verse": "99:5",
       "paraIndex": 102,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "99:6",
+      "paraIndex": 103,
+      "uncertain": true
     },
     {
       "verse": "99:7",
@@ -32600,11 +32780,6 @@
     },
     {
       "verse": "99:8",
-      "paraIndex": 103,
-      "uncertain": true
-    },
-    {
-      "verse": "99:6",
       "paraIndex": 103,
       "uncertain": true
     },
@@ -32619,6 +32794,11 @@
       "uncertain": true
     },
     {
+      "verse": "100:3",
+      "paraIndex": 106,
+      "uncertain": true
+    },
+    {
       "verse": "100:7",
       "paraIndex": 106,
       "uncertain": true
@@ -32626,15 +32806,10 @@
     {
       "verse": "100:8",
       "paraIndex": 106,
-      "editorial": true
-    },
-    {
-      "verse": "100:9",
-      "paraIndex": 106,
       "uncertain": true
     },
     {
-      "verse": "100:3",
+      "verse": "100:9",
       "paraIndex": 106,
       "uncertain": true
     },
@@ -32646,7 +32821,12 @@
     {
       "verse": "101:10",
       "paraIndex": 110,
-      "editorial": true
+      "uncertain": true
+    },
+    {
+      "verse": "101:11",
+      "paraIndex": 110,
+      "uncertain": true
     },
     {
       "verse": "101:4",
@@ -32671,7 +32851,7 @@
     {
       "verse": "101:8",
       "paraIndex": 110,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "101:9",
@@ -32684,14 +32864,9 @@
       "editorial": true
     },
     {
-      "verse": "101:11",
-      "paraIndex": 110,
-      "uncertain": true
-    },
-    {
       "verse": "102:2",
       "paraIndex": 113,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "102:3",
@@ -32704,17 +32879,17 @@
       "uncertain": true
     },
     {
+      "verse": "102:5",
+      "paraIndex": 114,
+      "uncertain": true
+    },
+    {
       "verse": "102:6",
       "paraIndex": 114,
       "uncertain": true
     },
     {
       "verse": "102:7",
-      "paraIndex": 114,
-      "editorial": true
-    },
-    {
-      "verse": "102:5",
       "paraIndex": 114,
       "uncertain": true
     },
@@ -32806,7 +32981,7 @@
     {
       "verse": "106:3",
       "paraIndex": 132,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "106:4",
@@ -32849,17 +33024,22 @@
       "uncertain": true
     },
     {
+      "verse": "100:1",
+      "paraIndex": 143,
+      "editorial": true
+    },
+    {
       "verse": "100:2",
       "paraIndex": 143,
       "editorial": true
     },
     {
-      "verse": "100:3",
+      "verse": "93:7",
       "paraIndex": 143,
       "editorial": true
     },
     {
-      "verse": "93:7",
+      "verse": "93:8",
       "paraIndex": 143,
       "editorial": true
     },
@@ -32870,16 +33050,6 @@
     },
     {
       "verse": "94:2",
-      "paraIndex": 143,
-      "editorial": true
-    },
-    {
-      "verse": "93:8",
-      "paraIndex": 143,
-      "editorial": true
-    },
-    {
-      "verse": "100:1",
       "paraIndex": 143,
       "editorial": true
     },
@@ -32944,17 +33114,17 @@
       "uncertain": true
     },
     {
-      "verse": "111:3",
-      "paraIndex": 157,
-      "editorial": true
-    },
-    {
-      "verse": "111:5",
+      "verse": "111:2",
       "paraIndex": 157,
       "uncertain": true
     },
     {
-      "verse": "111:2",
+      "verse": "111:3",
+      "paraIndex": 157,
+      "uncertain": true
+    },
+    {
+      "verse": "111:5",
       "paraIndex": 157,
       "uncertain": true
     }
@@ -32981,6 +33151,11 @@
       "editorial": true
     },
     {
+      "verse": "108:3",
+      "paraIndex": 7,
+      "editorial": true
+    },
+    {
       "verse": "109:1",
       "paraIndex": 7,
       "editorial": true
@@ -32996,11 +33171,6 @@
       "editorial": true
     },
     {
-      "verse": "108:3",
-      "paraIndex": 7,
-      "editorial": true
-    },
-    {
       "verse": "112:2",
       "paraIndex": 14,
       "uncertain": true
@@ -33011,33 +33181,18 @@
       "uncertain": true
     },
     {
-      "verse": "37:151",
-      "paraIndex": 14,
-      "editorial": true
-    },
-    {
       "verse": "112:4",
       "paraIndex": 14,
       "uncertain": true
     },
     {
-      "verse": "113:1",
-      "paraIndex": 18,
-      "uncertain": true
-    },
-    {
-      "verse": "113:3",
-      "paraIndex": 19,
-      "uncertain": true
-    },
-    {
-      "verse": "113:5",
-      "paraIndex": 19,
+      "verse": "37:151",
+      "paraIndex": 14,
       "editorial": true
     },
     {
-      "verse": "114:1",
-      "paraIndex": 19,
+      "verse": "113:1",
+      "paraIndex": 18,
       "uncertain": true
     },
     {
@@ -33046,7 +33201,22 @@
       "uncertain": true
     },
     {
+      "verse": "113:3",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
       "verse": "113:4",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
+      "verse": "113:5",
+      "paraIndex": 19,
+      "uncertain": true
+    },
+    {
+      "verse": "114:1",
       "paraIndex": 19,
       "uncertain": true
     },
@@ -33076,24 +33246,9 @@
       "uncertain": true
     },
     {
-      "verse": "113:2",
-      "paraIndex": 26,
-      "editorial": true
-    },
-    {
-      "verse": "113:4",
-      "paraIndex": 26,
-      "editorial": true
-    },
-    {
       "verse": "113:5",
       "paraIndex": 26,
       "editorial": true
-    },
-    {
-      "verse": "1:3",
-      "paraIndex": 31,
-      "uncertain": true
     },
     {
       "verse": "1:4",
@@ -33168,17 +33323,7 @@
     {
       "verse": "1:2",
       "paraIndex": 43,
-      "editorial": true
-    },
-    {
-      "verse": "1:4",
-      "paraIndex": 43,
-      "editorial": true
-    },
-    {
-      "verse": "1:5",
-      "paraIndex": 43,
-      "editorial": true
+      "uncertain": true
     },
     {
       "verse": "1:3",
@@ -33186,9 +33331,9 @@
       "uncertain": true
     },
     {
-      "verse": "112:4",
-      "paraIndex": 44,
-      "editorial": true
+      "verse": "1:5",
+      "paraIndex": 43,
+      "uncertain": true
     }
   ]
 }
