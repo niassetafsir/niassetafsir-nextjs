@@ -1016,6 +1016,9 @@ $('plab').style.cursor='pointer';$('plab').onclick=()=>{if(PL.cur&&location.hash
   <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="tsaved">Saved</span></a>
   <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span data-t="tmore">More</span></a>
 </nav>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/app/sw.js',{scope:'/app'}).catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator){const SW=navigator.serviceWorker,had=!!SW.controller;let done=false;
+// A new version takes over by itself: reload once, unless the recording is playing.
+SW.addEventListener('controllerchange',()=>{if(!had||done)return;const a=document.querySelector('audio');if(a&&!a.paused){a.addEventListener('pause',()=>{if(!done){done=true;location.reload()}},{once:true});return}done=true;location.reload()});
+addEventListener('load',()=>SW.register('/app/sw.js',{scope:'/app'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}</script>
 </body>
 </html>
