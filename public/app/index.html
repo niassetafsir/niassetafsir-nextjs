@@ -270,6 +270,7 @@ html[data-size="-1"] .arc p{font-size:21px}html[data-size="-1"] .en p{font-size:
 .en strong{font-weight:400}
 .w{border-radius:3px;transition:background .12s}
 #wm{position:fixed;z-index:30;pointer-events:none;max-width:80vw;padding:3px 10px 4px;border-radius:8px;background:var(--cloth);color:#F4EAD2;border:1px solid var(--gold);font:italic 16px/1.3 'Gentium Book Plus',serif;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .15s,left .12s,top .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wm.show{opacity:1}
+::highlight(mf-sent){background-color:color-mix(in srgb,var(--hl) 45%,transparent);text-decoration:underline;text-decoration-color:var(--maroon);text-decoration-thickness:2px;text-underline-offset:3px}
 .w.on{background:var(--hl);box-shadow:0 0 0 2px var(--hl),inset 0 -2px 0 var(--maroon)}
 .w.found{background:#d9b2a6;box-shadow:0 0 0 2px #d9b2a6}
 </style>
@@ -712,6 +713,26 @@ function tick(t){
   const el=$('p'+p);let on=null;
   if(el&&c.words[p])for(const w of el.querySelectorAll('.w[data-t]')){if(+w.dataset.t<=t+0.05)on=w;else break}
   if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on;wm();if(on)vlMark(+on.closest('p').id.slice(1))}
+  enSent(t,el);
+}
+// English alone: the sentence that answers the passage being heard is marked. The English is not
+// timed word by word, so the passage's time is shared among its sentences by their length.
+let sentBlk=null,sentK=-1;
+function enSent(t,el){
+  const HL=window.CSS&&CSS.highlights;if(!HL)return;
+  const blk=el&&el.closest('.blk');
+  if(mode!=='en'||!blk||!PL.cur){if(sentK!==-1){HL.delete('mf-sent');sentK=-1;sentBlk=null}return}
+  const bi=+blk.id.slice(1),b=L.blocks[bi],c=PL.cur,s0=c.pt[b[0][0]],nb=L.blocks[bi+1];
+  const s1=nb?c.pt[nb[0][0]]:L.end;if(!(s1>s0))return;
+  if(!blk._sents){const en=blk.querySelector('.en'),tw=document.createTreeWalker(en,NodeFilter.SHOW_TEXT),nodes=[];let txt='';
+    for(let n;(n=tw.nextNode());){nodes.push([n,txt.length]);txt+=n.data}
+    const at=i=>{let k=nodes.length-1;while(k>0&&nodes[k][1]>i)k--;return[nodes[k][0],i-nodes[k][1]]};
+    const re=/[^.?!]*[.?!]+[”’⟩»)\]]*\s*|[^.?!]+$/g,out=[];let m;
+    while((m=re.exec(txt))&&m[0]){const a=m.index,z=m.index+m[0].trimEnd().length;if(z>a&&txt.slice(a,z).trim()){const r=document.createRange();const A=at(a+(m[0].length-m[0].trimStart().length)),Z=at(z);r.setStart(A[0],Math.min(A[1],A[0].length));r.setEnd(Z[0],Math.min(Z[1],Z[0].length));out.push([r,z-a])}}
+    const tot=out.reduce((x,y)=>x+y[1],0)||1;let acc=0;blk._sents=out.map(([r,n])=>{const st=acc/tot;acc+=n;return[r,st]})}
+  const f=Math.max(0,Math.min(.999,(t-s0)/(s1-s0)));let k=0;blk._sents.forEach(([,st],i)=>{if(st<=f)k=i});
+  if(blk===sentBlk&&k===sentK)return;sentBlk=blk;sentK=k;const r=blk._sents[k];if(!r)return;HL.set('mf-sent',new Highlight(r[0]));
+  if(follow&&!au.paused){const q=r[0].getBoundingClientRect();if(q.top<innerHeight*.25||q.bottom>innerHeight*.7){auto=Date.now();scrollBy({top:q.top-innerHeight*.4,behavior:'smooth'})}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){follow=true;$('back2').classList.remove('show');PL.at(+b.dataset.seek,true);return}
   const w=e.target.closest('.w');if(w&&L){openCard(w);return}
