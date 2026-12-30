@@ -728,7 +728,7 @@ function enSent(t,el){
     for(let n;(n=tw.nextNode());){nodes.push([n,txt.length]);txt+=n.data}
     const at=i=>{let k=nodes.length-1;while(k>0&&nodes[k][1]>i)k--;return[nodes[k][0],i-nodes[k][1]]};
     const re=/[^.?!]*[.?!]+[”’⟩»)\]]*\s*|[^.?!]+$/g,out=[];let m;
-    while((m=re.exec(txt))&&m[0]){const a=m.index,z=m.index+m[0].trimEnd().length;if(z>a&&txt.slice(a,z).trim()){const r=document.createRange();const A=at(a+(m[0].length-m[0].trimStart().length)),Z=at(z);r.setStart(A[0],Math.min(A[1],A[0].length));r.setEnd(Z[0],Math.min(Z[1],Z[0].length));out.push([r,z-a])}}
+    const mk=txt.replace(/\b(Q|b|cf|i\.e|e\.g|vol|pp?|ch)\./g,w=>w.slice(0,-1)+'\u2024');while((m=re.exec(mk))&&m[0]){const a=m.index,z=m.index+m[0].trimEnd().length;if(z>a&&txt.slice(a,z).trim()){const r=document.createRange();const A=at(a+(m[0].length-m[0].trimStart().length)),Z=at(z);r.setStart(A[0],Math.min(A[1],A[0].length));r.setEnd(Z[0],Math.min(Z[1],Z[0].length));out.push([r,z-a])}}
     const tot=out.reduce((x,y)=>x+y[1],0)||1;let acc=0;blk._sents=out.map(([r,n])=>{const st=acc/tot;acc+=n;return[r,st]})}
   const f=Math.max(0,Math.min(.999,(t-s0)/(s1-s0)));let k=0;blk._sents.forEach(([,st],i)=>{if(st<=f)k=i});
   if(blk===sentBlk&&k===sentK)return;sentBlk=blk;sentK=k;const r=blk._sents[k];if(!r)return;HL.set('mf-sent',new Highlight(r[0]));
