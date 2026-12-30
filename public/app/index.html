@@ -881,7 +881,7 @@ function meaning(w){
 let wmEl=null;addEventListener('hashchange',()=>{lastW=null;wmEl?.classList.remove('show')});
 function wm(){
   if(!wmEl){wmEl=document.createElement('div');wmEl.id='wm';wmEl.setAttribute('aria-hidden','true');wmEl.dir='ltr';document.body.appendChild(wmEl);addEventListener('scroll',()=>requestAnimationFrame(wmPos),{passive:true});addEventListener('resize',wmPos)}
-  const w=lastW,g=wmOn&&w&&L&&$('text')&&mode!=='en'&&!$('card').classList.contains('show')?meaning(w):'';
+  const w=lastW,g=wmOn&&w&&L&&$('text')&&mode==='both'&&!$('card').classList.contains('show')?meaning(w):'';
   if(!g){wmEl.classList.remove('show');return}
   wmEl.textContent=g;wmEl.classList.add('show');wmPos();
 }
