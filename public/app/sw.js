@@ -1,7 +1,7 @@
 // Manṭiq al-Fayḍa app (/app). Text and data are kept as they are used;
 // audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
 // and range requests (which the audio player makes) are answered from it.
-const V='mfa-v23', AUDIO='mfa-audio';
+const V='mfa-v24', AUDIO='mfa-audio';
 const SHELL=['/app','/app/fonts.css','/app/manifest.webmanifest','/app/data/index.json','/app/data/verses.json','/app/data/rootmap.json','/app/data/rootgloss.json','/app/data/glossfix.json','/app/data/lane/index.json',
   '/app/f/alkalami-arabic-400-normal.woff2','/app/f/alkalami-extra-400-normal.woff2','/app/f/gentium-book-plus-latin-400-italic.woff2','/app/f/gentium-book-plus-latin-400-normal.woff2','/app/f/gentium-book-plus-latin-700-normal.woff2','/app/f/gentium-book-plus-latin-ext-400-italic.woff2','/app/f/gentium-book-plus-latin-ext-400-normal.woff2','/app/f/gentium-book-plus-latin-ext-700-normal.woff2','/app/f/harmattan-arabic-400-normal.woff2','/app/f/harmattan-arabic-700-normal.woff2','/app/f/harmattan-extra-400-normal.woff2','/app/f/harmattan-extra-700-normal.woff2','/app/data/l1.json','/app/data/l2.json','/app/data/l3.json','/app/data/l4.json','/app/data/l5.json','/app/data/l6.json','/app/data/l7.json','/app/data/l8.json','/app/data/l9.json','/app/data/l10.json','/app/data/l11.json','/app/data/l12.json','/app/data/l13.json','/app/data/l14.json','/app/data/l15.json','/app/data/l16.json','/app/data/l17.json','/app/data/l18.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -27,9 +27,14 @@ self.addEventListener('fetch',e=>{
   if(u.origin!==location.origin||!u.pathname.startsWith('/app')||e.request.method!=='GET')return;
   if(u.pathname.startsWith('/app/audio/')){e.respondWith(audio(e.request));return}
   const key=e.request.mode==='navigate'?'/app':u.pathname;
+  // The page and its text: ask the site first, for up to 2 seconds, so a new version shows on the first tap;
+  // offline or slow, the saved copy. Fonts and the rest: saved copy first.
+  const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.json')||u.pathname.endsWith('.webmanifest');
   e.respondWith(caches.open(V).then(async c=>{
     const hit=await c.match(key);
-    const net=fetch(e.request).then(r=>{if(r.ok)c.put(key,r.clone());return r}).catch(()=>hit);
-    return hit||net;
+    const net=(fresh?fetch(u.href,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{if(r.ok)c.put(key,r.clone());return r});
+    if(!fresh)return hit||net.catch(()=>hit);
+    if(!hit)return net;
+    return Promise.race([net.catch(()=>hit),new Promise(r=>setTimeout(()=>r(hit),2000))]);
   }));
 });
