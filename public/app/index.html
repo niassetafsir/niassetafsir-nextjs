@@ -180,7 +180,14 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 190px}
 .page>.cn.a{left:6px;top:6px}.page>.cn.b{right:6px;top:6px;transform:scaleX(-1)}.page>.cn.c{left:6px;bottom:6px;transform:scaleY(-1)}.page>.cn.e{right:6px;bottom:6px;transform:scale(-1,-1)}
 @media(max-width:600px){.page{padding:22px 14px}.page::before{inset:5px;border-width:1px}.page::after,.page>.cn{display:none}.blk{margin-inline:-6px;padding-inline:8px}}
 .rh{text-align:center;font-variant:small-caps;letter-spacing:.14em;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:4px;margin:0 0 18px}
-.toc{display:grid;gap:2px}
+.toc{display:grid;gap:0}
+.sg{border-bottom:1px solid #a99a72}.sg:last-child{border-bottom:0}
+.sg summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 6px;cursor:pointer;list-style:none}
+.sg summary::-webkit-details-marker{display:none}
+.sg .sn{font-size:20px;font-weight:600;flex:1}html[lang=ar] .sg .sn{font-family:'Harmattan',serif;font-size:24px}
+.sg .sc{font-size:14px;color:var(--mute);font-style:italic}
+.sg .chev{width:20px;height:20px;color:var(--maroon);transition:transform .2s}.sg[open] .chev{transform:rotate(180deg)}
+.sg .tr:last-child{border-bottom:0}.sg[open]{padding-bottom:6px}
 .tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 6px;text-decoration:none;border-bottom:1px dotted #a99a72}
 .tr:last-child{border-bottom:0}
 .tr:hover{background:var(--paper2)}
@@ -447,17 +454,21 @@ function home(){
   ${pl?`<a class="cont" href="#l${pl.id}"><svg viewBox="-10 -10 20 20"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg><div><b>${t('lesson',pl.id)} · ${esc(short(pl.title))}</b><span>${t('stopped',fmt(pos.rel||0),fmt(pl.dur))}</span></div><i>${t('resume')}</i></a>`:''}
   <section class="page">${corners}
     <h2 class="rh">${t('contents')}</h2>
-    <div class="toc">${IDX.lessons.map(l=>`
+    <div class="toc">${tocGroups(pl).map(([n,ls,open])=>`<details class="sg"${open?' open':''}><summary><span class="sn">${esc(SN(n))}</span><span class="sc">${lang==='ar'?(ls.length===1?'درس واحد':ls.length===2?'درسان':`${AN(ls.length)} ${ls.length<11?'دروس':'درسًا'}`):lang==='fr'?`${ls.length} leçon${ls.length>1?'s':''}`:`${ls.length} lesson${ls.length>1?'s':''}`}</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>${ls.map(l=>`
       <a class="tr" href="#l${l.id}">
         <div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>${l.id}</div>
         <div>${lang==='ar'?`<h3 class="arh" lang="ar">${esc(arT(l))}</h3>`:`<h3>${esc(short(l.title))}</h3>`}<div class="m"><b>${esc(rng(l.range))}</b></div></div>
         <div><div class="am">${esc(l.arTitle)}</div><div class="du">${hm(l.dur)}</div></div>
-      </a>`).join('')}</div>
+      </a>`).join('')}</details>`).join('')}</div>
   </section>
   ${savedList()}
   <p class="note">${t('note')} <a href="#about">${t('aboutlink')}</a></p>`;
   scrollTo(0,0);
 }
+
+// Contents grouped by the sūra each lesson begins in; only the sūra you are in is open.
+function tocGroups(pl){const g=new Map();for(const l of IDX.lessons){if(!g.has(l.sura))g.set(l.sura,[]);g.get(l.sura).push(l)}
+  const cur=pl?pl.sura:IDX.lessons[0].sura;return[...g].map(([n,ls])=>[n,ls,n===cur])}
 
 /* ---------- about ---------- */
 function about(){
