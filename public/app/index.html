@@ -342,7 +342,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=t=>{t=Math.max(0,t|0);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 const hm=t=>{const h=t/3600|0,m=Math.round(t%3600/60);return h?`${h} h ${m} min`:`${m} min`};
 const RUN=/[\u0621-\u064A\u0671\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]+/g, LET=/[\u0621-\u064A\u0671]/;
-const OFF=100000, CH=1800, DUR={1:2504.5,2:21116.4,3:9000};
+const OFF=100000, CH=1800, DUR={1:2504.5,2:21116.4,3:11953.9,4:12760.5,5:9777.9,6:7075.0,7:11896.5};
 const norm=t=>t.normalize('NFC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g,'').replace(/[ۥۦ]/g,'').replace(/[آأإٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^ء-ي ]/g,' ').replace(/\s+/g,' ').trim();
 const latin=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ʿʾ'’‘-]/g,'').toLowerCase().replace(/^(al|an|ar|as|at|ad|ash|az)\s*/,'');
 const close=(a,b)=>{if(a===b)return true;const t=x=>x.replace(/^(و|ف|ل|ب)/,'');if(a.length>4&&b.length>4&&t(a)===t(b))return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -350,13 +350,13 @@ const short=t=>t.replace(/\s*·\s*Q\..*$/,'');
 const rng=r=>r.replace(/^.*·\s*/,'');
 const PLAY='M5 3l12 7-12 7z', PAUSE='M5 3h3.5v14H5zM11.5 3H15v14h-3.5z';
 /* Arabic shown only where it has been checked against the 1964 recording */
-const HEARD={1:p=>p<65,2:()=>1,3:()=>1,4:()=>1,5:()=>1,6:()=>1,7:()=>1,8:()=>1,9:()=>1};
+const HEARD={1:p=>p<65,2:()=>1,3:()=>1,4:()=>1,5:()=>1,6:()=>1,7:()=>1,8:()=>1,9:()=>1,10:()=>1,11:()=>1,12:()=>1,13:()=>1,14:()=>1,15:()=>1,16:()=>1,17:()=>1,18:()=>1};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 const setNight=on=>{document.documentElement.classList.toggle('night',on);$('night').setAttribute('aria-pressed',on);store.set('mf-night',on)};
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
-en:{contents:'Contents',sofar:'to 170 in this volume',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Lessons',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
+en:{contents:'Contents',sofar:'to 87 so far',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Lessons',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
  sub:"The tafsīr of Shaykh Ibrāhīm Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
@@ -371,7 +371,7 @@ en:{contents:'Contents',sofar:'to 170 in this volume',ayat:'āyāt',bysura:'Brow
  lanemore:'… the entry continues in Lane.',nolane:'No Lane entry for this root.',close:'Close',word:'Word',
  save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
  about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
-fr:{contents:'Sommaire',sofar:'jusqu’à 170 dans ce volume',ayat:'versets',bysura:'Parcourir par sourate',clear:'Effacer',recent:'Récents',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Plus',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Leçons',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
+fr:{contents:'Sommaire',sofar:'jusqu’à 87 pour l’instant',ayat:'versets',bysura:'Parcourir par sourate',clear:'Effacer',recent:'Récents',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Plus',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Leçons',search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
  sub:"Tafsir de Cheikh Ibrahima Niass",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
@@ -386,7 +386,7 @@ fr:{contents:'Sommaire',sofar:'jusqu’à 170 dans ce volume',ayat:'versets',bys
  lanemore:"… l'article continue dans Lane.",nolane:'Pas d’article de Lane pour cette racine.',close:'Fermer',word:'Mot',
  save:'Enregistrer ce passage',unsave:'Retirer des passages enregistrés',savedT:'Enregistré. Ajoutez une note si vous le souhaitez.',removedT:'Retiré',notePh:'Votre note (facultatif)',noteSave:'Enregistrer la note',open:'Ouvrir',
  about:'À propos',pos:{noun:'nom',verb:'verbe',adj:'adjectif','proper noun':'nom propre'}},
-ar:{contents:'الفهرس',sofar:'حتى ١٧٠ في هذا المجلد',ayat:'آية',bysura:'تصفّح حسب السورة',clear:'مسح',recent:'عمليات البحث الأخيرة',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'المزيد',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'الدروس',search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
+ar:{contents:'الفهرس',sofar:'حتى ٨٧ إلى الآن',ayat:'آية',bysura:'تصفّح حسب السورة',clear:'مسح',recent:'عمليات البحث الأخيرة',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'المزيد',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'الدروس',search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
  sub:"بصوته، من تسجيلات سنة ١٩٦٤",begin:'ابدأ بالدرس الأول',cont:n=>`تابع الدرس ${n}`,lesson:n=>`الدرس ${n}`,
  stopped:(a,b)=>`توقفتَ عند ${a} من ${b}`,resume:'تابِع',note:'تسجيلات سنة ١٩٦٤، مُنقّاة من الضجيج ومضغوطة للهاتف. الترجمة الإنجليزية مسودة. يظهر النص العربي درسًا درسًا كلما قوبل بالتسجيل.',
  aboutlink:'عن هذه النشرة',saved:'المقاطع المحفوظة',rh:n=>`منطق الفيضة · الدرس ${n}`,both:'كلاهما',ar:'العربية',en:'الإنجليزية',size:'حجم الخط',
@@ -922,7 +922,7 @@ async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),
   if(await have())return done();
   b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠'};
+const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠',10:'سورة آل عمران ١٧١ – النساء ٢٣',11:'سورة النساء ٢٤–٨٦',12:'سورة النساء ٨٧–١٤٧',13:'سورة النساء ١٤٨ – المائدة ٢٢',14:'سورة المائدة ٢٣–٨١',15:'سورة المائدة ٨٢ – الأنعام ٣٥',16:'سورة الأنعام ٣٦–١١٠',17:'سورة الأنعام ١١١–١٦٥',18:'سورة الأعراف ١–٨٧'};
 const arT=l=>ART[l.id]||l.arTitle;
 function lessonFor(s,a){for(const[k,[st,en]] of Object.entries(IDX.ranges)){if(cmp([s,a],st)>=0&&cmp([s,a],en)<=0)return+k}return null}
 function paraFor(l,v){
@@ -950,7 +950,7 @@ async function search(q,into){
   refs=refs.filter(([s,a])=>IDX.ayat[s]&&a>=1&&a<=IDX.ayat[s]);
   if(!refs.length){box.innerHTML=`<div class="res"><h2>${t('none')}</h2><div class="ri"><span class="out">${t('try')}</span></div></div>`;return}
   VERSES=VERSES||await load('verses');
-  box.innerHTML=`<div class="res"><h2>${esc(title)}</h2>${refs.map(([s,a])=>{const v=`${s}:${a}`,ln=lessonFor(s,a),inDemo=ln&&ln<=9;
+  box.innerHTML=`<div class="res"><h2>${esc(title)}</h2>${refs.map(([s,a])=>{const v=`${s}:${a}`,ln=lessonFor(s,a),inDemo=ln&&ln<=IDX.lessons.length;
     return `<div class="ri"><span class="ref">${esc(SN(s))} ${lang==='ar'?AN(a):v}</span><span class="ar">${esc(VERSES[v]||'')}</span>${
       inDemo?`<button data-go="${ln}|${v}">${t('go',ln)}</button>`:`<span class="out">${ln?t('notdemo',ln):t('notin')}</span>`}</div>`}).join('')}</div>`;
   box.scrollIntoView({block:'start'});
@@ -968,14 +968,14 @@ const SAR=['','الفاتحة','البقرة','آل عمران','النساء','
 const SN=n=>lang==='ar'?'سورة '+SAR[n]:IDX.suras[n];
 const RECENT=()=>store.get('mf-recent')||[];
 function remember(q){q=q.trim();if(!q)return;store.set('mf-recent',[q,...RECENT().filter(x=>x!==q)].slice(0,8))}
-const SURAS_IN=[[1,7],[2,286],[3,170]];
+const SURAS_IN=[[1,7],[2,286],[3,200],[4,176],[5,120],[6,165],[7,87]];
 function searchPage(){cancelAnimationFrame(raf);$('results').innerHTML='';const rec=RECENT();
   $('view').innerHTML=`<section class="page srch">${corners}<h1 class="rh">${t('findverse')}</h1>
   <form id="sform2" class="big"><input id="q2" type="search" autocomplete="off" placeholder="${esc(t('search'))}" aria-label="${esc(t('findverse'))}"><button type="submit">${t('tsearch')}</button></form>
   <div id="results2" aria-live="polite"></div>
   ${rec.length?`<h2 class="sh">${t('recent')}</h2><div class="chips">${rec.map(q=>`<button data-rq="${esc(q)}">${esc(q)}</button>`).join('')}<button class="clr" data-rclear>${t('clear')}</button></div>`:''}
   <h2 class="sh">${t('bysura')}</h2>
-  ${SURAS_IN.map(([n,c])=>`<details class="bs"><summary><b>${esc(SN(n))}</b><span>${lang==='ar'?`${AN(c)} آية${n===3?'، '+t('sofar'):''}`:`${n} · ${c} ${t('ayat')}${n===3?' · '+t('sofar'):''}`}</span></summary><div class="vg">${Array.from({length:c},(_,i)=>`<a href="#v${n}-${i+1}" aria-label="${esc(SN(n))} ${n}:${i+1}">${lang==='ar'?AN(i+1):i+1}</a>`).join('')}</div></details>`).join('')}
+  ${SURAS_IN.map(([n,c])=>`<details class="bs"><summary><b>${esc(SN(n))}</b><span>${lang==='ar'?`${AN(c)} آية${n===7?'، '+t('sofar'):''}`:`${n} · ${c} ${t('ayat')}${n===7?' · '+t('sofar'):''}`}</span></summary><div class="vg">${Array.from({length:c},(_,i)=>`<a href="#v${n}-${i+1}" aria-label="${esc(SN(n))} ${n}:${i+1}">${lang==='ar'?AN(i+1):i+1}</a>`).join('')}</div></details>`).join('')}
   </section>`;
   const go=q=>{remember(q);search(q,'results2')};
   $('sform2').onsubmit=e=>{e.preventDefault();$('q2').blur();go($('q2').value)};
@@ -1001,8 +1001,8 @@ function route(){const h=location.hash.slice(1);
   if(h==='saved'){offLesson();savedPage();return}
   if(h==='more'){offLesson();morePage();return}
   if(h==='search'){offLesson();searchPage();return}
-  const m=h.match(/^l([1-9])(?:-t(\d+))?$/),vv=h.match(/^v(\d{1,3})-(\d{1,3})$/);
-  if(vv){const s=+vv[1],a=+vv[2],ln=lessonFor(s,a);if(ln&&ln<=9){GO=`${s}:${a}`;location.replace('#l'+ln);return}$('q').value=`${s}:${a}`;home();search(`${s}:${a}`);return}
+  const m=h.match(/^l([1-9]\d?)(?:-t(\d+))?$/),vv=h.match(/^v(\d{1,3})-(\d{1,3})$/);
+  if(vv){const s=+vv[1],a=+vv[2],ln=lessonFor(s,a);if(ln&&ln<=IDX.lessons.length){GO=`${s}:${a}`;location.replace('#l'+ln);return}$('q').value=`${s}:${a}`;home();search(`${s}:${a}`);return}
   if(m&&m[2]){const t=+m[2];JUMP=t;}
   if(m){const v=GO;GO=null;lesson(+m[1],v)}else{offLesson();home()}}
 addEventListener('hashchange',route);
