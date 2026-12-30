@@ -277,6 +277,34 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     try { localStorage.setItem('reader-whole', v ? '1' : '0'); } catch { /* ignore */ }
   };
 
+  // Verse strip: each of the lesson's own āyāt, in order; tapping one opens the passage where
+  // the Shaykh takes it up. He comments on several āyāt at once, so the lesson stays whole.
+  const verseList = useMemo(() => Object.entries(verseParas)
+    .map(([v, p]) => [v, p, ...v.split(':').map(Number)] as [string, number, number, number])
+    .filter(([, p]) => blockOfPara.has(p))
+    .sort((a, b) => a[2] - b[2] || a[3] - b[3]).map(([v, p]) => [v, p] as [string, number]), [verseParas]); // eslint-disable-line react-hooks/exhaustive-deps
+  const vstrip = useRef<HTMLDivElement>(null);
+  const toVerse = (v: string, p: number) => {
+    const bi = blockOfPara.get(p) as number;
+    if (!whole) setPage(pageOfBlock.get(bi) as number);
+    setTarget(bi);
+    const u = new URL(window.location.href);
+    u.searchParams.set('verse', v); u.searchParams.delete('para'); u.searchParams.delete('page');
+    window.history.replaceState(null, '', u.toString());
+  };
+  // The strip follows the passage being heard.
+  const curVerse = useMemo(() => {
+    if (hearing === null) return null;
+    const top = Math.max(...blocks[hearing].arIdx);
+    let cur: string | null = null;
+    for (const [v, p] of verseList) if (p <= top) cur = v;
+    return cur;
+  }, [hearing, verseList, blocks]);
+  useEffect(() => {
+    const box = vstrip.current, b = box?.querySelector<HTMLElement>('.cur');
+    if (box && b) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+  }, [curVerse]);
+
   const shown = whole ? blocks.map((_, i) => i) : (pages[page] || []);
   const last = whole || page === pages.length - 1;
   const progress = whole ? 100 : Math.round(((page + 1) / pages.length) * 100);
@@ -308,6 +336,15 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
           )}
         </span>
       </div>
+
+      {verseList.length > 1 && (
+        <div className="br-verses" ref={vstrip} role="group" aria-label={`Verses in this lesson · ${verseList.length}`} dir="ltr">
+          {verseList.map(([v, p]) => (
+            <button key={v} type="button" className={v === curVerse ? 'cur' : undefined} aria-current={v === curVerse || undefined}
+              onClick={() => toVerse(v, p)}>{v}</button>
+          ))}
+        </div>
+      )}
 
       {draftNotice && view !== 'ar' && <p className="br-draft" dir="ltr">Draft translation</p>}
 
@@ -351,7 +388,7 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
         );
       })}
 
-      {readAlong && <ReadAlong lessonId={lessonId} onListen={() => { if (view === 'en') setViewState('both'); }} />}
+      {readAlong && <ReadAlong lessonId={lessonId} view={translated ? view : 'ar'} onListen={() => { if (view === 'en') setViewState('both'); }} />}
 
       {(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && (
         <LessonPlayer lessonId={lessonId} blocks={blocks.map(b => ({ arIdx: b.arIdx, hasEn: b.en.length > 0 }))} starts={audioStarts} translated={translated} />

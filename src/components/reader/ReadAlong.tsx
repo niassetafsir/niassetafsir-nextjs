@@ -73,6 +73,40 @@ let rootGloss: Promise<Record<string, [string, 'lane' | 'checked']>> | null = nu
 let rootMap: Promise<Record<string, [string | null, string | null]>> | null = null;
 const getJSON = (u: string) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
+// Meanings checked by hand, by written form (Lessons 1–18, 30 Dec 2026): they take priority over
+// the analyser. '-' means show nothing. The same table drives the app at /app.
+let checkedP: Promise<Record<string, string>> | null = null;
+let checkedT: Record<string, string> | null = null;
+const loadChecked = () => (checkedP ||= getJSON('/data/glossfix.json').then(j => (checkedT = j || {})));
+const BARE = (x: string) => x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u08d3-\u08ff]/g, '');
+const NRM = (x: string) => BARE(x).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+const checkedOf = (word: string) => { const k = BARE(word); return checkedT && k in checkedT ? (checkedT[k] === '-' ? '' : checkedT[k]) : null; };
+// The taṣliya, said as four words, is one meaning: ﷺ.
+const SAW = [/^صل[ىي]$/, /^الله$/, /^علي[هك]$/, /^وسلم$/];
+function isTasliya(sp: HTMLElement) {
+  const ws = Array.from(sp.closest('.br-ar')?.querySelectorAll<HTMLElement>('.ra-w') || []), x = ws.indexOf(sp);
+  for (let k = 0; k < 4; k++) { const s0 = x - k; if (s0 < 0) continue; if (SAW.every((re, j) => ws[s0 + j] && re.test(BARE(ws[s0 + j].textContent || '')))) return true; }
+  return false;
+}
+// Silence over a wrong guess: the analyser's root letters must stand, in order, in the word as printed.
+function fits(word: string, root: string) {
+  const r = (root || '').split(' ').filter(c => c && c !== 'ء').map(NRM).filter((c, i, a) => c !== a[i - 1]), t = NRM(word);
+  let i = 0; for (const ch of t) if (i < r.length && ch === r[i]) i++; return i === r.length;
+}
+const NAME_OK = /Quran|Jew|Islam|Torah|Christian|Jihad|Sharia|Maghreb|Jerusalem|Surah|Roman|Kaaba|Hejaz|Syria|Persian|Galilee|Mecca|Medina|Arab/;
+function meaningOf(sp: HTMLElement, v: [string, string, string, string] | null, q: Fixed | null): string {
+  if (isTasliya(sp)) return 'ﷺ';
+  const word = sp.textContent || '', c = checkedOf(word);
+  if (c !== null) return c;
+  if (!v || q?.[2]) return '';
+  const [lemma, root, pos, gloss] = v;
+  if (!q && !fits(word, root)) return '';
+  if (!q && pos === 'proper noun' && /^the \+/.test(gloss) && !NAME_OK.test(gloss)) return '';
+  let g = (glossEnglish(gloss, pos, lemma) || '').split(/[;.(]/)[0].trim();
+  if (g.length > 42) g = g.slice(0, 42).replace(/[ ,][^ ,]*$/, '') + '…';
+  return g;
+}
+
 // One dictionary, folded shut: nothing is downloaded until the reader opens it.
 // One dictionary's entry, loaded when its tab is first shown.
 function Panel({ load, en }: { load: () => Promise<string | null>; en?: boolean }) {
@@ -159,13 +193,19 @@ function Root({ root, lemma, pos, fixed }: { root: string; lemma: string; pos: s
   return <>{r || root || '—'}{sense && <span className="ra-card-sense" dir="ltr" lang="en">{sense[0]}<small> — {sense[1] === 'lane' ? 'Lane' : 'checked'}</small></span>}</>;
 }
 
-export default function ReadAlong({ lessonId, onListen }: { lessonId: number; onListen: () => void }) {
+export default function ReadAlong({ lessonId, onListen, view }: { lessonId: number; onListen: () => void; view?: 'en' | 'ar' | 'both' }) {
   const [data, setData] = useState<Data | null>(null);
-  const [card, setCard] = useState<{ word: string; v: [string, string, string, string] | null; t: number | null; q: Fixed | null } | null>(null);
+  const [card, setCard] = useState<{ word: string; v: [string, string, string, string] | null; t: number | null; q: Fixed | null; m: string; fixed: boolean } | null>(null);
   const [about, setAbout] = useState(false);
   const picked = useRef<HTMLElement | null>(null);
   const listen = useRef(onListen);
   listen.current = onListen;
+  // The English of the word being heard floats above it, in Both only (AK, 30 Dec 2026).
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const cardOpen = useRef(false);
+  cardOpen.current = !!card;
+  useEffect(() => { loadChecked(); }, []);
 
   useEffect(() => {
     let live = true;
@@ -191,6 +231,27 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
     for (const [p, ts] of Object.entries(data.t)) ts.forEach((t, i) => { if (t != null) flat.push([t, p, i]); });
     flat.sort((a, b) => a[0] - b[0]);
     let cur: HTMLElement | null = null, sent: HTMLElement[] = [], key = '', opened = false, userAt = 0;
+    const bub = document.createElement('div');
+    bub.className = 'ra-wm'; bub.setAttribute('aria-hidden', 'true'); bub.dir = 'ltr';
+    document.body.appendChild(bub);
+    const place = () => {
+      if (!cur || !bub.classList.contains('show')) return;
+      const r = cur.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) { bub.style.visibility = 'hidden'; return; }
+      bub.style.visibility = '';
+      const bw = bub.offsetWidth, x = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2));
+      const above = r.top - bub.offsetHeight - 8;
+      bub.style.left = x + 'px'; bub.style.top = (above > 70 ? above : r.bottom + 8) + 'px';
+    };
+    const show = () => {
+      const para = cur?.closest<HTMLElement>('.br-ar[data-para]')?.dataset.para;
+      const q = (cur && para && cur.dataset.w && data.q?.[para]?.[cur.dataset.w]) || null;
+      const g = cur && viewRef.current === 'both' && !cardOpen.current ? meaningOf(cur, data.v[Number(cur.dataset.v)] || null, q) : '';
+      if (!g) { bub.classList.remove('show'); return; }
+      bub.textContent = g; bub.classList.add('show'); place();
+    };
+    const onScroll = () => requestAnimationFrame(place);
+    window.addEventListener('scroll', onScroll, { passive: true });
     const onUser = () => { userAt = Date.now(); };
     const onTime = (e: Event) => {
       const t = (e as CustomEvent<number>).detail;
@@ -201,15 +262,16 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       // stretch no paragraph is timed for): light nothing, rather than a word he has left behind.
       if (r < 0 || t - flat[r][0] > 12) {
         if (cur) { cur.classList.remove('ra-on'); sent.forEach(x => x.classList.remove('ra-s')); cur = null; sent = []; key = ''; }
+        bub.classList.remove('show');
         return;
       }
       const [, p, w] = flat[r];
       const k = `${p}:${w}`;
-      if (k === key && cur?.isConnected) return;
+      if (k === key && cur?.isConnected) { show(); return; }
       const sp = document.querySelector<HTMLElement>(`.br-ar[data-para="${p}"] .ra-w[data-w="${w}"]`);
       if (!sp) return;
       key = k;
-      cur?.classList.remove('ra-on'); cur = sp; sp.classList.add('ra-on');
+      cur?.classList.remove('ra-on'); cur = sp; sp.classList.add('ra-on'); show();
       if (sent[0]?.dataset.s !== sp.dataset.s || !sent[0]?.isConnected) {
         sent.forEach(x => x.classList.remove('ra-s'));
         sent = Array.from(document.querySelectorAll<HTMLElement>(`.ra-w[data-s="${sp.dataset.s}"]`));
@@ -227,6 +289,8 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       window.removeEventListener('lesson-audio-time', onTime);
       window.removeEventListener('wheel', onUser);
       window.removeEventListener('touchmove', onUser);
+      window.removeEventListener('scroll', onScroll);
+      bub.remove();
     };
   }, [data]);
 
@@ -241,7 +305,7 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
       picked.current = sp; sp.classList.add('ra-pick');
       const para = sp.closest<HTMLElement>('.br-ar[data-para]')?.dataset.para;
       const q = (para && sp.dataset.w && data.q?.[para]?.[sp.dataset.w]) || null;
-      setCard({ word: sp.textContent || '', v: data.v[Number(sp.dataset.v)] || null, t: sp.dataset.t ? Number(sp.dataset.t) : null, q });
+      setCard({ word: sp.textContent || '', v: data.v[Number(sp.dataset.v)] || null, t: sp.dataset.t ? Number(sp.dataset.t) : null, q, m: meaningOf(sp, data.v[Number(sp.dataset.v)] || null, q), fixed: isTasliya(sp) || checkedOf(sp.textContent || '') !== null });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     document.addEventListener('click', onClick);
@@ -259,13 +323,13 @@ export default function ReadAlong({ lessonId, onListen }: { lessonId: number; on
         <div className="ra-card-ar" dir="rtl" lang="ar">{card.word}</div>
         <button type="button" className="ra-card-info" aria-label="About these meanings" aria-expanded={about} onClick={() => setAbout(o => !o)}>ⓘ</button>
       </div>
-      {(lemma || pos) && <div className="ra-card-base"><span dir="rtl" lang="ar">{lemma}</span>{lemma && pos ? ' · ' : ''}{pos}</div>}
-      {about && <p className="ra-card-about">The meaning is an automatic reading of this word and can miss its sense here. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand. The line under the root is Lane’s opening sense, often the root’s first, physical one; the Qurʾānic senses come later in his entry, under Dictionaries.</p>}
+      {!card.fixed && (lemma || pos) && <div className="ra-card-base"><span dir="rtl" lang="ar">{lemma}</span>{lemma && pos ? ' · ' : ''}{pos}</div>}
+      {about && <p className="ra-card-about">In Lessons 1–18 the meanings were checked by hand, form by form; elsewhere the meaning is an automatic reading of this word and can miss its sense here. A form keeps one meaning wherever it stands, so a word that changes sense with its sentence can still be off. In a quoted āya the root is the Qurʾānic Arabic Corpus’s, tagged by hand. The line under the root is Lane’s opening sense, often the root’s first, physical one; the Qurʾānic senses come later in his entry, under Dictionaries.</p>}
       <dl>
-        <dt>Meaning</dt><dd className="ra-card-gl">{card.q?.[2] ? <em>In this āya the word is from another root than the automatic reading gave; see Lane under Dictionaries.</em> : glossEnglish(gloss, pos, card.word) || '—'}</dd>
-        <dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem"><Root root={root} lemma={lemma} pos={pos} fixed={card.q} />{card.q && <small className="ra-card-src" dir="ltr"> Qurʾānic Arabic Corpus</small>}</dd>
+        <dt>Meaning</dt><dd className="ra-card-gl">{card.fixed ? (card.m || '—') : card.q?.[2] ? <em>In this āya the word is from another root than the automatic reading gave; see Lane under Dictionaries.</em> : glossEnglish(gloss, pos, card.word) || '—'}</dd>
+        {(!card.fixed || card.q) && <><dt>Root</dt><dd dir="rtl" lang="ar" className="ra-card-lem"><Root root={root} lemma={lemma} pos={pos} fixed={card.q} />{card.q && <small className="ra-card-src" dir="ltr"> Qurʾānic Arabic Corpus</small>}</dd></>}
       </dl>
-      <Lexicons root={root} lemma={lemma} pos={pos} fixed={card.q} bw={rootBW(card.q?.[0] || root)} />
+      {(!card.fixed || card.q) && <Lexicons root={root} lemma={lemma} pos={pos} fixed={card.q} bw={rootBW(card.q?.[0] || root)} />}
       <div className="ra-card-row">
         {card.t !== null && (
           <button type="button" onClick={() => { const t = card.t as number; close(); window.dispatchEvent(new CustomEvent('lesson-audio-seek', { detail: Math.max(0, t - 0.3) })); }}>
