@@ -241,12 +241,13 @@ html[data-size="1"] .ay{font-size:27px}html[data-size="2"] .ay{font-size:30px}ht
 .mode-en .ay{font-size:21px}
 .noar{text-align:center;font-style:italic;color:var(--mute);max-width:52ch;margin:10px auto 4px}
 .mode-ar .blk:not(:has(p:not([hidden]))){display:none}
-.vl{max-width:760px;margin:6px auto 0;text-align:center}
-.vl summary{cursor:pointer;font-variant:small-caps;letter-spacing:.12em;color:var(--maroon);list-style:none;min-height:40px;display:inline-flex;align-items:center}
-.vl summary::-webkit-details-marker{display:none}
-.vl div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0 4px}
-.vl button{border:1px solid #b9ab86;background:none;border-radius:2px;min-height:36px;padding:0 10px;font-size:15px;color:var(--ink)}
+.seg{flex-direction:column;align-items:center;gap:8px}
+.vl{display:flex;gap:6px;overflow-x:auto;max-width:100%;width:100%;padding:2px 8px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.vl::-webkit-scrollbar{display:none}
+.vl button{flex:none;scroll-snap-align:center;border:1px solid #b9ab86;background:var(--paper);border-radius:14px;min-height:32px;padding:0 11px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .vl button:hover{border-color:var(--maroon);color:var(--maroon)}
+.vl button.cur{background:var(--maroon);border-color:var(--maroon);color:#F4EAD2}
+.seg .vl button::before{content:none!important}.seg .vl button{letter-spacing:0!important;font-variant:normal!important;padding:0 11px!important;font-size:14px!important}
 .seg .aa{margin-inline-start:14px;border:1px solid var(--ink);border-radius:2px;min-width:44px;font-variant:normal;letter-spacing:0;color:var(--ink)}
 .seg .aa::before{content:none!important}
 #trb{margin-inline-start:6px}@media(max-width:480px){.seg button{padding:0 7px;letter-spacing:.08em;font-size:16px}.seg button+button::before{margin-inline-end:10px}.seg .aa{margin-inline-start:6px;min-width:40px}}
@@ -533,12 +534,11 @@ async function lesson(id,verse){
       <div class="r">${esc(rng(L.range))}</div>
       <svg class="d"><use href="#dots3"/></svg>
     </div>
-    ${vlist()}
     ${offBtn()}
     ${L.anyAr?'':`<p class="noar">${t('noar')}</p>`}
     <div class="seg"${L.anyAr?'':' hidden'}><div role="group" aria-label="Show">
       <button data-m="both">${t('both')}</button><button data-m="ar">${t('ar')}</button><button data-m="en">${t('en')}</button><button class="aa" id="aa" aria-label="${t('size')}">Aa</button><button class="aa" id="wmb" aria-pressed="${wmOn}" aria-label="${lang==='fr'?'Sens des mots pendant l’écoute':lang==='ar'?'معاني الكلمات أثناء الاستماع':'Word meanings as it plays'}" title="${lang==='fr'?'Sens des mots pendant l’écoute':lang==='ar'?'معاني الكلمات أثناء الاستماع':'Word meanings as it plays'}">en</button>${L.tr?`<button class="aa" id="trb" aria-pressed="${trOn}" aria-label="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}" title="${lang==='fr'?'Translittération':lang==='ar'?'النقل الصوتي':'Transliteration'}">ā</button>`:''}
-    </div></div>
+    </div>${vlist()}</div>
     <div id="text" class="mode-${mode}">${L.blocks.map((b,bi)=>`
       <div class="blk" id="b${bi}">${ayat(b[0])}<button class="bm${isSaved(L.id,bi)?' on':''}" data-bm="${bi}" aria-pressed="${isSaved(L.id,bi)}" aria-label="${isSaved(L.id,bi)?t('unsave'):t('save')}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><div class="nt" id="nt${bi}">${noteHtml(L.id,bi)}</div>
         <div class="arc ar" lang="ar">${b[0].map(i=>heard(i)?`<p id="p${i}">${tbtn(i)}${wrapWords(L.ar[i],L.words[i])}</p>${L.tr&&L.tr[i]?`<p class="tl" dir="ltr" lang="ar-Latn">${esc(L.tr[i])}</p>`:''}`:`<p id="p${i}" hidden></p>`).join('')}</div>
@@ -561,10 +561,12 @@ function setMode(m,tmp){if(!tmp){mode=m;store.set('mf-mode',m)}setTimeout(wm,0);
 let size=store.get('mf-size')||0;
 function setSize(){document.documentElement.dataset.size=size;store.set('mf-size',size)}
 setSize();
+function vlMark(p){const bs=[...document.querySelectorAll('.vl button')];let cur=null;for(const b of bs){if(+b.dataset.p<=p)cur=b}
+  if(!cur||cur.classList.contains('cur'))return;bs.forEach(b=>b.classList.remove('cur'));cur.classList.add('cur');const box=cur.parentElement;box.scrollTo({left:cur.offsetLeft-box.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'})}
 function vlist(){
   const vs=Object.keys(L.verses).map(k=>k.split(':').map(Number)).filter(([s,a])=>lessonFor(s,a)===L.id).sort(cmp);
   if(!vs.length)return'';
-  return `<details class="vl"><summary>${t('versesin',vs.length)}</summary><div>${vs.map(([s,a])=>`<button data-v="${s}:${a}">${s}:${a}</button>`).join('')}</div></details>`;
+  return `<div class="vl" role="group" aria-label="${esc(t('versesin',vs.length))}">${vs.map(([s,a])=>`<button data-v="${s}:${a}" data-p="${paraFor(L,s+':'+a)}">${lang==='ar'?AN(s)+':'+AN(a):s+':'+a}</button>`).join('')}</div>`;
 }
 
 /* the āyāt each passage takes up, in full, at its head */
@@ -709,7 +711,7 @@ function tick(t){
     if(el){el.closest('.blk').classList.add('now')}lastP=p;if(follow&&!au.paused)showCurrent()}
   const el=$('p'+p);let on=null;
   if(el&&c.words[p])for(const w of el.querySelectorAll('.w[data-t]')){if(+w.dataset.t<=t+0.05)on=w;else break}
-  if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on;wm()}
+  if(on!==lastW){lastW?.classList.remove('on');on?.classList.add('on');lastW=on;wm();if(on)vlMark(+on.closest('p').id.slice(1))}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){follow=true;$('back2').classList.remove('show');PL.at(+b.dataset.seek,true);return}
   const w=e.target.closest('.w');if(w&&L){openCard(w);return}
