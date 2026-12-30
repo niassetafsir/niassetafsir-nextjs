@@ -846,7 +846,12 @@ function fits(word,v){const r=(v[1]||'').split(' ').filter(c=>c&&c!=='ء').map(N
 const BARE=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u08d3-\u08ff]/g,'');
 // Checked meanings, by written form, take priority over the analyser.
 function checked(w){const F=cache.glossfix,k=BARE(w.textContent);return F&&k in F?(F[k]==='-'?'':F[k]):null}
+// The taṣliya, said as four words, shows as one meaning on each of them.
+const SAW=[/^صل[ىي]$/,/^الله$/,/^علي[هك]$/,/^وسلم$/];
+function saw(w){const ws=w.closest('p').querySelectorAll('.w'),x=+w.dataset.x,b=t=>BARE(t.textContent);
+  for(let k=0;k<4;k++){const s0=x-k;if(s0<0)continue;let ok=true;for(let j=0;j<4;j++){const e=ws[s0+j];if(!e||!SAW[j].test(b(e))){ok=false;break}}if(ok)return BARE(ws[s0+2].textContent).endsWith('ك')?2:1}return 0}
 function meaning(w){
+  {const z=saw(w);if(z)return z===2?'ﷺ Allah bless you and give you peace':'ﷺ Allah bless him and give him peace'}
   const c=checked(w);if(c!==null)return c;
   const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
   const RG=cache.rootgloss||{};const lane=k=>{const s=k&&RG[k];return s?s[0]:''};
