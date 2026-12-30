@@ -535,7 +535,7 @@ async function lesson(id,verse){
   setMode(L.anyAr?mode:'en',!L.anyAr);
   document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   $('aa').onclick=()=>{size=size>=2?-1:size+1;setSize()};
-  const wb=$('wmb');if(wb)wb.onclick=()=>{wmOn=!wmOn;store.set('mf-wm',wmOn);wb.setAttribute('aria-pressed',wmOn);wm()};load('rootgloss');const tb=$('trb');$('text').classList.toggle('show-tr',trOn);if(tb)tb.onclick=()=>{trOn=!trOn;store.set('mf-tr',trOn);tb.setAttribute('aria-pressed',trOn);$('text').classList.toggle('show-tr',trOn)};
+  const wb=$('wmb');if(wb)wb.onclick=()=>{wmOn=!wmOn;store.set('mf-wm',wmOn);wb.setAttribute('aria-pressed',wmOn);wm()};load('rootgloss');load('glossfix');const tb=$('trb');$('text').classList.toggle('show-tr',trOn);if(tb)tb.onclick=()=>{trOn=!trOn;store.set('mf-tr',trOn);tb.setAttribute('aria-pressed',trOn);$('text').classList.toggle('show-tr',trOn)};
   document.querySelectorAll('.vl button').forEach(b=>b.onclick=()=>goVerse(b.dataset.v));
   const cont=PL.cur&&PL.cur.id===L.id&&!au.paused;
   if(cont){$('player').classList.add('show');lastP=-1;lastW=null;tick(PL.time());showCurrent(true)}else PL.open(L);offInit(L);
@@ -843,7 +843,11 @@ function glossEnglish(raw, pos, word = '') {
 // Silence over a wrong guess: the analyser's root letters must stand, in order, in the word as printed.
 const NRM=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 function fits(word,v){const r=(v[1]||'').split(' ').filter(c=>c&&c!=='ء').map(NRM).filter((c,i,a)=>c!==a[i-1]),t=NRM(word);let i=0;for(const ch of t)if(i<r.length&&ch===r[i])i++;return i===r.length}
+const BARE=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u08d3-\u08ff]/g,'');
+// Checked meanings, by written form, take priority over the analyser.
+function checked(w){const F=cache.glossfix,k=BARE(w.textContent);return F&&k in F?(F[k]==='-'?'':F[k]):null}
 function meaning(w){
+  const c=checked(w);if(c!==null)return c;
   const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
   const RG=cache.rootgloss||{};const lane=k=>{const s=k&&RG[k];return s?s[0]:''};
   let g='';
@@ -873,26 +877,27 @@ const POS={noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'};
 let picked=null;
 function closeCard(){$('card').classList.remove('show');picked?.classList.remove('pick');picked=null;wm()}
 async function openCard(w){
+  await load('glossfix');
   picked?.classList.remove('pick');picked=w;w.classList.add('pick');
   const p=w.closest('p').id.slice(1),x=+w.dataset.x,ids=L.vi?.[p],v=ids?L.v[ids[x]]:null,fx=L.q?.[p]?.[x]||null;
-  let rootKey=null;
+  let rootKey=null;const fixed=checked(w)!==null;
   if(fx)rootKey=fx[0]||fx[1];
-  else if(v&&v[1]&&!NO_ROOT.has(v[2])){const RM=await load('rootmap');const m=RM[v[1]+'|'+v[0]]||RM[v[1]];if(m)rootKey=m[0]||m[1]}
+  else if(!fixed&&v&&v[1]&&!NO_ROOT.has(v[2])){const RM=await load('rootmap');const m=RM[v[1]+'|'+v[0]]||RM[v[1]];if(m)rootKey=m[0]||m[1]}
   const RG=rootKey?await load('rootgloss'):{};const sense=rootKey&&RG[rootKey];
   const bw=rootKey?[...rootKey].map(c=>BW[c]||'').join(''):'';
-  const t=w.dataset.t;
+  const wt=w.dataset.t;
   $('card').innerHTML=`<button class="x" aria-label="${t('close')}">×</button>
     <div class="wd">${esc(w.textContent)}</div>
-    ${v?`<div class="lm"><span class="am">${esc(v[0])}</span> · ${esc(t('pos')[v[2]]||v[2])}</div><div class="gl">${esc(fx&&fx[2]?(sense?sense[0]:''):(glossEnglish(v[3],v[2],v[0])||v[3]))}<small>${fx&&fx[2]?'Lane':t('gloss')}</small></div>`:`<div class="gl"><small>${t('noreading')}</small></div>`}
+    ${fixed?`<div class="gl">${esc(checked(w))}</div>`:v?`<div class="lm"><span class="am">${esc(v[0])}</span> · ${esc(t('pos')[v[2]]||v[2])}</div><div class="gl">${esc(checked(w)??(fx&&fx[2]?(sense?sense[0]:''):(glossEnglish(v[3],v[2],v[0])||v[3])))}<small>${checked(w)!==null?'':fx&&fx[2]?'Lane':t('gloss')}</small></div>`:`<div class="gl"><small>${t('noreading')}</small></div>`}
     ${rootKey?`<div class="rt"><span class="k">${t('root')}</span><span class="r">${esc([...rootKey].join(' '))}</span>${sense?`<span class="k">${t('sense')}</span><span class="s">${esc(sense[0])} <small>— ${sense[1]==='lane'?'Lane':'checked'}</small></span>`:''}</div>`:''}
-    <div class="acts">${t?`<button class="pri" data-hear="${t}">${t('hear')}</button>`:''}${rootKey?`<button data-lane="${esc(rootKey)}">${t('lane')}</button>`:''}${bw?`<a href="http://ejtaal.net/aa/#bwq=${encodeURIComponent(bw)}" target="_blank" rel="noopener">Hans Wehr ↗</a>`:''}</div>
+    <div class="acts">${wt?`<button class="pri" data-hear="${wt}">${t('hear')}</button>`:''}${rootKey?`<button data-lane="${esc(rootKey)}">${t('lane')}</button>`:''}${bw?`<a href="http://ejtaal.net/aa/#bwq=${encodeURIComponent(bw)}" target="_blank" rel="noopener">Hans Wehr ↗</a>`:''}</div>
     <div class="lane" id="lanebox"></div>`;
   $('card').classList.add('show');wm();
 }
 $('card').addEventListener('click',async e=>{
   e.stopPropagation();
   if(e.target.closest('.x')){closeCard();return}
-  const h=e.target.closest('[data-hear]');if(h){const t=+h.dataset.hear;closeCard();follow=true;$('back2').classList.remove('show');PL.at(t,true);return}
+  const h=e.target.closest('[data-hear]');if(h){const ht=+h.dataset.hear;closeCard();follow=true;$('back2').classList.remove('show');PL.at(ht,true);return}
   const b=e.target.closest('[data-lane]');if(b){const k=b.dataset.lane,box=$('lanebox');box.innerHTML=`<p><i>${t('loading')}</i></p>`;
     const I=await load('lane/index'),n=I[k[0]],sh=n!=null?await load('lane/'+n):{},en=sh[k];
     box.innerHTML=en?`<h4>${t('laneH')}</h4><p>${esc(en.t)}${en.f>en.t.length?` <i>${t('lanemore')}</i>`:''}</p>`:`<p><i>${t('nolane')}</i></p>`;b.remove()}
