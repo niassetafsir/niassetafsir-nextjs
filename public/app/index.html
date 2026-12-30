@@ -48,7 +48,8 @@ html.night .ri .ar,html.night .res{color:var(--ink)}
 .off{text-align:center;margin:4px 0 10px;font-size:15px}.off button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px}.off span{color:var(--mute);font-style:italic}
 .tl{display:none;font-family:'Gentium Book Plus',serif;font-style:italic;font-size:17px!important;line-height:1.5!important;color:var(--mute);text-align:left!important;text-align-last:auto;word-spacing:normal;margin:-.2em 0 1.1em;padding-inline-start:10px;border-inline-start:2px solid var(--gold)}#text .arc p.tl{display:none!important}#text.show-tr .arc p.tl{display:block!important}#trb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 html[dir=rtl] .en,html[dir=rtl] .tl,html[dir=rtl] #ptime,html[dir=rtl] .du,html[dir=rtl] #back,html[dir=rtl] #fwd,html[dir=rtl] #rate,html[dir=rtl] .tm{direction:ltr;unicode-bidi:isolate}
-html[lang=ar] .cover .sub,html[lang=ar] .note,html[lang=ar] .noar,html[lang=ar] .rh,html[lang=ar] .seg button,html[lang=ar] .vl summary,html[lang=ar] .ab{font-family:'Harmattan',serif;font-style:normal;letter-spacing:0;font-variant:normal}html[lang=ar] .cover .sub{font-size:22px}html[lang=ar] .note{font-size:17px}html[lang=ar] .rh{font-size:18px}
+html[lang=ar] .cover .sub,html[lang=ar] .note,html[lang=ar] .noar,html[lang=ar] .rh,html[lang=ar] .seg button,html[lang=ar] .vl summary,html[lang=ar] .ab{font-family:'Harmattan',serif;font-style:normal;letter-spacing:0;font-variant:normal}.cover .pan a.url{display:block;font-family:'Gentium Book Plus',serif;font-size:12.5px;letter-spacing:.2em;color:var(--goldl)!important;text-decoration:none!important;margin:4px 0 2px;font-size:12.5px!important}
+.cover .sub{font-size:22px}html[lang=ar] .note{font-size:17px}html[lang=ar] .rh{font-size:18px}
 html[lang=ar] h1.arh1{font-family:'Harmattan',serif;font-size:28px;letter-spacing:0;text-transform:none;font-weight:700}html[lang=ar] .toc h3.arh{font-family:'Harmattan',serif;font-size:24px;font-weight:700}
 
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);border-top:1px solid #5A3A22;padding:4px 0 max(4px,env(safe-area-inset-bottom))}
@@ -356,7 +357,7 @@ const setNight=on=>{document.documentElement.classList.toggle('night',on);$('nig
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
 en:{contents:'Contents',sofar:'to 170 in this volume',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Lessons',search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
- sub:"Tafsir of Sheikh Ibrahim Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
+ sub:"The tafsīr of Shaykh Ibrāhīm Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
  versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
@@ -439,6 +440,7 @@ function home(){
       <svg class="flood" viewBox="0 0 240 34" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M4 10c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#C8912E" stroke-width="2.4"/><path d="M4 19c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#B8492A" stroke-width="2.4"/><path d="M4 28c20-9 40-9 59 0s39 9 58 0 39-9 58 0 39 9 57 0" stroke="#EDE0C4" stroke-width="1.8"/></g></svg>
       <div class="en">MANṬIQ AL-FAYḌA</div>
       <div class="sub">${t('sub')}</div>
+      <a class="url" href="https://niassetafsir.org" dir="ltr">NIASSETAFSIR.ORG</a>
       <a class="go" href="#l${pl?pl.id:1}"><svg viewBox="0 0 20 20"><path d="${PLAY}"/></svg>${pl?t('cont',pl.id):t('begin')}</a>
     </div></div>
   </section>
