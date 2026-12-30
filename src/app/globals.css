@@ -2457,6 +2457,8 @@ html mark.search-mark { background: none !important; color: var(--f-red) !import
 /* The English of the word being heard, floating above it (ReadAlong.tsx), Both view only. */
 .ra-wm { position: fixed; z-index: 60; pointer-events: none; max-width: 80vw; padding: 3px 10px 4px; border-radius: 8px; background: #1B1510 !important; color: #EFE3C6 !important; border: 0; border-bottom: 2px solid #8a6d1f; font: italic 16px/1.3 'EB Garamond', Georgia, serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); opacity: 0; transition: opacity .15s, left .12s, top .12s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ra-wm.show { opacity: 1; }
+/* English alone: the sentence answering the passage being heard (BookReader.tsx). */
+::highlight(br-heard) { background-color: rgba(138, 109, 31, 0.18); text-decoration: underline; text-decoration-color: #8a6d1f; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html body div.ra-wm.ra-wm { color: #EFE3C6 !important; -webkit-text-fill-color: #EFE3C6 !important; }
 html[data-theme="dark"] body div.ra-wm.ra-wm, html:not([data-theme]) body div.ra-wm.ra-wm { background: #EFE0C0 !important; color: #24130C !important; -webkit-text-fill-color: #24130C !important; }
 /* Verse strip at the head of a lesson (BookReader.tsx). */

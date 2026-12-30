@@ -205,6 +205,62 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
     return () => window.removeEventListener('lesson-audio-para', on);
   }, [blockOfPara, pageOfBlock, whole]);
 
+  // English alone: the sentence that answers the passage being heard is marked. The English is not
+  // timed word by word, so the passage's time is shared among its sentences by their length.
+  useEffect(() => {
+    const HL = (typeof CSS !== 'undefined' && (CSS as unknown as { highlights?: Map<string, unknown> }).highlights) || null;
+    const Hi = (window as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
+        if (!HL || !Hi) return;
+    if (view !== 'en' || hearing === null || !audioStarts) { HL.delete('br-heard'); return; }
+    const startOf = (bi: number) => {
+      const ts = blocks[bi].arIdx.map(a => audioStarts[String(a)]).filter((x): x is number => x !== undefined);
+      return ts.length ? Math.min(...ts) : undefined;
+    };
+    const s0 = startOf(hearing);
+    let s1: number | undefined;
+    for (let j = hearing + 1; j < blocks.length && s1 === undefined; j++) s1 = startOf(j);
+    if (s0 === undefined) { HL.delete('br-heard'); return; }
+    let sents: [Range, number][] | null = null, lastK = -1;
+    const build = () => {
+      const art = document.getElementById(`blk-${hearing}`);
+      if (!art) return null;
+      const nodes: [Text, number][] = []; let txt = '';
+      art.querySelectorAll('.br-en').forEach(el => {
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode() as Text | null; n; n = tw.nextNode() as Text | null) { nodes.push([n, txt.length]); txt += n.data; }
+        txt += ' ';
+      });
+      if (!nodes.length) return null;
+      const at = (i: number): [Text, number] => { let k = nodes.length - 1; while (k > 0 && nodes[k][1] > i) k--; const [n, o] = nodes[k]; return [n, Math.min(i - o, n.length)]; };
+      const re = /[^.?!]*[.?!]+[”’⟩»)\]]*\s*|[^.?!]+$/g, out: [Range, number][] = [];
+      let m: RegExpExecArray | null;
+      // 'Q. 2:6' and 'b. Abī' are not sentence ends.
+      const mk = txt.replace(/\b(Q|b|cf|i\.e|e\.g|vol|pp?|ch)\./g, w => w.slice(0, -1) + '\u2024');
+      while ((m = re.exec(mk)) && m[0]) {
+        const lead = m[0].length - m[0].trimStart().length, a = m.index + lead, z = m.index + m[0].trimEnd().length;
+        if (z <= a) continue;
+        const r = document.createRange(), A = at(a), Z = at(z);
+        r.setStart(A[0], A[1]); r.setEnd(Z[0], Z[1]); out.push([r, z - a]);
+      }
+      const tot = out.reduce((x, y) => x + y[1], 0) || 1; let acc = 0;
+      return out.map(([r, n]) => { const st = acc / tot; acc += n; return [r, st] as [Range, number]; });
+    };
+    const on = (e: Event) => {
+      const t = (e as CustomEvent<number>).detail;
+      if (typeof t !== 'number') return;
+      sents ||= build();
+      if (!sents || !sents.length) return;
+      const span = (s1 ?? s0 + 60) - s0, f = Math.max(0, Math.min(0.999, (t - s0) / (span > 0 ? span : 60)));
+      let k = 0; sents.forEach(([, st], i) => { if (st <= f) k = i; });
+      if (k === lastK) return;
+      lastK = k; HL.set('br-heard', new Hi(sents[k][0]));
+      const q = sents[k][0].getBoundingClientRect();
+      if (q.top < 80 || q.bottom > window.innerHeight * 0.8) window.scrollBy({ top: q.top - window.innerHeight * 0.4, behavior: 'smooth' });
+    };
+    window.addEventListener('lesson-audio-time', on);
+    return () => { window.removeEventListener('lesson-audio-time', on); HL.delete('br-heard'); };
+  }, [view, hearing, audioStarts, blocks, page]);
+
   // The player at the bottom (LessonPlayer) opens the page of the passage it is reading.
   useEffect(() => {
     const on = (e: Event) => {
@@ -388,7 +444,7 @@ export default function BookReader({ lessonId, blocks, translated, verseParas, p
         );
       })}
 
-      {readAlong && <ReadAlong lessonId={lessonId} view={translated ? view : 'ar'} onListen={() => { if (view === 'en') setViewState('both'); }} />}
+      {readAlong && <ReadAlong lessonId={lessonId} view={translated ? view : 'ar'} onListen={() => { /* English alone now follows the recording by sentence, so listening keeps the reader's view */ }} />}
 
       {(AUDIO_MAP[LESSON_SURA[lessonId]] || translated) && (
         <LessonPlayer lessonId={lessonId} blocks={blocks.map(b => ({ arIdx: b.arIdx, hasEn: b.en.length > 0 }))} starts={audioStarts} translated={translated} />
