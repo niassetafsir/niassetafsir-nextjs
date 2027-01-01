@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 
 type Fixed = [string | null, string | null, 1?];
 // q: words of a quoted āya, with the Quranic Arabic Corpus root (scripts/readalong/quran_roots.py)
-type Data = { t: Record<string, (number | null)[]>; v: [string, string, string, string][]; i: Record<string, number[]>; q?: Record<string, Record<string, Fixed>> };
+type Data = { t: Record<string, (number | null)[]>; v: [string, string, string, string][]; i: Record<string, number[]>; q?: Record<string, Record<string, Fixed>>; gx?: Record<string, Record<string, string>> };
 
 const RUN = /[ء-يٱؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]+/g;
 const LETTER = /[ء-يٱ]/;
@@ -51,6 +51,9 @@ function wrap(div: HTMLElement, d: Data) {
   spans.forEach((sp, j) => {
     const x = n === k ? j : Math.round(j * (k - 1) / Math.max(n - 1, 1));
     sp.dataset.w = String(x); sp.dataset.v = String(ids[x]);
+    // A meaning checked for this one occurrence, where the written form has more than one sense.
+    const o = d.gx?.[p]?.[String(j)];
+    if (o != null) sp.dataset.g = o;
     const t = times?.[x];
     if (t != null) sp.dataset.t = String(t);
   });
@@ -96,6 +99,7 @@ function fits(word: string, root: string) {
 const NAME_OK = /Quran|Jew|Islam|Torah|Christian|Jihad|Sharia|Maghreb|Jerusalem|Surah|Roman|Kaaba|Hejaz|Syria|Persian|Galilee|Mecca|Medina|Arab/;
 function meaningOf(sp: HTMLElement, v: [string, string, string, string] | null, q: Fixed | null): string {
   if (isTasliya(sp)) return 'ﷺ';
+  if (sp.dataset.g != null) return sp.dataset.g === '-' ? '' : sp.dataset.g;
   const word = sp.textContent || '', c = checkedOf(word);
   if (c !== null) return c;
   if (!v || q?.[2]) return '';
@@ -305,7 +309,7 @@ export default function ReadAlong({ lessonId, onListen, view }: { lessonId: numb
       picked.current = sp; sp.classList.add('ra-pick');
       const para = sp.closest<HTMLElement>('.br-ar[data-para]')?.dataset.para;
       const q = (para && sp.dataset.w && data.q?.[para]?.[sp.dataset.w]) || null;
-      setCard({ word: sp.textContent || '', v: data.v[Number(sp.dataset.v)] || null, t: sp.dataset.t ? Number(sp.dataset.t) : null, q, m: meaningOf(sp, data.v[Number(sp.dataset.v)] || null, q), fixed: isTasliya(sp) || checkedOf(sp.textContent || '') !== null });
+      setCard({ word: sp.textContent || '', v: data.v[Number(sp.dataset.v)] || null, t: sp.dataset.t ? Number(sp.dataset.t) : null, q, m: meaningOf(sp, data.v[Number(sp.dataset.v)] || null, q), fixed: isTasliya(sp) || sp.dataset.g != null || checkedOf(sp.textContent || '') !== null });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     document.addEventListener('click', onClick);
