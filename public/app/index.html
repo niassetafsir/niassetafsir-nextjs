@@ -544,7 +544,7 @@ function wrapWords(p,times){
     out+=seg(p.slice(last,m.index));
     const t=k?times[n===k?j:Math.round(j*(k-1)/Math.max(n-1,1))]:null;
     const x=k?(n===k?j:Math.round(j*(k-1)/Math.max(n-1,1))):j;
-    out+=`<span class="w" data-x="${x}"${t!=null?` data-t="${t}"`:''}>${esc(m[0])}</span>`;
+    out+=`<span class="w" data-j="${j}" data-x="${x}"${t!=null?` data-t="${t}"`:''}>${esc(m[0])}</span>`;
     last=m.index+m[0].length;
   });
   out+=seg(p.slice(last));if(inQ)out+='</span>';
@@ -923,7 +923,9 @@ const NRM=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,
 function fits(word,v){const r=(v[1]||'').split(' ').filter(c=>c&&c!=='ء').map(NRM).filter((c,i,a)=>c!==a[i-1]),t=NRM(word);let i=0;for(const ch of t)if(i<r.length&&ch===r[i])i++;return i===r.length}
 const BARE=x=>x.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u08d3-\u08ff]/g,'');
 // Checked meanings, by written form, take priority over the analyser.
-function checked(w){const F=cache.glossfix,k=BARE(w.textContent);return F&&k in F?(F[k]==='-'?'':F[k]):null}
+// A meaning for this one occurrence (L.gx[paragraph][word]) comes first, then the meaning for the written form.
+function checked(w){const p=w.closest('p')?.id?.slice(1),o=L?.gx?.[p]?.[w.dataset.j];if(o!=null)return o==='-'?'':o;
+  const F=cache.glossfix,k=BARE(w.textContent);return F&&k in F?(F[k]==='-'?'':F[k]):null}
 // The taṣliya, said as four words, shows as one meaning on each of them.
 const SAW=[/^صل[ىي]$/,/^الله$/,/^علي[هك]$/,/^وسلم$/];
 function saw(w){const ws=w.closest('p').querySelectorAll('.w'),x=+w.dataset.x,b=t=>BARE(t.textContent);
