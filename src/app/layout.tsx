@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import PersistentNav from "@/components/PersistentNav";
 import ScrollToTop from "@/components/ScrollToTop";
 import SiteFooter from "@/components/SiteFooter";
+import NewsBar from "@/components/NewsBar";
 import ServiceWorker from "@/components/ServiceWorker";
 
 export const metadata: Metadata = {
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-bg min-h-screen pb-16">
         <ScrollToTop />
         <SiteNav />
+        <NewsBar />
         <PersistentNav />
         {children}
         <SiteFooter />
