@@ -288,6 +288,9 @@ html[data-size="-1"] .arc p{font-size:21px}html[data-size="-1"] .en p{font-size:
 #player.mini #pp{width:36px;height:36px;grid-row:1}
 #player.mini .pin{grid-template-columns:auto minmax(0,1fr) 30px}
 #player.mini .strip{height:3px}
+#player.mini #pclose,#player.mini #pmin{top:50%;transform:translateY(-50%)}
+.pin .ctl{margin-right:72px}
+@media(max-width:600px){.pin .ctl{margin-right:0}.pin .lab{padding-right:72px}#player.mini .pin .lab{padding-right:0}}
 #player .strip{height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%230E1730'/%3E%3Crect width='2' height='2' fill='%23C9A84C'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%236B2424'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23C9A84C'/%3E%3C/svg%3E")}
 .pl{background:var(--cloth);color:var(--goldl);padding:8px 14px max(8px,env(safe-area-inset-bottom))}
 .pin{max-width:900px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center}
@@ -306,6 +309,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--gold
 .ctl{grid-row:1/3;grid-column:3;display:flex;gap:4px}
 .ctl button{background:none;border:0;color:var(--goldl);border-radius:3px;min-width:42px;min-height:44px;font-size:14px;padding:0 6px}
 .ctl button:hover{background:#2a3b64}
+#rep[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+.ctl button svg{display:block;margin:auto}
+@media(max-width:600px){.ctl button{min-width:36px;padding:0 3px}}
 @media(max-width:600px){.pin{grid-template-columns:auto minmax(0,1fr)}.lab{font-size:13px;gap:8px}.ctl{grid-row:3;grid-column:1/-1;justify-content:space-between;margin-top:2px}.status{grid-column:1/-1}#back2,#toast{bottom:130px}#card{bottom:128px}}
 .status{grid-column:2/-1;grid-row:4;font-size:13px;font-style:italic;color:#aeb8d2;min-height:0}
 .status:empty{display:none}
@@ -343,8 +349,11 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--gold
     <div class="lab"><b id="plab">Lesson</b><span id="ptime">0:00</span></div>
     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in lesson">
     <div class="ctl">
+      <button id="prevp" aria-label="Previous passage" title="Previous passage"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4 4h2v12H4zM16 4v12L7 10z"/></svg></button>
       <button id="back" aria-label="Back 15 seconds">−15</button>
       <button id="fwd" aria-label="Forward 15 seconds">+15</button>
+      <button id="nextp" aria-label="Next passage" title="Next passage"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M14 4h2v12h-2zM4 4v12l9-6z"/></svg></button>
+      <button id="rep" aria-pressed="false" aria-label="Repeat this passage" title="Repeat this passage"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V7.5A2.5 2.5 0 0 1 6.5 5H15l-2.5-2.5M16 11v1.5a2.5 2.5 0 0 1-2.5 2.5H5l2.5 2.5"/></svg></button>
       <button id="rate" aria-label="Speed">1×</button>
       <button id="sleep" aria-label="Sleep timer: off" title="Sleep timer">☾</button>
       <button id="share" aria-label="Share this moment" title="Share this moment"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg></button>
@@ -381,10 +390,10 @@ en:{contents:'Contents',sofar:'to 87 so far',ayat:'āyāt',bysura:'Browse by sū
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
  versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
- play:'Play',pause:'Pause',back:'Back 15 seconds',fwd:'Forward 15 seconds',speed:'Speed',sleep:'Sleep timer',sleepoff:'Sleep timer: off',sleepmin:n=>`Sleep timer: ${n} minutes`,
+ play:'Play',pause:'Pause',back:'Back 15 seconds',prevp:'Previous passage',nextp:'Next passage',repl:'Repeat this passage',fwd:'Forward 15 seconds',speed:'Speed',sleep:'Sleep timer',sleepoff:'Sleep timer: off',sleepmin:n=>`Sleep timer: ${n} minutes`,
  stops:n=>`Stops in ${n} minutes`,sleepoffT:'Sleep timer off',sleptT:'Sleep timer: paused',share:'Share this moment',copied:(n,t)=>`Link copied: Lesson ${n} at ${t}`,
  backvoice:'↓ Back to the voice',loading:'Loading…',tapagain:'Tap play again to start',shared:t=>`Shared moment · ${t} · press play`,ready:t=>`Ready to resume at ${t}`,
- versestat:(s,v)=>`${s} ${v} · press play to hear it`,playhere:'Play from here',position:'Position in lesson',
+ versestat:(s,v)=>`${s} ${v} · press play to hear it`,playhere:'Play from here',repon:'Repeating this passage',position:'Position in lesson',
  verse:'Verse',opening:'Opening of the sūra',containing:q=>`Verses containing “${q}”`,none:'No verse found',try:'Try 2:255, Baqara 30, or a few Arabic words.',
  notdemo:n=>`Lesson ${n}, not in this demo`,notin:'Not in the lessons',go:n=>`Lesson ${n} ›`,searching:'Searching…',
  gloss:'machine gloss',noreading:'No reading for this word yet',root:'Root',sense:'Sense',hear:'▶ Hear it',lane:"Lane's entry",laneH:'Lane, Arabic–English Lexicon',
@@ -396,10 +405,10 @@ fr:{contents:'Sommaire',sofar:'jusqu’à 87 pour l’instant',ayat:'versets',by
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
  versesin:n=>`Versets de cette leçon · ${n}`,noar:"Le texte arabe de cette leçon paraîtra ici une fois vérifié sur l'enregistrement.",
- play:'Lecture',pause:'Pause',back:'Reculer de 15 secondes',fwd:'Avancer de 15 secondes',speed:'Vitesse',sleep:'Minuterie',sleepoff:'Minuterie : désactivée',sleepmin:n=>`Minuterie : ${n} minutes`,
+ play:'Lecture',pause:'Pause',back:'Reculer de 15 secondes',prevp:'Passage précédent',nextp:'Passage suivant',repl:'Répéter ce passage',fwd:'Avancer de 15 secondes',speed:'Vitesse',sleep:'Minuterie',sleepoff:'Minuterie : désactivée',sleepmin:n=>`Minuterie : ${n} minutes`,
  stops:n=>`Arrêt dans ${n} minutes`,sleepoffT:'Minuterie désactivée',sleptT:'Minuterie : en pause',share:'Partager ce moment',copied:(n,t)=>`Lien copié : leçon ${n} à ${t}`,
  backvoice:'↓ Revenir à la voix',loading:'Chargement…',tapagain:'Touchez de nouveau lecture',shared:t=>`Moment partagé · ${t} · appuyez sur lecture`,ready:t=>`Prêt à reprendre à ${t}`,
- versestat:(s,v)=>`${s} ${v} · appuyez sur lecture pour l'entendre`,playhere:"Écouter à partir d'ici",position:'Position dans la leçon',
+ versestat:(s,v)=>`${s} ${v} · appuyez sur lecture pour l'entendre`,playhere:"Écouter à partir d'ici",repon:'Ce passage se répète',position:'Position dans la leçon',
  verse:'Verset',opening:'Début de la sourate',containing:q=>`Versets contenant « ${q} »`,none:'Aucun verset trouvé',try:'Essayez 2:255, Baqara 30, ou quelques mots arabes.',
  notdemo:n=>`Leçon ${n}, pas dans cette démo`,notin:'Hors des leçons',go:n=>`Leçon ${n} ›`,searching:'Recherche…',
  gloss:'glose automatique',noreading:'Pas encore de lecture pour ce mot',root:'Racine',sense:'Sens',hear:'▶ Écouter',lane:'Article de Lane',laneH:'Lane, Arabic–English Lexicon',
@@ -411,10 +420,10 @@ ar:{contents:'الفهرس',sofar:'حتى ٨٧ إلى الآن',ayat:'آية',by
  stopped:(a,b)=>`توقفتَ عند ${a} من ${b}`,resume:'تابِع',note:'تسجيلات سنة ١٩٦٤، مُنقّاة من الضجيج ومضغوطة للهاتف. الترجمة الإنجليزية مسودة. يظهر النص العربي درسًا درسًا كلما قوبل بالتسجيل.',
  aboutlink:'عن هذه النشرة',saved:'المقاطع المحفوظة',rh:n=>`منطق الفيضة · الدرس ${n}`,both:'كلاهما',ar:'العربية',en:'الإنجليزية',size:'حجم الخط',
  versesin:n=>`آيات هذا الدرس · ${n}`,noar:'يظهر النص العربي لهذا الدرس هنا بعد مقابلته بالتسجيل.',
- play:'تشغيل',pause:'إيقاف مؤقت',back:'رجوع ١٥ ثانية',fwd:'تقدّم ١٥ ثانية',speed:'السرعة',sleep:'مؤقّت النوم',sleepoff:'مؤقّت النوم: متوقف',sleepmin:n=>`مؤقّت النوم: ${n} دقيقة`,
+ play:'تشغيل',pause:'إيقاف مؤقت',back:'رجوع ١٥ ثانية',prevp:'المقطع السابق',nextp:'المقطع التالي',repl:'كرّر هذا المقطع',fwd:'تقدّم ١٥ ثانية',speed:'السرعة',sleep:'مؤقّت النوم',sleepoff:'مؤقّت النوم: متوقف',sleepmin:n=>`مؤقّت النوم: ${n} دقيقة`,
  stops:n=>`يتوقف بعد ${n} دقيقة`,sleepoffT:'أُلغي مؤقّت النوم',sleptT:'مؤقّت النوم: توقف التشغيل',share:'شارك هذه اللحظة',copied:(n,t)=>`نُسخ الرابط: الدرس ${n} عند ${t}`,
  backvoice:'↓ العودة إلى الصوت',loading:'جارٍ التحميل…',tapagain:'اضغط التشغيل مرة أخرى',shared:t=>`لحظة مشتركة · ${t} · اضغط التشغيل`,ready:t=>`جاهز للمتابعة عند ${t}`,
- versestat:(s,v)=>`${s} ${v} · اضغط التشغيل لتسمعها`,playhere:'شغّل من هنا',position:'الموضع في الدرس',
+ versestat:(s,v)=>`${s} ${v} · اضغط التشغيل لتسمعها`,playhere:'شغّل من هنا',repon:'يتكرر هذا المقطع',position:'الموضع في الدرس',
  verse:'آية',opening:'أول السورة',containing:q=>`آيات فيها «${q}»`,none:'لم تُوجد آية',try:'جرّب ٢:٢٥٥، البقرة ٣٠، أو كلمات عربية.',
  notdemo:n=>`الدرس ${n}، ليس في هذا التطبيق بعد`,notin:'ليست في الدروس',go:n=>`الدرس ${n} ›`,searching:'جارٍ البحث…',
  gloss:'شرح آلي',noreading:'لا قراءة لهذه الكلمة بعد',root:'الجذر',sense:'المعنى',hear:'▶ استمع',lane:'مادة لين',laneH:'لين، المعجم العربي الإنجليزي',
@@ -435,7 +444,7 @@ function applyStatic(){
   $('home').setAttribute('aria-label',t('contents'));$('night').setAttribute('aria-label',t('night'));
   $('lang').textContent=lang==='en'?'FR':lang==='fr'?'ع':'EN';$('lang').setAttribute('aria-label',t('lang'));
   $('back2').textContent=t('backvoice');$('seek').setAttribute('aria-label',t('position'));
-  $('back').setAttribute('aria-label','−15, '+t('back'));$('fwd').setAttribute('aria-label','+15, '+t('fwd'));$('rate').setAttribute('aria-label',$('rate').textContent+', '+t('speed'));
+  $('back').setAttribute('aria-label','−15, '+t('back'));for(const k of['prevp','nextp'])$(k).setAttribute('aria-label',t(k)),$(k).title=t(k);$('rep').setAttribute('aria-label',t('repl'));$('rep').title=t('repl');$('fwd').setAttribute('aria-label','+15, '+t('fwd'));$('rate').setAttribute('aria-label',$('rate').textContent+', '+t('speed'));
   $('sleep').title=t('sleep');$('share').title=t('share');$('share').setAttribute('aria-label',t('share'));
   $('pp').setAttribute('aria-label',au.paused?t('play'):t('pause'));$('card').setAttribute('aria-label',t('word'));
 }
@@ -655,7 +664,7 @@ const PL={cur:null,rec:0,chunk:-1,part:0,ri:1,rates:[0.8,1,1.2,1.5],
   skip(d){if(this.chunk>=0)this.at(this.time()+d,!au.paused)},
   rate(){this.ri=(this.ri+1)%this.rates.length;au.playbackRate=this.rates[this.ri];$('rate').textContent=this.rates[this.ri]+'×';$('rate').setAttribute('aria-label',$('rate').textContent+', '+t('speed'))}
 };
-au.addEventListener('ended',async()=>{const c=PL.cur;if(!c)return;const t=PL.time();if(t>=c.end-1)return;
+au.addEventListener('ended',async()=>{const c=PL.cur;if(!c)return;const t=PL.time();if(rp>=0&&rp===c.pt.length-1){await PL.at(c.pt[rp],true);return}if(t>=c.end-1)return;
   const p=Math.floor(t/OFF),T=t-p*OFF,k=Math.floor(T/CH)+1;
   await PL.at(k<(IDX.rec[c.sura+p]?.n??0)?p*OFF+k*CH:(p+1)*OFF,true)});
 au.addEventListener('play',()=>{$('player').classList.add('show');$('ppi').setAttribute('d',PAUSE);$('pp').setAttribute('aria-label',t('pause'));follow=true;$('back2').classList.remove('show');loop();ms('playing')});
@@ -663,7 +672,20 @@ au.addEventListener('pause',()=>{$('ppi').setAttribute('d',PLAY);$('pp').setAttr
 au.addEventListener('waiting',()=>stat(t('loading')));
 au.addEventListener('playing',()=>stat(''));
 $('pp').onclick=()=>PL.toggle();
-$('back').onclick=()=>PL.skip(-15);$('fwd').onclick=()=>PL.skip(15);$('rate').onclick=()=>PL.rate();
+$('back').onclick=()=>PL.skip(-15);
+// Passage by passage, as a Qurʾān app goes āya by āya (AK, Jan 2027). Back goes to the start of the
+// passage being heard, and to the one before only if that start is under three seconds behind.
+function toPara(d){const c=PL.cur;if(!c)return;if(PL.chunk<0&&d>0){PL.at(c.pt[Math.min(1,c.pt.length-1)],true);return}
+  let i=Math.max(0,lastP);if(d<0&&PL.time()-c.pt[i]<3)i--;else if(d>0)i++;
+  if(i<0)i=0;if(i>=c.pt.length)return;follow=true;$('back2').classList.remove('show');rp=rp>=0?i:-1;PL.at(c.pt[i],true)}
+$('prevp').onclick=()=>toPara(-1);$('nextp').onclick=()=>toPara(1);
+// Repeat: the passage being heard plays again from its start until the button is pressed again.
+let rp=-1,rpBusy=false;
+function setRep(on){rp=on?Math.max(0,lastP):-1;$('rep').setAttribute('aria-pressed',String(on));stat(on?t('repon'):'')}
+$('rep').onclick=()=>setRep(rp<0);
+function repCheck(tt){const c=PL.cur;if(rp<0||!c||rpBusy||au.paused)return;const end=rp+1<c.pt.length?c.pt[rp+1]:c.end;
+  if(tt>=end-0.15||tt<c.pt[rp]-1){rpBusy=true;PL.at(c.pt[rp],true).finally(()=>{rpBusy=false})}}
+$('fwd').onclick=()=>PL.skip(15);$('rate').onclick=()=>PL.rate();
 
 /* share a moment */
 const BASE='https://niassetafsir.org/app';
@@ -693,7 +715,7 @@ addEventListener('pagehide',save);
 /* lock-screen and headphone controls */
 function meta(){if(!('mediaSession' in navigator)||!PL.cur)return;try{
   navigator.mediaSession.metadata=new MediaMetadata({title:`Lesson ${PL.cur.id} · ${short(PL.cur.title)}`,artist:'Shaykh Ibrāhīm Niasse',album:'Manṭiq al-Fayḍa'});
-  const h={play:()=>PL.toggle(),pause:()=>au.pause(),seekbackward:()=>PL.skip(-15),seekforward:()=>PL.skip(15)};
+  const h={play:()=>PL.toggle(),pause:()=>au.pause(),seekbackward:()=>PL.skip(-15),seekforward:()=>PL.skip(15),previoustrack:()=>toPara(-1),nexttrack:()=>toPara(1)};
   for(const k in h)navigator.mediaSession.setActionHandler(k,h[k]);}catch{}}
 function ms(s){try{navigator.mediaSession.playbackState=s}catch{}}
 
@@ -716,7 +738,7 @@ addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Ho
 function showCurrent(now){const el=$('p'+lastP);if(!el)return;auto=Date.now();(mode==='en'||el.hidden||!L.anyAr?el.closest('.blk'):(lastW||el)).scrollIntoView({block:'center',behavior:now?'auto':'smooth'})}
 $('back2').onclick=()=>{follow=true;$('back2').classList.remove('show');showCurrent()};
 function tick(t){
-  const c=PL.cur;if(!c||!$('text'))return;
+  const c=PL.cur;if(!c||!$('text'))return;repCheck(t);
   if(!dragging)$('seek').value=Math.round(prog(t)*1000),showT(prog(t));
   let p=0;for(let i=0;i<c.pt.length;i++){if(c.pt[i]<=t+0.05)p=i;else break}
   if(p!==lastP){document.querySelector('.blk.now')?.classList.remove('now');const el=$('p'+p);
