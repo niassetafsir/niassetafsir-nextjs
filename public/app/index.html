@@ -130,6 +130,13 @@ form.s:focus-within{border-color:var(--gold)}
 .nb.lg{font:600 14px/1 "Gentium Book Plus",serif;letter-spacing:.08em}
 .nb[aria-pressed=true]{background:var(--gold);color:var(--deep)}
 @media(max-width:600px){.brand .caps{display:none}}
+#news{display:none;background:var(--gold);color:var(--deep);font-size:15px;line-height:1.35}
+#news.show{display:block}
+#news .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:8px 14px}
+#news a{color:var(--deep);font-weight:600;flex:1;text-decoration:none}
+#news a span{text-decoration:underline;text-underline-offset:3px}
+#news button{border:0;background:none;color:var(--deep);min-width:36px;min-height:36px;font-size:20px;line-height:1}
+html[lang=ar] #news{font-family:Harmattan,serif;font-size:18px}
 </style>
 <header>
   <div class="bar">
@@ -144,6 +151,7 @@ form.s:focus-within{border-color:var(--gold)}
     <button id="lang" class="nb lg" aria-label="Français">FR</button>
     <button id="night" class="nb" aria-label="Night reading" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
+  <div id="news" role="status"><div class="in"><a id="newsa" href="#l19"></a><button id="newsx" aria-label="Close">×</button></div></div>
 </header>
 
 <style>
@@ -1029,6 +1037,16 @@ $('home').onclick=()=>{if(location.hash)location.hash='';else home()};
 /* ---------- routing ---------- */
 let GO=null,JUMP=null;
 $('lang').onclick=()=>{lang=lang==='en'?'fr':lang==='fr'?'ar':'en';store.set('mf-lang',lang);applyStatic();const y=scrollY;const keep=PL.cur&&!au.paused;if(location.hash.startsWith('#l')&&L){const t0=PL.chunk>=0?Math.round(PL.time()):null;const was=!au.paused;lesson(L.id).then(async()=>{if(t0!=null){await PL.at(t0,was)}scrollTo(0,y)})}else route()};
+// What is new, shown once to people who have used the app before (AK, Jan 2027). Change NEWS.id for the next batch.
+const NEWS={id:'2027-01-l19-27',href:'#l19',
+  en:'New: Lessons 19–27, al-Aʿrāf 88 to al-Raʿd 18. <span>Start Lesson 19</span>',
+  fr:'Nouveau : leçons 19 à 27, d’al-Aʿrāf 88 à al-Raʿd 18. <span>Commencer la leçon 19</span>',
+  ar:'جديد: الدروس ١٩–٢٧، من الأعراف ٨٨ إلى الرعد ١٨. <span>ابدأ الدرس التاسع عشر</span>'};
+function newsInit(){const seen=store.get('mf-news');const used=store.get('mf-pos')||store.get('mf-mode')||store.get('mf-lang');
+  if(seen===NEWS.id)return;if(!used){store.set('mf-news',NEWS.id);return}
+  const a=$('newsa');a.innerHTML=NEWS[lang]||NEWS.en;a.href=NEWS.href;$('news').classList.add('show');
+  const done=()=>{store.set('mf-news',NEWS.id);$('news').classList.remove('show')};a.onclick=done;$('newsx').onclick=done}
+newsInit();
 // The player can be made small: play and pause, the lesson and the time, nothing else (AK, Jan 2027).
 function setMini(on){$('player').classList.toggle('mini',on);$('pmin').setAttribute('aria-expanded',String(!on));$('pmin').setAttribute('aria-label',on?'Show the whole player':'Make the player small');store.set('mf-mini',on)}
 setMini(!!store.get('mf-mini'));$('pmin').onclick=()=>setMini(!$('player').classList.contains('mini'));
