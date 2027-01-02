@@ -4,9 +4,10 @@
 // Fonts are kept in 'mfa-static' once and never fetched again.
 // audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
 // and range requests (which the audio player makes) are answered from it.
-const V='mfa-v47', AUDIO='mfa-audio', DATA='mfa-data', STATIC='mfa-static';
+const V='mfa-v48', AUDIO='mfa-audio', DATA='mfa-data', STATIC='mfa-static';
 const SHELL=['/app', '/app/fonts.css', '/app/manifest.webmanifest', '/app/data/index.json', '/app/data/rootmap.json', '/app/data/rootgloss.json', '/app/data/lane/index.json'];
 const FONTS=['/app/f/alkalami-arabic-400-normal.woff2', '/app/f/alkalami-extra-400-normal.woff2', '/app/f/gentium-book-plus-latin-400-italic.woff2', '/app/f/gentium-book-plus-latin-400-normal.woff2', '/app/f/gentium-book-plus-latin-700-normal.woff2', '/app/f/gentium-book-plus-latin-ext-400-italic.woff2', '/app/f/gentium-book-plus-latin-ext-400-normal.woff2', '/app/f/gentium-book-plus-latin-ext-700-normal.woff2', '/app/f/harmattan-arabic-400-normal.woff2', '/app/f/harmattan-arabic-700-normal.woff2', '/app/f/harmattan-extra-400-normal.woff2', '/app/f/harmattan-extra-700-normal.woff2'];
+const plain=async r=>r&&r.redirected?new Response(await r.blob(),{status:r.status,statusText:r.statusText,headers:r.headers}):r;
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'no-cache'})))),
   caches.open(STATIC).then(async c=>{for(const u of FONTS)if(!await c.match(u))await c.add(u).catch(()=>{})})
@@ -45,8 +46,10 @@ self.addEventListener('fetch',e=>{
   const isFont=u.pathname.startsWith('/app/f/');
   const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.json')||u.pathname.endsWith('.webmanifest');
   e.respondWith(caches.open(isData?DATA:isFont?STATIC:V).then(async c=>{
-    const hit=await c.match(key);
-    const net=(fresh?fetch(u.href,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{if(r.ok)c.put(key,r.clone());return r});
+    const hit0=await c.match(key),hit=hit0&&await plain(hit0);
+    // A page load may not be answered with a redirected response (the site sends /app/ on to /app),
+    // so the page is always fetched at /app and any redirected copy is rebuilt as a plain one.
+    const net=(e.request.mode==='navigate'?fetch('/app',{cache:'no-cache',credentials:'same-origin'}):fresh?fetch(u.href,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(plain).then(r=>{if(r.ok)c.put(key,r.clone());return r});
     if(!fresh)return hit||net.catch(()=>hit);
     if(!hit)return net;
     return Promise.race([net.catch(()=>hit),new Promise(r=>setTimeout(()=>r(hit),2000))]);
