@@ -4,7 +4,7 @@
 // Fonts are kept in 'mfa-static' once and never fetched again.
 // audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
 // and range requests (which the audio player makes) are answered from it.
-const V='mfa-v46', AUDIO='mfa-audio', DATA='mfa-data', STATIC='mfa-static';
+const V='mfa-v47', AUDIO='mfa-audio', DATA='mfa-data', STATIC='mfa-static';
 const SHELL=['/app', '/app/fonts.css', '/app/manifest.webmanifest', '/app/data/index.json', '/app/data/rootmap.json', '/app/data/rootgloss.json', '/app/data/lane/index.json'];
 const FONTS=['/app/f/alkalami-arabic-400-normal.woff2', '/app/f/alkalami-extra-400-normal.woff2', '/app/f/gentium-book-plus-latin-400-italic.woff2', '/app/f/gentium-book-plus-latin-400-normal.woff2', '/app/f/gentium-book-plus-latin-700-normal.woff2', '/app/f/gentium-book-plus-latin-ext-400-italic.woff2', '/app/f/gentium-book-plus-latin-ext-400-normal.woff2', '/app/f/gentium-book-plus-latin-ext-700-normal.woff2', '/app/f/harmattan-arabic-400-normal.woff2', '/app/f/harmattan-arabic-700-normal.woff2', '/app/f/harmattan-extra-400-normal.woff2', '/app/f/harmattan-extra-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([

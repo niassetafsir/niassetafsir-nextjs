@@ -121,6 +121,9 @@ html.night .mast .en,html.night .mast .sub{color:#E9DDC2}html.night .mast .url{c
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manṭiq al-Fayḍa">
+<!-- Visitor counts: Vercel Web Analytics, no cookies. Counts nothing until it is switched on for the project in Vercel. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <noscript><h1>Manṭiq al-Fayḍa: the tafsīr of Shaykh Ibrāhīm Niasse in his own voice</h1><p>Shaykh Ibrāhīm Niasse (Baye Niass) explains the Qurʾān in recordings made in 1964, from al-Fātiḥa to al-Nās. This app plays his voice with the Arabic text and an English translation. منطق الفيضة: تفسير الشيخ إبراهيم إنياس بصوته. Tafsir du Coran de Cheikh Ibrahima Niass, de sa propre voix.</p></noscript>
@@ -803,7 +806,7 @@ const PL={cur:null,rec:0,chunk:-1,part:0,ri:1,rates:[0.8,1,1.2,1.5],
 au.addEventListener('ended',async()=>{const c=PL.cur;if(!c)return;const t=PL.time();if(rp>=0&&rp===c.pt.length-1){await PL.at(c.pt[rp],true);return}if(t>=c.end-1)return;
   const p=Math.floor(t/OFF),T=t-p*OFF,k=Math.floor(T/CH)+1;
   await PL.at(k<(IDX.rec[c.sura+p]?.n??0)?p*OFF+k*CH:(p+1)*OFF,true)});
-au.addEventListener('play',()=>{$('player').classList.add('show');$('ppi').setAttribute('d',PAUSE);$('pp').setAttribute('aria-label',t('pause'));follow=true;$('back2').classList.remove('show');loop();ms('playing')});
+au.addEventListener('play',()=>{if(L&&au.__counted!==L.id){au.__counted=L.id;vaEv('Play',{lesson:L.id})}$('player').classList.add('show');$('ppi').setAttribute('d',PAUSE);$('pp').setAttribute('aria-label',t('pause'));follow=true;$('back2').classList.remove('show');loop();ms('playing')});
 au.addEventListener('pause',()=>{$('ppi').setAttribute('d',PLAY);$('pp').setAttribute('aria-label',t('play'));save();ms('paused')});
 au.addEventListener('waiting',()=>stat(t('loading')));
 au.addEventListener('playing',()=>stat(''));
@@ -1129,7 +1132,7 @@ async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),
   const kept=lang==='fr'?'Cette leçon est gardée sur ce téléphone.':lang==='ar'?'هذا الدرس محفوظ على هاتفك.':'This lesson is kept on this phone.';
   const done=(now)=>{b.disabled=false;b.classList.add('kept');b.setAttribute('aria-label',kept);b.title=kept;b.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';b.onclick=()=>toast(kept);$('offs').textContent='';if(now)toast(kept)};
   if(await have())return done();
-  b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of ds){if(!await dc.match(u)){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;await dc.put(u,r)}}for(const u of us){$('offs').textContent=`${lang==='fr'?'Enregistrement':lang==='ar'?'جارٍ الحفظ':'Saving'} ${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done(true)}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
+  b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of ds){if(!await dc.match(u)){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;await dc.put(u,r)}}for(const u of us){$('offs').textContent=`${lang==='fr'?'Enregistrement':lang==='ar'?'جارٍ الحفظ':'Saving'} ${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done(true);vaEv('Keep offline',{lesson:L.id})}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠',10:'سورة آل عمران ١٧١ – النساء ٢٣',11:'سورة النساء ٢٤–٨٦',12:'سورة النساء ٨٧–١٤٧',13:'سورة النساء ١٤٨ – المائدة ٢٢',14:'سورة المائدة ٢٣–٨١',15:'سورة المائدة ٨٢ – الأنعام ٣٥',16:'سورة الأنعام ٣٦–١١٠',17:'سورة الأنعام ١١١–١٦٥',18:'سورة الأعراف ١–٨٧',19:'سورة الأعراف ٨٨–١٧٠',20:'سورة الأعراف ١٧١ – الأنفال ٤٠',21:'سورة الأنفال ٤١ – التوبة ٣٣',22:'سورة التوبة ٣٤–٩٢',23:'سورة التوبة ٩٣ – يونس ٢٥',24:'سورة يونس ٢٦ – هود ٥',25:'سورة هود ٦–٨٣',26:'سورة هود ٨٤ – يوسف ٥٢',27:'سورة يوسف ٥٣ – الرعد ١٨',28:'سورة الرعد ١٩ – إبراهيم ٥٢',29:'سورة الحجر ١ – النحل ٨٩',30:'سورة النحل ٩٠ – الإسراء ١١١',31:'سورة الكهف ١–١١٠',32:'سورة مريم ١ – طه ٥٤',33:'سورة طه ٥٥ – الأنبياء ٦٣',34:'سورة الأنبياء ٦٤ – الحج ٧٨',35:'سورة المؤمنون ١ – النور ١١',36:'سورة النور ٥٣ – الفرقان ٧٧',37:'سورة الشعراء ١ – النمل ٥٥',38:'سورة النمل ٥٦ – القصص ٨٨',39:'سورة العنكبوت ١ – لقمان ٢١',40:'سورة لقمان ٢٢ – الأحزاب ٣٠',41:'سورة الأحزاب ٣١ – فاطر ١٤',42:'سورة فاطر ١٥ – الصافات ١٤٤',43:'سورة الصافات ١٤٥ – الزمر ٧٥',44:'سورة غافر ١ – فصلت ٤٦',45:'سورة فصلت ٤٧ – الدخان ٢٣',46:'سورة الدخان ٢٤ – الفتح ١٧',47:'سورة الفتح ١٨ – الذاريات ٣٠',48:'سورة الذاريات ٣١ – القمر ٥٥',49:'سورة الرحمن ١ – الحديد ٢٩',50:'سورة المجادلة ١ – الصف ١٤',51:'سورة الجمعة ١ – التحريم ١٢',52:'سورة الملك ١ – نوح ٢٨',53:'سورة الجن ١ – المرسلات ٥٠',54:'سورة النبأ ١ – الطارق ١٧',55:'سورة الأعلى ١ – المسد ٥',56:'سورة الإخلاص ١ – الناس ٦'};
 const arT=l=>ART[l.id]||l.arTitle;
@@ -1251,6 +1254,12 @@ function route(){const h=location.hash.slice(1);closeCard();document.body.classL
   if(m&&m[2]){const t=+m[2];JUMP=t;}
   if(m){const v=GO;GO=null;lesson(+m[1],v)}else{offLesson();home()}}
 addEventListener('hashchange',route);
+// Each screen counts as a page: /app/lesson/24, /app/sura/112, /app/search …
+function seen(){const h=location.hash.slice(1);let r='/app',q='/app';const m=h.match(/^(l|s|v)(\d+)/);
+  if(m){const k={l:'lesson',s:'sura',v:'verse'}[m[1]];r=`/app/${k}/[n]`;q=`/app/${k}/${m[2]}`}else if(h){r=q='/app/'+h.split(/[^a-z]/)[0]}
+  try{window.va('pageview',{route:r,path:q})}catch(e){}}
+addEventListener('hashchange',seen);
+const vaEv=(n,d)=>{try{window.va('event',{name:n,data:d})}catch(e){}};
 $('plab').style.cursor='pointer';$('plab').onclick=()=>{if(PL.cur&&location.hash.slice(1).split('-')[0]!=='l'+PL.cur.id)location.hash='#l'+PL.cur.id};
 (async()=>{applyStatic();$('view').innerHTML=`<p class="note">${t('loading')}</p>`;IDX=await load('index');route()})();
 }
