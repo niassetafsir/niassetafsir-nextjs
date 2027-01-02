@@ -1,8 +1,11 @@
 # niassetafsir.org — notes for future sessions
 
-Digital edition of Shaykh Ibrāhīm Niasse's *Fī Riyāḍ al-Tafsīr*, built on the
-revised ten-volume Majmaʿ al-Yamāma printing (Tunis, December 2022 -- NOT the 2010 six-volume set), compiled with
-footnotes by Muḥammad ibn Shaykh ʿAbd Allāh al-Tijānī al-Ibrāhīmī. Next.js 14
+Digital edition of Shaykh Ibrāhīm Niasse's *Fī Riyāḍ al-Tafsīr*. **AK, 2 Jan 2027: the Arabic is
+transcribed by him from the original 1964 recordings. The site must not say it is based on the 2022
+printing**, and the tagline is "in his original recordings", never "in his own voice". Volume and page
+numbers still follow the ten-volume Majmaʿ al-Yamāma printing (Tunis, December 2022) as a reference
+scheme, and its compiler's footnotes (Muḥammad ibn Shaykh ʿAbd Allāh al-Tijānī al-Ibrāhīmī) are
+shown as his apparatus. Next.js 14
 App Router, deployed on Vercel, no backend database — content lives in
 `src/data/*.json`, generated at build time or by one-off scripts in `scripts/`.
 

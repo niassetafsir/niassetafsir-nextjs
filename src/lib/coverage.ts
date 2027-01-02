@@ -87,7 +87,7 @@ export async function getCoverage(): Promise<Coverage> {
       {
         key: 'arabic',
         label: 'Arabic text of the tafsīr',
-        detail: 'Transcribed and proofed from the ten-volume compiled edition',
+        detail: 'Transcribed from the original 1964 recordings',
         count: hasArabic.length,
         total,
       },

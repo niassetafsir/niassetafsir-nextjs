@@ -241,8 +241,8 @@ export default function LessonReaderLayout({
           <p dir="ltr" className="font-english text-[13px] leading-relaxed mt-3 mb-1 text-center"
             style={{ color: 'var(--body-sub, rgba(255,255,255,0.7))' }}>
             <em>Fī Riyāḍ al-Tafsīr</em> · Lesson {lesson.id}. Shaykh Ibrāhīm Niasse&rsquo;s explanation of{' '}
-            {lesson.verseRange.replace(' · ', ' and ')}, delivered during Ramaḍān 1964.<span className="hidden md:inline"> The Arabic text follows the revised
-            ten-volume edition{lesson.hasEnglish ? '; the English translation is by Amadu Kunateh' : ''}.</span>
+            {lesson.verseRange.replace(' · ', ' and ')}, delivered during Ramaḍān 1964.<span className="hidden md:inline"> The Arabic text is transcribed
+            from his original recordings{lesson.hasEnglish ? '; the English translation is by Amadu Kunateh' : ''}.</span>
           </p>
         </div>
       )}
