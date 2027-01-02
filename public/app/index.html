@@ -103,7 +103,7 @@ html.sahel:not(.night){--mute:#5A4836}
 <meta name="apple-mobile-web-app-title" content="Manṭiq al-Fayḍa">
 </head>
 <body>
-<noscript><h1>Manṭiq al-Fayḍa: the tafsīr of Shaykh Ibrāhīm Niasse in his own voice</h1><p>Shaykh Ibrāhīm Niasse (Baye Niass) explains the Qurʾān in recordings made in 1964, from al-Fātiḥa to al-Furqān. This app plays his voice with the Arabic text and an English translation. منطق الفيضة: تفسير الشيخ إبراهيم إنياس بصوته. Tafsir du Coran de Cheikh Ibrahima Niass, de sa propre voix.</p></noscript>
+<noscript><h1>Manṭiq al-Fayḍa: the tafsīr of Shaykh Ibrāhīm Niasse in his own voice</h1><p>Shaykh Ibrāhīm Niasse (Baye Niass) explains the Qurʾān in recordings made in 1964, from al-Fātiḥa to al-Nās. This app plays his voice with the Arabic text and an English translation. منطق الفيضة: تفسير الشيخ إبراهيم إنياس بصوته. Tafsir du Coran de Cheikh Ibrahima Niass, de sa propre voix.</p></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="star8" viewBox="-10 -10 20 20"><g fill="none" stroke-linecap="round" stroke-width="2.3"><path d="M-9 -4.5c3-3 6-3 9 0s6 3 9 0" stroke="#C8912E"/><path d="M-9 .5c3-3 6-3 9 0s6 3 9 0" stroke="#B8492A"/><path d="M-9 5.5c3-3 6-3 9 0s6 3 9 0" stroke="#EDE0C4"/></g></symbol>
@@ -407,7 +407,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=t=>{t=Math.max(0,t|0);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 const hm=t=>{const h=t/3600|0,m=Math.round(t%3600/60);return h?`${h} h ${m} min`:`${m} min`};
 const RUN=/[\u0621-\u064A\u0671\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]+/g, LET=/[\u0621-\u064A\u0671]/;
-const OFF=100000, CH=1800, DUR={1:2504.5,2:21116.5,3:11953.9,4:12760.6,5:9777.9,6:7075.0,7:11896.6,8:4792.1,9:9826.0,10:3961.3,11:6533.1,12:5885.9,13:2717.5,14:1705.2,15:1427.0,16:4632.7,17:4621.3,18:5540.1,19:4621.4,20:5219.7,21:5139.4,22:2971.3,23:3338.3,24:4821.9,25:4109.4};
+const OFF=100000, CH=1800, DUR={1:2504.5,2:21116.5,3:11953.9,4:12760.6,5:9777.9,6:7075.0,7:11896.6,8:4792.1,9:9826.0,10:3961.3,11:6533.1,12:5885.9,13:2717.5,14:1705.2,15:1427.0,16:4632.7,17:4621.3,18:5540.1,19:4621.4,20:5219.7,21:5139.4,22:2971.3,23:3338.3,24:4821.9,25:4109.4,26:4963.5,27:3704.2,28:4115.5,29:4401.8,30:1731.5,31:2080.9,32:1310.8,33:7241.7,34:1033.1,35:2516.4,36:2883.4,37:2249.4,38:3146.2,39:2333.4,40:3456.3,41:3127.5,42:3038.2,43:2221.4,44:1052.5,45:1564.9,46:2758.7,47:1062.1,48:2852.9,49:1483.8,50:1534.9,51:1849.3,52:1170.3,53:635.4,54:273.2,55:2114.4,56:929.4,57:2031.0,58:1817.9,59:2035.6,60:1406.3,61:430.6,62:1740.9,63:807.3,64:931.1,65:730.1,66:1737.9,67:1602.5,68:1430.3,69:994.1,70:355.8,71:347.6,72:1048.7,73:1272.4,74:824.9,75:834.7,76:402.6,77:210.7,78:869.6,79:1186.9,80:719.3,81:467.7,82:445.8,83:754.6,84:341.3,85:424.8,86:165.1,87:818.1,88:608.8,89:741.1,90:514.1,91:114.1,92:352.3,93:789.7,94:94.1,95:359.2,96:224.0,97:203.1,98:83.3,99:71.4,100:87.4,101:63.8,102:91.0,103:25.3,104:71.1,105:70.0,106:150.2,107:46.0,108:801.0,109:63.8,110:101.5,111:63.0,112:1231.2,113:433.7,114:232.5};
 const norm=t=>t.normalize('NFC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g,'').replace(/[ۥۦ]/g,'').replace(/[آأإٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^ء-ي ]/g,' ').replace(/\s+/g,' ').trim();
 const latin=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ʿʾ'’‘-]/g,'').toLowerCase().replace(/^(al|an|ar|as|at|ad|ash|az)\s*/,'');
 const close=(a,b)=>{if(a===b)return true;const t=x=>x.replace(/^(و|ف|ل|ب)/,'');if(a.length>4&&b.length>4&&t(a)===t(b))return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -415,7 +415,7 @@ const short=t=>t.replace(/\s*·\s*Q\..*$/,'');
 const rng=r=>r.replace(/^.*·\s*/,'');
 const PLAY='M5 3l12 7-12 7z', PAUSE='M5 3h3.5v14H5zM11.5 3H15v14h-3.5z';
 /* Arabic shown only where it has been checked against the 1964 recording */
-const HEARD={1:p=>p<65,2:()=>1,3:()=>1,4:()=>1,5:()=>1,6:()=>1,7:()=>1,8:()=>1,9:()=>1,10:()=>1,11:()=>1,12:()=>1,13:()=>1,14:()=>1,15:()=>1,16:()=>1,17:()=>1,18:()=>1,19:()=>1,20:()=>1,21:()=>1,22:()=>1,23:()=>1,24:()=>1,25:()=>1,26:()=>1,27:()=>1,28:()=>1,29:()=>1,30:()=>1,31:()=>1,32:()=>1,33:()=>1,34:()=>1,35:()=>1,36:()=>1};
+const HEARD={1:p=>p<65,2:()=>1,3:()=>1,4:()=>1,5:()=>1,6:()=>1,7:()=>1,8:()=>1,9:()=>1,10:()=>1,11:()=>1,12:()=>1,13:()=>1,14:()=>1,15:()=>1,16:()=>1,17:()=>1,18:()=>1,19:()=>1,20:()=>1,21:()=>1,22:()=>1,23:()=>1,24:()=>1,25:()=>1,26:()=>1,27:()=>1,28:()=>1,29:()=>1,30:()=>1,31:()=>1,32:()=>1,33:()=>1,34:()=>1,35:()=>1,36:()=>1,37:()=>1,38:()=>1,39:()=>1,40:()=>1,41:()=>1,42:()=>1,43:()=>1,44:()=>1,45:()=>1,46:()=>1,47:()=>1,48:()=>1,49:()=>1,50:()=>1,51:()=>1,52:()=>1,53:()=>1,54:()=>1,55:()=>1,56:()=>1};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 // Appearance: light, dark, or the phone's own setting (the default). The ☾ in the player sets light or dark outright.
@@ -494,7 +494,8 @@ let IDX=null, VERSES=null, L=null, mode=store.get('mf-mode')||'both';
 const cache={};
 const load=async n=>cache[n]||(cache[n]=await (await fetch(`/app/data/${n}.json`)).json());
 const corners='<svg class="cn a"><use href="#corner"/></svg><svg class="cn b"><use href="#corner"/></svg><svg class="cn c"><use href="#corner"/></svg><svg class="cn e"><use href="#corner"/></svg>';
-const relT=(l,t)=>t>=OFF?(DUR[l.sura]-l.pt[0])+(t-OFF):t-l.pt[0];
+// Time within the lesson, across as many recordings as it runs through (a lesson can cover several short sūras).
+const relT=(l,t)=>{let x=0;for(const[a,b] of segs(l)){if(t>=b)x+=b-a;else{if(t>=a)x+=t-a;break}}return x};
 
 /* ---------- contents ---------- */
 function home(){
@@ -788,7 +789,7 @@ function meta(){if(!('mediaSession' in navigator)||!PL.cur)return;try{
 function ms(s){try{navigator.mediaSession.playbackState=s}catch{}}
 
 /* progress across the lesson's stretch of recording */
-function segs(c){const a=c.pt[0],b=c.end;return b<OFF?[[a,b]]:[[a,DUR[c.sura]],[OFF,b]]}
+function segs(c){const a=c.pt[0],b=c.end,P=Math.floor(b/OFF);if(!P)return[[a,b]];const S=[[a,DUR[c.sura]]];for(let i=1;i<P;i++)S.push([i*OFF,i*OFF+DUR[c.sura+i]]);S.push([P*OFF,b]);return S}
 function total(){return PL.cur?segs(PL.cur).reduce((s,[a,b])=>s+b-a,0):0}
 function prog(t){const S=segs(PL.cur);let x=0;for(const[a,b] of S){if(t>=b)x+=b-a;else if(t>=a)x+=t-a}return Math.max(0,Math.min(1,x/total()))}
 function fromProg(f){let x=f*total();for(const[a,b] of segs(PL.cur)){if(x<=b-a)return a+x;x-=b-a}return PL.cur.end}
@@ -1059,7 +1060,7 @@ async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),
   if(await have())return done();
   b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠',10:'سورة آل عمران ١٧١ – النساء ٢٣',11:'سورة النساء ٢٤–٨٦',12:'سورة النساء ٨٧–١٤٧',13:'سورة النساء ١٤٨ – المائدة ٢٢',14:'سورة المائدة ٢٣–٨١',15:'سورة المائدة ٨٢ – الأنعام ٣٥',16:'سورة الأنعام ٣٦–١١٠',17:'سورة الأنعام ١١١–١٦٥',18:'سورة الأعراف ١–٨٧',19:'سورة الأعراف ٨٨–١٧٠',20:'سورة الأعراف ١٧١ – الأنفال ٤٠',21:'سورة الأنفال ٤١ – التوبة ٣٣',22:'سورة التوبة ٣٤–٩٢',23:'سورة التوبة ٩٣ – يونس ٢٥',24:'سورة يونس ٢٦ – هود ٥',25:'سورة هود ٦–٨٣',26:'سورة هود ٨٤ – يوسف ٥٢',27:'سورة يوسف ٥٣ – الرعد ١٨',28:'سورة الرعد ١٩ – إبراهيم ٥٢',29:'سورة الحجر ١ – النحل ٨٩',30:'سورة النحل ٩٠ – الإسراء ١١١',31:'سورة الكهف ١–١١٠',32:'سورة مريم ١ – طه ٥٤',33:'سورة طه ٥٥ – الأنبياء ٦٣',34:'سورة الأنبياء ٦٤ – الحج ٧٨',35:'سورة المؤمنون ١ – النور ١١',36:'سورة النور ٥٣ – الفرقان ٧٧'};
+const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠',10:'سورة آل عمران ١٧١ – النساء ٢٣',11:'سورة النساء ٢٤–٨٦',12:'سورة النساء ٨٧–١٤٧',13:'سورة النساء ١٤٨ – المائدة ٢٢',14:'سورة المائدة ٢٣–٨١',15:'سورة المائدة ٨٢ – الأنعام ٣٥',16:'سورة الأنعام ٣٦–١١٠',17:'سورة الأنعام ١١١–١٦٥',18:'سورة الأعراف ١–٨٧',19:'سورة الأعراف ٨٨–١٧٠',20:'سورة الأعراف ١٧١ – الأنفال ٤٠',21:'سورة الأنفال ٤١ – التوبة ٣٣',22:'سورة التوبة ٣٤–٩٢',23:'سورة التوبة ٩٣ – يونس ٢٥',24:'سورة يونس ٢٦ – هود ٥',25:'سورة هود ٦–٨٣',26:'سورة هود ٨٤ – يوسف ٥٢',27:'سورة يوسف ٥٣ – الرعد ١٨',28:'سورة الرعد ١٩ – إبراهيم ٥٢',29:'سورة الحجر ١ – النحل ٨٩',30:'سورة النحل ٩٠ – الإسراء ١١١',31:'سورة الكهف ١–١١٠',32:'سورة مريم ١ – طه ٥٤',33:'سورة طه ٥٥ – الأنبياء ٦٣',34:'سورة الأنبياء ٦٤ – الحج ٧٨',35:'سورة المؤمنون ١ – النور ١١',36:'سورة النور ٥٣ – الفرقان ٧٧',37:'سورة الشعراء ١ – النمل ٥٥',38:'سورة النمل ٥٦ – القصص ٨٨',39:'سورة العنكبوت ١ – لقمان ٢١',40:'سورة لقمان ٢٢ – الأحزاب ٣٠',41:'سورة الأحزاب ٣١ – فاطر ١٤',42:'سورة فاطر ١٥ – الصافات ١٤٤',43:'سورة الصافات ١٤٥ – الزمر ٧٥',44:'سورة غافر ١ – فصلت ٤٦',45:'سورة فصلت ٤٧ – الدخان ٢٣',46:'سورة الدخان ٢٤ – الفتح ١٧',47:'سورة الفتح ١٨ – الذاريات ٣٠',48:'سورة الذاريات ٣١ – القمر ٥٥',49:'سورة الرحمن ١ – الحديد ٢٩',50:'سورة المجادلة ١ – الصف ١٤',51:'سورة الجمعة ١ – التحريم ١٢',52:'سورة الملك ١ – نوح ٢٨',53:'سورة الجن ١ – المرسلات ٥٠',54:'سورة النبأ ١ – الطارق ١٧',55:'سورة الأعلى ١ – المسد ٥',56:'سورة الإخلاص ١ – الناس ٦'};
 const arT=l=>ART[l.id]||l.arTitle;
 function lessonFor(s,a){for(const[k,[st,en]] of Object.entries(IDX.ranges)){if(cmp([s,a],st)>=0&&cmp([s,a],en)<=0)return+k}return null}
 function paraFor(l,v){
@@ -1100,10 +1101,10 @@ $('home').onclick=()=>{if(location.hash)location.hash='';else home()};
 let GO=null,JUMP=null,GOP=null;
 $('lang').onclick=()=>{lang=lang==='en'?'fr':lang==='fr'?'ar':'en';store.set('mf-lang',lang);applyStatic();const y=scrollY;const keep=PL.cur&&!au.paused;if(location.hash.startsWith('#l')&&L){const t0=PL.chunk>=0?Math.round(PL.time()):null;const was=!au.paused;lesson(L.id).then(async()=>{if(t0!=null){await PL.at(t0,was)}scrollTo(0,y)})}else route()};
 // What is new, shown once to people who have used the app before (AK, Jan 2027). Change NEWS.id for the next batch.
-const NEWS={id:'2027-01-l19-36',href:'#l19',
-  en:'New: Lessons 19–36, al-Aʿrāf 88 to al-Furqān. <span>Start Lesson 19</span>',
-  fr:'Nouveau : leçons 19 à 36, d’al-Aʿrāf 88 à al-Furqān. <span>Commencer la leçon 19</span>',
-  ar:'جديد: الدروس ١٩–٣٦، من الأعراف ٨٨ إلى الفرقان. <span>ابدأ الدرس التاسع عشر</span>'};
+const NEWS={id:'2027-01-complete',href:'#',
+  en:'Now complete: all 56 lessons, al-Fātiḥa to al-Nās. <span>Browse the sūras</span>',
+  fr:'Désormais complet : les 56 leçons, d’al-Fātiḥa à al-Nās. <span>Parcourir les sourates</span>',
+  ar:'اكتمل الآن: الدروس الستة والخمسون كلها، من الفاتحة إلى الناس. <span>تصفّح السور</span>'};
 function newsInit(){const seen=store.get('mf-news');const used=store.get('mf-pos')||store.get('mf-mode')||store.get('mf-lang');
   if(seen===NEWS.id)return;if(!used){store.set('mf-news',NEWS.id);return}
   const a=$('newsa');a.innerHTML=NEWS[lang]||NEWS.en;a.href=NEWS.href;$('news').classList.add('show');
@@ -1120,7 +1121,7 @@ const SAR=['','الفاتحة','البقرة','آل عمران','النساء','
 const SN=n=>lang==='ar'?'سورة '+SAR[n]:IDX.suras[n];
 const RECENT=()=>store.get('mf-recent')||[];
 function remember(q){q=q.trim();if(!q)return;store.set('mf-recent',[q,...RECENT().filter(x=>x!==q)].slice(0,8))}
-const SURAS_IN=[[1,7],[2,286],[3,200],[4,176],[5,120],[6,165],[7,206],[8,75],[9,129],[10,109],[11,123],[12,111],[13,43],[14,52],[15,99],[16,128],[17,111],[18,110],[19,98],[20,135],[21,112],[22,78],[23,118],[24,64],[25,77]];
+const SURAS_IN=[[1,7],[2,286],[3,200],[4,176],[5,120],[6,165],[7,206],[8,75],[9,129],[10,109],[11,123],[12,111],[13,43],[14,52],[15,99],[16,128],[17,111],[18,110],[19,98],[20,135],[21,112],[22,78],[23,118],[24,64],[25,77],[26,227],[27,93],[28,88],[29,69],[30,60],[31,34],[32,30],[33,73],[34,54],[35,45],[36,83],[37,182],[38,88],[39,75],[40,85],[41,54],[42,53],[43,89],[44,59],[45,37],[46,35],[47,38],[48,29],[49,18],[50,45],[51,60],[52,49],[53,62],[54,55],[55,78],[56,96],[57,29],[58,22],[59,24],[60,13],[61,14],[62,11],[63,11],[64,18],[65,12],[66,12],[67,30],[68,52],[69,52],[70,44],[71,28],[72,28],[73,20],[74,56],[75,40],[76,31],[77,50],[78,40],[79,46],[80,42],[81,29],[82,19],[83,36],[84,25],[85,22],[86,17],[87,19],[88,26],[89,30],[90,20],[91,15],[92,21],[93,11],[94,8],[95,8],[96,19],[97,5],[98,8],[99,8],[100,11],[101,11],[102,8],[103,3],[104,9],[105,5],[106,4],[107,7],[108,3],[109,6],[110,3],[111,5],[112,4],[113,5],[114,6]];
 function searchPage(){cancelAnimationFrame(raf);$('results').innerHTML='';const rec=RECENT();
   $('view').innerHTML=`<section class="page srch">${corners}<h1 class="rh">${t('findverse')}</h1>
   <form id="sform2" class="big"><input id="q2" type="search" autocomplete="off" placeholder="${esc(t('search'))}" aria-label="${esc(t('findverse'))}"><button type="submit">${t('tsearch')}</button></form>
