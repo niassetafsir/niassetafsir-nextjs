@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import PersistentNav from "@/components/PersistentNav";
 import ScrollToTop from "@/components/ScrollToTop";
 import SiteFooter from "@/components/SiteFooter";
+import { Analytics } from "@vercel/analytics/next";
 import NewsBar from "@/components/NewsBar";
 import ServiceWorker from "@/components/ServiceWorker";
 
@@ -103,6 +104,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteFooter />
         <ServiceWorker />
+        {/* Visitor counts, Vercel Web Analytics: no cookies */}
+        <Analytics />
       </body>
     </html>
   );
