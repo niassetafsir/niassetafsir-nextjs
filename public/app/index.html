@@ -95,6 +95,7 @@ html.sahel:not(.night){--mute:#5A4836}
 .letters a{display:block;text-decoration:none;color:var(--mute);text-align:center;font-size:14px}
 .letters img{width:100%;height:auto;display:block;border:1px solid #b9ab86;box-shadow:0 2px 8px rgba(0,0,0,.15);margin-bottom:4px}
 .ab .abar{font-family:'Harmattan',serif;font-size:20px;line-height:1.7;text-align:right!important;text-align-last:auto}
+.ab[lang=ar] p,.ab[lang=ar] h2{font-family:'Harmattan',serif;text-align:right!important;text-align-last:auto}.ab[lang=ar] p{font-size:20px;line-height:1.75}.ab[lang=ar] h2{font-size:22px}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <meta name="theme-color" content="#3A2416">
@@ -436,7 +437,7 @@ en:{contents:'Contents',sofar:'to 18 so far',ayat:'āyāt',bysura:'Browse by sū
  versesin:n=>`Verses in this lesson · ${n}`,noar:'The Arabic text of this lesson appears here once it has been checked against the recording.',
  play:'Play',pause:'Pause',back:'Back 15 seconds',prevp:'Previous passage',nextp:'Next passage',repl:'Repeat this passage',fwd:'Forward 15 seconds',speed:'Speed',sleep:'Sleep timer',sleepoff:'Sleep timer: off',sleepmin:n=>`Sleep timer: ${n} minutes`,
  stops:n=>`Stops in ${n} minutes`,sleepoffT:'Sleep timer off',sleptT:'Sleep timer: paused',share:'Share this moment',copied:(n,t)=>`Link copied: Lesson ${n} at ${t}`,
- backvoice:'↓ Back to the voice',loading:'Loading…',tapagain:'Tap play again to start',shared:t=>`Shared moment · ${t} · press play`,ready:t=>`Ready to resume at ${t}`,
+ backvoice:'↓ Back to the voice',loading:'Loading…',notsaved:'This lesson is not saved on this phone yet. Connect to the internet to open it, then tap “Keep this lesson for offline”.',tapagain:'Tap play again to start',shared:t=>`Shared moment · ${t} · press play`,ready:t=>`Ready to resume at ${t}`,
  versestat:(s,v)=>`${s} ${v} · press play to hear it`,playhere:'Play from here',nrec:'not found in the recording',repon:'Repeating this passage',position:'Position in lesson',
  verse:'Verse',opening:'Opening of the sūra',containing:q=>`Verses containing “${q}”`,none:'No verse found',try:'Try 2:255, Baqara 30, or a few Arabic words.',
  notdemo:n=>`Lesson ${n}, not in this demo`,notin:'Not in the lessons',go:n=>`Lesson ${n} ›`,searching:'Searching…',
@@ -451,7 +452,7 @@ fr:{contents:'Sommaire',sofar:'jusqu’à 18 pour l’instant',ayat:'versets',by
  versesin:n=>`Versets de cette leçon · ${n}`,noar:"Le texte arabe de cette leçon paraîtra ici une fois vérifié sur l'enregistrement.",
  play:'Lecture',pause:'Pause',back:'Reculer de 15 secondes',prevp:'Passage précédent',nextp:'Passage suivant',repl:'Répéter ce passage',fwd:'Avancer de 15 secondes',speed:'Vitesse',sleep:'Minuterie',sleepoff:'Minuterie : désactivée',sleepmin:n=>`Minuterie : ${n} minutes`,
  stops:n=>`Arrêt dans ${n} minutes`,sleepoffT:'Minuterie désactivée',sleptT:'Minuterie : en pause',share:'Partager ce moment',copied:(n,t)=>`Lien copié : leçon ${n} à ${t}`,
- backvoice:'↓ Revenir à la voix',loading:'Chargement…',tapagain:'Touchez de nouveau lecture',shared:t=>`Moment partagé · ${t} · appuyez sur lecture`,ready:t=>`Prêt à reprendre à ${t}`,
+ backvoice:'↓ Revenir à la voix',loading:'Chargement…',notsaved:'Cette leçon n’est pas encore gardée sur ce téléphone. Connectez-vous pour l’ouvrir, puis touchez « Garder cette leçon hors ligne ».',tapagain:'Touchez de nouveau lecture',shared:t=>`Moment partagé · ${t} · appuyez sur lecture`,ready:t=>`Prêt à reprendre à ${t}`,
  versestat:(s,v)=>`${s} ${v} · appuyez sur lecture pour l'entendre`,playhere:"Écouter à partir d'ici",nrec:'introuvable dans l’enregistrement',repon:'Ce passage se répète',position:'Position dans la leçon',
  verse:'Verset',opening:'Début de la sourate',containing:q=>`Versets contenant « ${q} »`,none:'Aucun verset trouvé',try:'Essayez 2:255, Baqara 30, ou quelques mots arabes.',
  notdemo:n=>`Leçon ${n}, pas dans cette démo`,notin:'Hors des leçons',go:n=>`Leçon ${n} ›`,searching:'Recherche…',
@@ -466,7 +467,7 @@ ar:{contents:'الفهرس',sofar:'حتى ١٨ إلى الآن',ayat:'آية',by
  versesin:n=>`آيات هذا الدرس · ${n}`,noar:'يظهر النص العربي لهذا الدرس هنا بعد مقابلته بالتسجيل.',
  play:'تشغيل',pause:'إيقاف مؤقت',back:'رجوع ١٥ ثانية',prevp:'المقطع السابق',nextp:'المقطع التالي',repl:'كرّر هذا المقطع',fwd:'تقدّم ١٥ ثانية',speed:'السرعة',sleep:'مؤقّت النوم',sleepoff:'مؤقّت النوم: متوقف',sleepmin:n=>`مؤقّت النوم: ${n} دقيقة`,
  stops:n=>`يتوقف بعد ${n} دقيقة`,sleepoffT:'أُلغي مؤقّت النوم',sleptT:'مؤقّت النوم: توقف التشغيل',share:'شارك هذه اللحظة',copied:(n,t)=>`نُسخ الرابط: الدرس ${n} عند ${t}`,
- backvoice:'↓ العودة إلى الصوت',loading:'جارٍ التحميل…',tapagain:'اضغط التشغيل مرة أخرى',shared:t=>`لحظة مشتركة · ${t} · اضغط التشغيل`,ready:t=>`جاهز للمتابعة عند ${t}`,
+ backvoice:'↓ العودة إلى الصوت',loading:'جارٍ التحميل…',notsaved:'هذا الدرس غير محفوظ على هاتفك بعد. اتصل بالإنترنت لفتحه، ثم اضغط «احفظ هذا الدرس للاستماع دون إنترنت».',tapagain:'اضغط التشغيل مرة أخرى',shared:t=>`لحظة مشتركة · ${t} · اضغط التشغيل`,ready:t=>`جاهز للمتابعة عند ${t}`,
  versestat:(s,v)=>`${s} ${v} · اضغط التشغيل لتسمعها`,playhere:'شغّل من هنا',nrec:'لم يوجد في التسجيل',repon:'يتكرر هذا المقطع',position:'الموضع في الدرس',
  verse:'آية',opening:'أول السورة',containing:q=>`آيات فيها «${q}»`,none:'لم تُوجد آية',try:'جرّب ٢:٢٥٥، البقرة ٣٠، أو كلمات عربية.',
  notdemo:n=>`الدرس ${n}، ليس في هذا التطبيق بعد`,notin:'ليست في الدروس',go:n=>`الدرس ${n} ›`,searching:'جارٍ البحث…',
@@ -550,37 +551,70 @@ function tocGroups(pl){const g=new Map();for(const l of IDX.lessons){if(!g.has(l
 /* ---------- about ---------- */
 function about(){
   $('results').innerHTML='';
-  $('view').innerHTML=`
-  <section class="page">${corners}
-    <div class="rh">About this edition</div>
-    <div class="ab">
-      <h2>The source</h2>
-      <p>This edition is based on Shaykh Ibrāhīm Niasse’s recorded tafsīr sessions of 1964, preserved on cassette. The recordings are the primary source for the Arabic transcription and English translation presented here.</p>
-      <h2>The audio</h2>
-      <p>The cassette recordings have been cleaned to reduce background hiss and static. No changes have been made to their content or timing.</p>
-      <h2>The Arabic</h2>
-      <p>The Arabic has been transcribed from the original cassette recordings and checked against the cleaned audio and the first printed edition (Majmaʿ al-Yamāma, Tunis, 2010). Where the recording differs from the printed text, the recording takes precedence.</p>
-      <p>The Arabic transcription is being published lesson by lesson as each lesson is checked against the recording. Lessons not yet transcribed are available with the English translation only.</p>
-      <h2>The English</h2>
-      <p>The English translation is by Amadu Kunateh. It is a working draft and remains under revision.</p>
-      <h2>Permissions</h2>
-      <p>The recordings are used with the permission of Shaykh Ibrāhīm’s family. The text is used with the permission of its rights holders.</p>
-      <h2>Authorization</h2>
+  const H={en:'About this edition',fr:'À propos de cette édition',ar:'عن هذه النشرة'};
+  const B={en:`<h2>The source</h2>
+<p>This edition is based on Shaykh Ibrāhīm Niasse’s recorded tafsīr sessions of 1964, preserved on cassette. The recordings are the primary source for the Arabic transcription and English translation presented here.</p>
+<h2>The audio</h2>
+<p>The cassette recordings have been cleaned to reduce background hiss and static. No changes have been made to their content or timing.</p>
+<h2>The Arabic</h2>
+<p>The Arabic has been transcribed from the original cassette recordings and checked against the cleaned audio and the first printed edition (Majmaʿ al-Yamāma, Tunis, 2010). Where the recording differs from the printed text, the recording takes precedence.</p>
+<p>All fifty-six lessons now carry the Arabic. Where a passage of the printed text could not be found in the recording, it is marked “not found in the recording”.</p>
+<h2>The English</h2>
+<p>The English translation is by Amadu Kunateh. It is a working draft and remains under revision.</p>
+<h2>Sources</h2>
+<p>The Qurʾān is quoted in the reading of Warsh ʿan Nāfiʿ, from the open Quran API (fawazahmed0/quran-api). The meanings shown under each word were compiled for this edition and checked in context. They draw on E. W. Lane’s <i>Arabic–English Lexicon</i>, from the digital text of the Perseus Digital Library, and on the word roots of the Quranic Arabic Corpus (<a href="https://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a>). They may still contain errors.</p>
+<h2>Permissions</h2>
+<p>The recordings are used with the permission of Shaykh Ibrāhīm’s family. The text is used with the permission of its rights holders.</p>
+<h2>Authorization</h2>
       <p>This edition has been prepared with the written authorization of Sheikh Mouhamadoul Mahi Ibrahima Niasse, General Khalifa of the Fayḍa Tijāniyya. Issued at Kaolack on 23 December 2026 (14 Rajab 1448), the authorization permits work on Shaykh Ibrāhīm’s scholarly and spiritual heritage, including its critical editing and study, and its adaptation for digital applications, with particular attention to <i>Fī Riyāḍ al-Tafsīr</i>.</p>
       <h2 lang="fr">Français</h2>
       <p lang="fr">Édition préparée avec l’autorisation écrite de Cheikh Mouhamadoul Mahi Ibrahima Niass, Khalife général de la Fayda Tidjaniya, donnée à Kaolack le 23 décembre 2026.</p>
       <h2 lang="ar" dir="rtl" class="abar">العربية</h2>
       <p lang="ar" dir="rtl" class="abar">أُعدّت هذه النشرة بإذنٍ مكتوب من الشيخ محمد الماحي إبراهيم نياس، الخليفة العام للفيضة التجانية، صدر في كولخ في ١٤ رجب ١٤٤٨ (٢٣ ديسمبر ٢٠٢٦).</p>
-      <div class="letters">
+      `,fr:`<h2>La source</h2>
+<p>Cette édition repose sur les séances de tafsīr enregistrées par Cheikh Ibrahima Niass en 1964 et conservées sur cassette. Ces enregistrements sont la source première de la transcription arabe et de la traduction anglaise présentées ici.</p>
+<h2>L’audio</h2>
+<p>Les cassettes ont été nettoyées pour réduire le souffle et les parasites. Leur contenu et leur minutage n’ont pas été modifiés.</p>
+<h2>L’arabe</h2>
+<p>L’arabe a été transcrit à partir des cassettes originales et vérifié sur l’audio nettoyé et sur la première édition imprimée (Majmaʿ al-Yamāma, Tunis, 2010). Là où l’enregistrement diffère du texte imprimé, l’enregistrement fait foi.</p>
+<p>Les cinquante-six leçons portent désormais l’arabe. Un passage du texte imprimé qui ne se trouve pas dans l’enregistrement est signalé « introuvable dans l’enregistrement ».</p>
+<h2>L’anglais</h2>
+<p>La traduction anglaise est d’Amadu Kunateh. C’est une version de travail, encore en révision.</p>
+<h2>Sources</h2>
+<p>Le Coran est cité selon la lecture de Warsh ʿan Nāfiʿ, d’après l’API ouverte du Coran (fawazahmed0/quran-api). Les sens donnés sous chaque mot ont été établis pour cette édition et vérifiés dans leur contexte. Ils s’appuient sur l’<i>Arabic–English Lexicon</i> d’E. W. Lane, dans le texte numérique de la Perseus Digital Library, et sur les racines du Quranic Arabic Corpus (<a href="https://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a>). Ils peuvent encore comporter des erreurs.</p>
+<h2>Permissions</h2>
+<p>Les enregistrements sont utilisés avec la permission de la famille de Cheikh Ibrahima. Le texte est utilisé avec la permission de ses ayants droit.</p>
+<h2>Autorisation</h2>
+<p>Édition préparée avec l’autorisation écrite de Cheikh Mouhamadoul Mahi Ibrahima Niass, Khalife général de la Fayda Tidjaniya, donnée à Kaolack le 23 décembre 2026 (14 rajab 1448). Elle autorise le travail sur l’héritage savant et spirituel de Cheikh Ibrahima, y compris son édition critique et son étude, et son adaptation aux applications numériques, avec une attention particulière à <i>Fī Riyāḍ al-Tafsīr</i>.</p>
+`,ar:`<h2>المصدر</h2>
+<p>تقوم هذه النشرة على دروس التفسير التي ألقاها الشيخ إبراهيم إنياس سنة ١٩٦٤، وهي محفوظة على أشرطة الكاسيت. والتسجيلات هي المصدر الأول للنص العربي المفرَّغ وللترجمة الإنجليزية المعروضين هنا.</p>
+<h2>التسجيلات</h2>
+<p>نُقّيت التسجيلات من الوشيش والتشويش، ولم يُغيَّر شيء من مضمونها ولا من توقيتها.</p>
+<h2>النص العربي</h2>
+<p>فُرِّغ النص العربي من الأشرطة الأصلية، وقوبل بالتسجيل المنقّى وبالطبعة الأولى (مجمع اليمامة، تونس، ٢٠١٠). وحيث يخالف التسجيلُ المطبوعَ فالمعتمد التسجيل.</p>
+<p>وقد اكتمل النص العربي في الدروس الستة والخمسين كلها، وما لم يوجد من المطبوع في التسجيل نُبِّه عليه بعبارة «غير موجود في التسجيل».</p>
+<h2>الترجمة الإنجليزية</h2>
+<p>الترجمة الإنجليزية من عمل <span dir="ltr">Amadu Kunateh</span>، وهي مسوّدة عمل ما تزال قيد المراجعة.</p>
+<h2>المراجع</h2>
+<p>الآيات برواية ورش عن نافع، من واجهة القرآن المفتوحة <span dir="ltr">(fawazahmed0/quran-api)</span>. ومعاني الكلمات أُعدّت لهذه النشرة وروجعت في سياقها، معتمدةً على معجم لين العربي الإنجليزي في نصّه الرقمي من مكتبة برسيوس الرقمية، وعلى جذور المدوّنة القرآنية العربية <span dir="ltr">(<a href="https://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a>)</span>، وقد يبقى فيها خطأ.</p>
+<h2>الإذن</h2>
+<p>تُستعمل التسجيلات بإذن أسرة الشيخ إبراهيم، ويُستعمل النص بإذن أصحاب حقوقه.</p>
+<h2>الإجازة</h2>
+<p>أُعدّت هذه النشرة بإذنٍ مكتوب من الشيخ محمد الماحي إبراهيم نياس، الخليفة العام للفيضة التجانية، صدر في كولخ في ١٤ رجب ١٤٤٨ (٢٣ ديسمبر ٢٠٢٦)، يأذن بالعمل على تراث الشيخ إبراهيم العلمي والروحي، ومنه تحقيقه ودراسته وتكييفه للتطبيقات الرقمية، مع عناية خاصة بكتاب <i>في رياض التفسير</i>.</p>
+`};
+  const L=B[lang]?lang:'en';
+  $('view').innerHTML=`<section class="page">${corners}
+<div class="rh">${H[L]}</div>
+<div class="ab"${L==='ar'?' dir="rtl" lang="ar"':L==='fr'?' lang="fr"':''}>${B[L]}
+<div class="letters">
         <a href="/app/auth/letter-ar.jpg" target="_blank" rel="noopener"><img src="/app/auth/letter-ar.jpg" alt="The letter of authorization in Arabic, ref. KGFT/00750/PAK, with the Khalifa's seal" loading="lazy"><span>العربية</span></a>
         <a href="/app/auth/letter-en.jpg" target="_blank" rel="noopener"><img src="/app/auth/letter-en.jpg" alt="The letter of authorization in English, ref. KGFT/00752/PRAK, with the Khalifa's seal" loading="lazy"><span>English</span></a>
       </div>
-      <p class="sig">niassetafsir.org · Manṭiq al-Fayḍa</p>
-    </div>
-  </section>`;
+<p class="sig">niassetafsir.org · Manṭiq al-Fayḍa</p>
+</div>
+</section>`;
   scrollTo(0,0);
 }
-
 /* ---------- lesson ---------- */
 function deco(s){return esc(s).replace(/(«[^»]*»|﴿[^﴾]*﴾)/g,'<span class="q">$1</span>')}
 function wrapWords(p,times){
@@ -599,7 +633,8 @@ function wrapWords(p,times){
 }
 async function lesson(id,verse){
   $('results').innerHTML='';
-  L=await load('l'+id);
+  try{L=await load('l'+id)}catch(e){delete cache['l'+id];offLesson();
+    $('view').innerHTML=`<section class="page">${corners}<p class="note">${t('notsaved')}</p><p class="note"><a href="#">${t('contents')}</a></p></section>`;scrollTo(0,0);return}
   const heard=HEARD[L.id]||(()=>false);L.anyAr=!!HEARD[L.id];
   const tbtn=i=>(L.nr||[]).includes(i)?`<span class="t nr">${t('nrec')}</span>`:`<button class="t" data-seek="${L.pt[i]}" aria-label="${fmt(relT(L,L.pt[i]))}, ${t('playhere')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor" stroke="none"/></svg>${fmt(relT(L,L.pt[i]))}</button>`;
   $('view').innerHTML=`
@@ -1057,11 +1092,12 @@ function lessonUrls(L){const nums=L.pt.filter(x=>x!=null);const a=Math.min(...nu
   const P0=Math.floor(a/OFF),P1=Math.floor(b/OFF);
   for(let p=P0;p<=P1;p++){const r=L.sura+p,d=DUR[r];if(!d)continue;const s=p===P0?a-p*OFF:0,e=Math.min(d,p===P1?b-p*OFF:d);for(let k=Math.floor(s/CH);k*CH<=e&&k*CH<d;k++)u.add(`/app/audio/r${r}_${k}.mp3`)}return[...u]}
 function offBtn(){if(!('caches' in window)||!navigator.serviceWorker)return'';return`<p class="off"><button id="offb" type="button">${lang==='fr'?'Garder cette leçon hors ligne':lang==='ar'?'احفظ هذا الدرس للاستماع دون إنترنت':'Keep this lesson for offline'}</button> <span id="offs"></span></p>`}
-async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),c=await caches.open('mfa-audio');
-  const have=async()=>{for(const u of us)if(!await c.match(u))return false;return true};
+async function offInit(L){const b=$('offb');if(!b)return;const us=lessonUrls(L),c=await caches.open('mfa-audio'),dc=await caches.open('mfa-data');
+  const ds=[`/app/data/l${L.id}.json`,'/app/data/verses.json','/app/data/glossfix.json'];
+  const have=async()=>{for(const u of ds)if(!await dc.match(u))return false;for(const u of us)if(!await c.match(u))return false;return true};
   const done=()=>{b.hidden=true;$('offs').textContent=lang==='fr'?'Cette leçon est gardée sur ce téléphone.':lang==='ar'?'هذا الدرس محفوظ على هاتفك.':'This lesson is kept on this phone.'};
   if(await have())return done();
-  b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
+  b.onclick=async()=>{b.disabled=true;let i=0;try{for(const u of ds){if(!await dc.match(u)){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;await dc.put(u,r)}}for(const u of us){$('offs').textContent=`${++i} / ${us.length}`;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}done()}catch{b.disabled=false;$('offs').textContent=lang==='fr'?'Échec. Réessayez en ligne.':lang==='ar'?'تعذّر الحفظ. أعد المحاولة عند الاتصال.':'Could not save. Try again when online.'}}}
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ART={1:'الاستعاذة والبسملة وسورة الفاتحة',2:'سورة البقرة ٦–٢٥',3:'سورة البقرة ٢٦–٥٩',4:'سورة البقرة ٦٠–١٠٥',5:'سورة البقرة ١٠٦–٢٠٢',6:'سورة البقرة ٢٠٣–٢٥٢',7:'سورة البقرة ٢٥٣ – آل عمران ١٤',8:'سورة آل عمران ١٥–٩١',9:'سورة آل عمران ٩٢–١٧٠',10:'سورة آل عمران ١٧١ – النساء ٢٣',11:'سورة النساء ٢٤–٨٦',12:'سورة النساء ٨٧–١٤٧',13:'سورة النساء ١٤٨ – المائدة ٢٢',14:'سورة المائدة ٢٣–٨١',15:'سورة المائدة ٨٢ – الأنعام ٣٥',16:'سورة الأنعام ٣٦–١١٠',17:'سورة الأنعام ١١١–١٦٥',18:'سورة الأعراف ١–٨٧',19:'سورة الأعراف ٨٨–١٧٠',20:'سورة الأعراف ١٧١ – الأنفال ٤٠',21:'سورة الأنفال ٤١ – التوبة ٣٣',22:'سورة التوبة ٣٤–٩٢',23:'سورة التوبة ٩٣ – يونس ٢٥',24:'سورة يونس ٢٦ – هود ٥',25:'سورة هود ٦–٨٣',26:'سورة هود ٨٤ – يوسف ٥٢',27:'سورة يوسف ٥٣ – الرعد ١٨',28:'سورة الرعد ١٩ – إبراهيم ٥٢',29:'سورة الحجر ١ – النحل ٨٩',30:'سورة النحل ٩٠ – الإسراء ١١١',31:'سورة الكهف ١–١١٠',32:'سورة مريم ١ – طه ٥٤',33:'سورة طه ٥٥ – الأنبياء ٦٣',34:'سورة الأنبياء ٦٤ – الحج ٧٨',35:'سورة المؤمنون ١ – النور ١١',36:'سورة النور ٥٣ – الفرقان ٧٧',37:'سورة الشعراء ١ – النمل ٥٥',38:'سورة النمل ٥٦ – القصص ٨٨',39:'سورة العنكبوت ١ – لقمان ٢١',40:'سورة لقمان ٢٢ – الأحزاب ٣٠',41:'سورة الأحزاب ٣١ – فاطر ١٤',42:'سورة فاطر ١٥ – الصافات ١٤٤',43:'سورة الصافات ١٤٥ – الزمر ٧٥',44:'سورة غافر ١ – فصلت ٤٦',45:'سورة فصلت ٤٧ – الدخان ٢٣',46:'سورة الدخان ٢٤ – الفتح ١٧',47:'سورة الفتح ١٨ – الذاريات ٣٠',48:'سورة الذاريات ٣١ – القمر ٥٥',49:'سورة الرحمن ١ – الحديد ٢٩',50:'سورة المجادلة ١ – الصف ١٤',51:'سورة الجمعة ١ – التحريم ١٢',52:'سورة الملك ١ – نوح ٢٨',53:'سورة الجن ١ – المرسلات ٥٠',54:'سورة النبأ ١ – الطارق ١٧',55:'سورة الأعلى ١ – المسد ٥',56:'سورة الإخلاص ١ – الناس ٦'};
 const arT=l=>ART[l.id]||l.arTitle;
@@ -1081,12 +1117,17 @@ async function search(q,into){
   if(m){refs=[[+m[1],+m[2]]];title=t('verse')}
   else if(/^\d{1,3}$/.test(q)){refs=[[+q,1]];title=t('opening')}
   else if(nm&&!/[ء-ي]/.test(q)){const s=suraByName(nm[1]);if(s){refs=[[s,+(nm[2]||1)]];title=nm[2]?t('verse'):t('opening')}}
+  const sName=()=>{const w=q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/^((?:سورة|سوره)\s+)?(.+?)\s*(\d{1,3})?$/);if(!w)return null;
+    const nq=norm(w[2]).replace(/^ال/,'');let s=null;for(let i=1;i<SAR.length;i++){const nn=norm(SAR[i]).replace(/^ال/,'');if(nn===nq){s=i;break}if(!s&&w[1]&&nq.length>=3&&nn.startsWith(nq))s=i}
+    return s?{s,a:+(w[3]||1),strong:!!(w[1]||w[3])}:null};
+  if(!refs.length&&/[ء-ي]/.test(q)){const x=sName();if(x&&x.strong){refs=[[x.s,x.a]];title=x.a>1||/\d|[٠-٩]/.test(q)?t('verse'):t('opening')}}
   if(!refs.length&&/[ء-ي]/.test(q)){
     box.innerHTML=`<div class="res"><h2>${t('searching')}</h2></div>`;
     VERSES=VERSES||await load('verses');
     if(!VERSES._n){VERSES._n={};for(const k in VERSES)if(k!=='_n')VERSES._n[k]=norm(VERSES[k])}
     const nq=norm(q);for(const k in VERSES._n){if(VERSES._n[k].includes(nq)){refs.push(k.split(':').map(Number));if(refs.length>=25)break}}
     title=t('containing',q);
+    if(!refs.length){const x=sName();if(x){refs=[[x.s,x.a]];title=t('opening')}}
   }
   refs=refs.filter(([s,a])=>IDX.ayat[s]&&a>=1&&a<=IDX.ayat[s]);
   if(!refs.length){box.innerHTML=`<div class="res"><h2>${t('none')}</h2><div class="ri"><span class="out">${t('try')}</span></div></div>`;return}

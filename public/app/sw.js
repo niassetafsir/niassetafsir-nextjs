@@ -1,11 +1,23 @@
-// Manṭiq al-Fayḍa app (/app). Text and data are kept as they are used;
+// Manṭiq al-Fayḍa app (/app). Only the page itself is fetched on install. Lessons and reference
+// data are kept in 'mfa-data' as they are opened, and kept across updates: an update re-asks
+// the site for each file, which answers 'unchanged' (304) for every file that has not changed.
+// Fonts are kept in 'mfa-static' once and never fetched again.
 // audio is kept in 'mfa-audio' when a lesson is saved or a part is played,
 // and range requests (which the audio player makes) are answered from it.
-const V='mfa-v43', AUDIO='mfa-audio';
-const SHELL=['/app','/app/fonts.css','/app/manifest.webmanifest','/app/data/index.json','/app/data/verses.json','/app/data/rootmap.json','/app/data/rootgloss.json','/app/data/glossfix.json','/app/data/lane/index.json',
-  '/app/f/alkalami-arabic-400-normal.woff2','/app/f/alkalami-extra-400-normal.woff2','/app/f/gentium-book-plus-latin-400-italic.woff2','/app/f/gentium-book-plus-latin-400-normal.woff2','/app/f/gentium-book-plus-latin-700-normal.woff2','/app/f/gentium-book-plus-latin-ext-400-italic.woff2','/app/f/gentium-book-plus-latin-ext-400-normal.woff2','/app/f/gentium-book-plus-latin-ext-700-normal.woff2','/app/f/harmattan-arabic-400-normal.woff2','/app/f/harmattan-arabic-700-normal.woff2','/app/f/harmattan-extra-400-normal.woff2','/app/f/harmattan-extra-700-normal.woff2','/app/data/l1.json','/app/data/l2.json','/app/data/l3.json','/app/data/l4.json','/app/data/l5.json','/app/data/l6.json','/app/data/l7.json','/app/data/l8.json','/app/data/l9.json','/app/data/l10.json','/app/data/l11.json','/app/data/l12.json','/app/data/l13.json','/app/data/l14.json','/app/data/l15.json','/app/data/l16.json','/app/data/l17.json','/app/data/l18.json','/app/data/l19.json','/app/data/l20.json','/app/data/l21.json','/app/data/l22.json','/app/data/l23.json','/app/data/l24.json','/app/data/l25.json','/app/data/l26.json','/app/data/l27.json','/app/data/l28.json','/app/data/l29.json','/app/data/l30.json','/app/data/l31.json','/app/data/l32.json','/app/data/l33.json','/app/data/l34.json','/app/data/l35.json','/app/data/l36.json','/app/data/l37.json','/app/data/l38.json','/app/data/l39.json','/app/data/l40.json','/app/data/l41.json','/app/data/l42.json','/app/data/l43.json','/app/data/l44.json','/app/data/l45.json','/app/data/l46.json','/app/data/l47.json','/app/data/l48.json','/app/data/l49.json','/app/data/l50.json','/app/data/l51.json','/app/data/l52.json','/app/data/l53.json','/app/data/l54.json','/app/data/l55.json','/app/data/l56.json'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mfa-v')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const V='mfa-v44', AUDIO='mfa-audio', DATA='mfa-data', STATIC='mfa-static';
+const SHELL=['/app', '/app/fonts.css', '/app/manifest.webmanifest', '/app/data/index.json', '/app/data/rootmap.json', '/app/data/rootgloss.json', '/app/data/lane/index.json'];
+const FONTS=['/app/f/alkalami-arabic-400-normal.woff2', '/app/f/alkalami-extra-400-normal.woff2', '/app/f/gentium-book-plus-latin-400-italic.woff2', '/app/f/gentium-book-plus-latin-400-normal.woff2', '/app/f/gentium-book-plus-latin-700-normal.woff2', '/app/f/gentium-book-plus-latin-ext-400-italic.woff2', '/app/f/gentium-book-plus-latin-ext-400-normal.woff2', '/app/f/gentium-book-plus-latin-ext-700-normal.woff2', '/app/f/harmattan-arabic-400-normal.woff2', '/app/f/harmattan-arabic-700-normal.woff2', '/app/f/harmattan-extra-400-normal.woff2', '/app/f/harmattan-extra-700-normal.woff2'];
+self.addEventListener('install',e=>{e.waitUntil(Promise.all([
+  caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'no-cache'})))),
+  caches.open(STATIC).then(async c=>{for(const u of FONTS)if(!await c.match(u))await c.add(u).catch(()=>{})})
+]).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(async ks=>{
+  const old=ks.filter(k=>k.startsWith('mfa-v')&&k!==V),d=await caches.open(DATA),f=await caches.open(STATIC);
+  // carry lessons and fonts kept by earlier versions across, so nothing already saved is lost
+  for(const k of old){const c=await caches.open(k);for(const r of await c.keys()){const p=new URL(r.url).pathname;
+    if(/^\/app\/data\/.+\.json$/.test(p)&&!SHELL.includes(p)&&!await d.match(p))await d.put(p,await c.match(r));
+    else if(p.startsWith('/app/f/')&&!await f.match(p))await f.put(p,await c.match(r))}}
+  await Promise.all(old.map(k=>caches.delete(k)))}).then(()=>self.clients.claim()))});
 async function audio(req){
   const c=await caches.open(AUDIO), url=new URL(req.url).pathname;
   let hit=await c.match(url);
@@ -28,9 +40,11 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.startsWith('/app/audio/')){e.respondWith(audio(e.request));return}
   const key=e.request.mode==='navigate'?'/app':u.pathname;
   // The page and its text: ask the site first, for up to 2 seconds, so a new version shows on the first tap;
-  // offline or slow, the saved copy. Fonts and the rest: saved copy first.
+  // offline or slow, the saved copy. Fonts: saved copy first. Lesson files live in DATA so updates keep them.
+  const isData=/^\/app\/data\/.+\.json$/.test(u.pathname)&&!SHELL.includes(u.pathname);
+  const isFont=u.pathname.startsWith('/app/f/');
   const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.json')||u.pathname.endsWith('.webmanifest');
-  e.respondWith(caches.open(V).then(async c=>{
+  e.respondWith(caches.open(isData?DATA:isFont?STATIC:V).then(async c=>{
     const hit=await c.match(key);
     const net=(fresh?fetch(u.href,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{if(r.ok)c.put(key,r.clone());return r});
     if(!fresh)return hit||net.catch(()=>hit);
