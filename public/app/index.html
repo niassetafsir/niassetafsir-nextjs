@@ -532,7 +532,7 @@ function home(){
   ${pl?`<a class="cont" href="#l${pl.id}"><svg viewBox="-10 -10 20 20"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg><div><b>${t('lesson',pl.id)} · ${esc(short(pl.title))}</b><span>${t('stopped',fmt(pos.rel||0),fmt(pl.dur))}</span></div><i>${t('resume')}</i></a>`:''}
   <section class="page">${corners}
     <h2 class="rh">${t('contents')}</h2>
-    <div class="seg2" role="tablist"><button data-toc="s" aria-selected="${TOC!=='l'}">${t('tlessons')}</button><button data-toc="l" aria-selected="${TOC==='l'}">${t('lessonsT')}</button></div>
+    <div class="seg2" role="tablist"><button role="tab" data-toc="s" aria-selected="${TOC!=='l'}">${t('tlessons')}</button><button role="tab" data-toc="l" aria-selected="${TOC==='l'}">${t('lessonsT')}</button></div>
     <div class="toc">${TOC==='l'?lessonToc():suraToc()}</div>
   </section>
   ${savedList()}
@@ -623,7 +623,7 @@ function about(){
 `};
   const L=B[lang]?lang:'en';
   $('view').innerHTML=`<section class="page">${corners}
-<div class="rh">${H[L]}</div>
+<h1 class="rh">${H[L]}</h1>
 <div class="ab"${L==='ar'?' dir="rtl" lang="ar"':L==='fr'?' lang="fr"':''}>${B[L]}
 <div class="letters">
         <a href="/app/auth/letter-ar.jpg" target="_blank" rel="noopener"><img src="/app/auth/letter-ar.jpg" alt="The letter of authorization in Arabic, ref. KGFT/00750/PAK, with the Khalifa's seal" loading="lazy"><span>العربية</span></a>
@@ -685,7 +685,7 @@ async function lesson(id,verse){
   if(cont){$('player').classList.add('show');lastP=-1;lastW=null;tick(PL.time());showCurrent(true)}else PL.open(L);offInit(L);
   if(cont){}
   else if(JUMP!=null){const jt=JUMP;JUMP=null;await PL.at(jt);lastP=-1;tick(jt);showCurrent(true);stat(t('shared',fmt(relT(L,jt))))}
-  else if(GOP!=null){const pp=GOP,gp=GOPLAY;GOP=null;GOPLAY=false;const el=$('p'+pp);if(gp&&!(pp>0&&el)){await PL.at(L.pt[0],true)}if(pp>0&&el){await PL.at(L.pt[pp],gp);lastP=-1;tick(L.pt[pp]);el.closest('.blk').scrollIntoView({block:'start'});scrollBy(0,-70)}else scrollTo(0,0)}
+  else if(GOP!=null){const pp=GOP,gp=GOPLAY,gv=GOPV;GOP=null;GOPLAY=false;GOPV=0;setTimeout(()=>gv&&markV(gv),300);const el=$('p'+pp);if(gp&&!(pp>0&&el)){await PL.at(L.pt[0],true)}if(pp>0&&el){await PL.at(L.pt[pp],gp);lastP=-1;tick(L.pt[pp]);el.closest('.blk').scrollIntoView({block:'start'});scrollBy(0,-70)}else scrollTo(0,0)}
   else if(verse){await goVerse(verse)}
   else{scrollTo(0,0);const pos=store.get('mf-pos');if(pos&&pos.id===L.id&&pos.t>L.pt[0]+5){await PL.at(pos.t);showCurrent(true);stat(t('ready',fmt(relT(L,pos.t))))}}
 }
@@ -700,14 +700,15 @@ function curVerseBtn(){const bs=[...document.querySelectorAll('.vl button')];let
 async function stepVerse(d){const{bs,c}=curVerseBtn();if(!bs.length)return;let i=c?bs.indexOf(c)+d:(d>0?0:-1);if(i<0||i>=bs.length)return;
   const b=bs[i];bs.forEach(x=>x.classList.remove('cur'));b.classList.add('cur');const box=b.parentElement;box.scrollTo({left:b.offsetLeft-box.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
   VSTEP=Date.now();await goVerse(b.dataset.v)}
-let VSTEP=0,GOPLAY=false;
+let VSTEP=0,GOPLAY=false,GOPV=0;
+function markV(s){const b=document.querySelector(`.vl button[data-v="${s}:1"]`);if(!b)return;document.querySelectorAll('.vl button.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');b.scrollIntoView({inline:'center',block:'nearest'});VSTEP=Date.now()}
 // Sūra to sūra (AK, Jan 2027): « » beside the verse arrows. While the recording plays, it carries on from the new sūra.
 function curSura(){if(PL.cur&&PL.cur.id===L.id&&!au.paused&&PL.rec)return PL.rec===1&&L.id===1&&lastP>=0&&lastP<IDX.suraStart[1][1]?0:PL.rec;
   const sb=document.querySelector('.seg')?.getBoundingClientRect().bottom||140;const top=[...document.querySelectorAll('#text .arc p[id]:not([hidden])')].find(e=>e.getBoundingClientRect().bottom>sb+8);const pp=top?+top.id.slice(1):0;
   let cur=0;for(const[s,[l,p]] of Object.entries(IDX.suraStart)){if(l<L.id||(l===L.id&&p<=pp)){if(+s>cur)cur=+s}}return cur}
 async function stepSura(d){const s=curSura()+d;if(s<0||s>114)return;const[ln,pp]=s===0?[1,0]:IDX.suraStart[s]||[];if(!ln)return;const play=!au.paused;
-  if(ln===L.id){const el=$('p'+pp);VSTEP=Date.now();await PL.at(L.pt[pp],play);lastP=-1;tick(L.pt[pp]);if(el&&pp>0){el.scrollIntoView({block:'start'});scrollBy(0,-((document.querySelector('.seg')?.getBoundingClientRect().height||60)+12))}else scrollTo(0,0);vlMark(pp)}
-  else{GOP=pp;GOPLAY=play;location.hash='#l'+ln}
+  if(ln===L.id){const el=$('p'+pp);markV(s);VSTEP=Date.now();await PL.at(L.pt[pp],play);lastP=-1;tick(L.pt[pp]);if(el&&pp>0){el.scrollIntoView({block:'start'});scrollBy(0,-((document.querySelector('.seg')?.getBoundingClientRect().height||60)+12))}else scrollTo(0,0)}
+  else{GOP=pp;GOPLAY=play;GOPV=s;location.hash='#l'+ln}
   toast(s===0?t('intro'):SN(s))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sstep]');if(b)stepSura(+b.dataset.sstep)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vstep]');if(b)stepVerse(+b.dataset.vstep)});
