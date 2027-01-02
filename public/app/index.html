@@ -190,6 +190,12 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 190px}
 @media(max-width:600px){.page{padding:22px 14px}.page::before{inset:5px;border-width:1px}.page::after,.page>.cn{display:none}.blk{margin-inline:-6px;padding-inline:8px}}
 .rh{text-align:center;font-variant:small-caps;letter-spacing:.14em;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:4px;margin:0 0 18px}
 .toc{display:grid;gap:0}
+.seg2{display:flex;gap:4px;padding:4px;margin:0 auto 14px;width:max-content;border-radius:999px;background:var(--paper2);border:1px solid #cdbf99}
+.seg2 button{border:0;background:none;padding:8px 22px;border-radius:999px;font:inherit;font-size:16px;color:var(--ink);min-height:40px;cursor:pointer}
+.seg2 button[aria-selected=true]{background:var(--cloth);color:var(--goldl)}
+.more .sh{margin:22px 0 4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.more .mrow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.more button.mrow{width:100%;background:none;border:0;border-top:1px solid #d6c9a5;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .mast{display:flex;align-items:center;gap:14px;justify-content:center;padding:14px 16px 10px;margin:0 auto;max-width:900px}
 .mast .alk{white-space:nowrap;font-size:26px;flex:none;line-height:1.2;color:var(--goldl)}
 .mast .mt{display:grid;gap:1px;border-inline-start:2px solid var(--gold);padding-inline-start:12px}
@@ -410,7 +416,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 const setNight=on=>{document.documentElement.classList.toggle('night',on);$('night').setAttribute('aria-pressed',on);store.set('mf-night',on)};
 setNight(!!store.get('mf-night'));$('night').onclick=()=>setNight(!document.documentElement.classList.contains('night'));
 const T={
-en:{contents:'Sūras',sofar:'to 18 so far',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'More',tsaved:'Saved',tsearch:'Search',tlessons:'Sūras',intro:'Introduction',introsub:'On tafsīr, the istiʿādha and the basmala',lessonsr:(a,b)=>`Lessons ${a}–${b}`,parts:n=>`${n} lessons`,search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
+en:{contents:'Contents',sofar:'to 18 so far',ayat:'āyāt',bysura:'Browse by sūra',clear:'Clear',recent:'Recent',nosavedyet:'Nothing saved yet. Tap the ribbon beside any passage to keep it here.',off:'Off',on:'On',language:'Language',more:'More',tmore:'Settings',tsaved:'Saved',tsearch:'Search',tlessons:'Sūras',lessonsT:'Lessons',display:'Reading',elsewhere:'Manṭiq al-Fayḍa elsewhere',site:'niassetafsir.org',sitesub:'Every lesson, the verse pages and the indexes',yt:'YouTube',ytsub:'Read-along videos of the recordings',shareapp:'Share the app',feedback:'Send feedback',feedbacksub:'A mistake, a suggestion or a question',backup:'Saved passages',export:'Save a copy',import:'Restore a copy',backupsub:'Move your saved passages and notes to another phone',restored:n=>`${n} saved passages restored`,intro:'Introduction',introsub:'On tafsīr, the istiʿādha and the basmala',lessonsr:(a,b)=>`Lessons ${a}–${b}`,parts:n=>`${n} lessons`,search:'Find a verse: 2:255, Baqara 30, or Arabic',findverse:'Find a verse',night:'Night reading',lang:'Français',
  sub:"The tafsīr of Shaykh Ibrāhīm Niasse",begin:'Begin with Lesson 1',cont:n=>`Continue Lesson ${n}`,lesson:n=>`Lesson ${n}`,
  stopped:(a,b)=>`Stopped at ${a} of ${b}`,resume:'Resume',note:'The 1964 recordings, noise-reduced and compressed for phones. The English is a draft translation. The Arabic text appears lesson by lesson as it is checked against the recording.',
  aboutlink:'About this edition',saved:'Saved passages',nosaved:'',rh:n=>`Manṭiq al-Fayḍa · Lesson ${n}`,both:'Both',ar:'Arabic',en:'English',size:'Text size',
@@ -425,7 +431,7 @@ en:{contents:'Sūras',sofar:'to 18 so far',ayat:'āyāt',bysura:'Browse by sūra
  lanemore:'… the entry continues in Lane.',nolane:'No Lane entry for this root.',close:'Close',word:'Word',
  save:'Save this passage',unsave:'Remove from saved',savedT:'Saved. Add a note below if you like.',removedT:'Removed from saved',notePh:'Your note (optional)',noteSave:'Save note',open:'Open',
  about:'About',pos:{noun:'noun',verb:'verb',adj:'adjective','proper noun':'proper name'}},
-fr:{contents:'Sourates',sofar:'jusqu’à 18 pour l’instant',ayat:'versets',bysura:'Parcourir par sourate',clear:'Effacer',recent:'Récents',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Plus',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Sourates',intro:'Introduction',introsub:'Sur le tafsīr, l’istiʿādha et la basmala',lessonsr:(a,b)=>`Leçons ${a} à ${b}`,parts:n=>`${n} leçons`,search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
+fr:{contents:'Sommaire',sofar:'jusqu’à 18 pour l’instant',ayat:'versets',bysura:'Parcourir par sourate',clear:'Effacer',recent:'Récents',nosavedyet:'Rien d’enregistré pour l’instant. Touchez le ruban à côté d’un passage pour le garder ici.',off:'Désactivé',on:'Activé',language:'Langue',more:'Plus',tmore:'Réglages',tsaved:'Enregistrés',tsearch:'Recherche',tlessons:'Sourates',lessonsT:'Leçons',display:'Lecture',elsewhere:'Manṭiq al-Fayḍa ailleurs',site:'niassetafsir.org',sitesub:'Toutes les leçons, les pages des versets et les index',yt:'YouTube',ytsub:'Vidéos des enregistrements avec le texte',shareapp:'Partager l’application',feedback:'Envoyer un avis',feedbacksub:'Une erreur, une suggestion ou une question',backup:'Passages enregistrés',export:'Enregistrer une copie',import:'Restaurer une copie',backupsub:'Transférer vos passages et notes vers un autre téléphone',restored:n=>`${n} passages restaurés`,intro:'Introduction',introsub:'Sur le tafsīr, l’istiʿādha et la basmala',lessonsr:(a,b)=>`Leçons ${a} à ${b}`,parts:n=>`${n} leçons`,search:'Trouver un verset : 2:255, Baqara 30, ou en arabe',findverse:'Trouver un verset',night:'Lecture de nuit',lang:'العربية',
  sub:"Tafsir de Cheikh Ibrahima Niass",begin:'Commencer par la leçon 1',cont:n=>`Reprendre la leçon ${n}`,lesson:n=>`Leçon ${n}`,
  stopped:(a,b)=>`Arrêté à ${a} sur ${b}`,resume:'Reprendre',note:"Les enregistrements de 1964, débruités et compressés pour le téléphone. L'anglais est une traduction provisoire. Le texte arabe paraît leçon par leçon, à mesure qu'il est vérifié sur l'enregistrement.",
  aboutlink:'À propos de cette édition',saved:'Passages enregistrés',rh:n=>`Manṭiq al-Fayḍa · Leçon ${n}`,both:'Les deux',ar:'Arabe',en:'Anglais',size:'Taille du texte',
@@ -440,8 +446,8 @@ fr:{contents:'Sourates',sofar:'jusqu’à 18 pour l’instant',ayat:'versets',by
  lanemore:"… l'article continue dans Lane.",nolane:'Pas d’article de Lane pour cette racine.',close:'Fermer',word:'Mot',
  save:'Enregistrer ce passage',unsave:'Retirer des passages enregistrés',savedT:'Enregistré. Ajoutez une note si vous le souhaitez.',removedT:'Retiré',notePh:'Votre note (facultatif)',noteSave:'Enregistrer la note',open:'Ouvrir',
  about:'À propos',pos:{noun:'nom',verb:'verbe',adj:'adjectif','proper noun':'nom propre'}},
-ar:{contents:'السور',sofar:'حتى ١٨ إلى الآن',ayat:'آية',bysura:'تصفّح حسب السورة',clear:'مسح',recent:'عمليات البحث الأخيرة',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'المزيد',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'السور',intro:'المقدمة',introsub:'في التفسير والاستعاذة والبسملة',lessonsr:(a,b)=>`الدروس ${AN(a)}–${AN(b)}`,parts:n=>`${AN(n)} ${n<11?'دروس':'درسًا'}`,search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
- sub:"بصوته، من تسجيلات سنة ١٩٦٤",begin:'ابدأ بالدرس الأول',cont:n=>`تابع الدرس ${n}`,lesson:n=>`الدرس ${n}`,
+ar:{contents:'الفهرس',sofar:'حتى ١٨ إلى الآن',ayat:'آية',bysura:'تصفّح حسب السورة',clear:'مسح',recent:'عمليات البحث الأخيرة',nosavedyet:'لا شيء محفوظ بعد. اضغط الشريط بجانب أي مقطع ليُحفظ هنا.',off:'متوقف',on:'مفعّل',language:'اللغة',more:'المزيد',tmore:'الإعدادات',tsaved:'المحفوظات',tsearch:'البحث',tlessons:'السور',lessonsT:'الدروس',display:'القراءة',elsewhere:'منطق الفيضة في أماكن أخرى',site:'niassetafsir.org',sitesub:'جميع الدروس وصفحات الآيات والفهارس',yt:'يوتيوب',ytsub:'مقاطع التسجيلات مع النص',shareapp:'شارك التطبيق',feedback:'أرسل ملاحظة',feedbacksub:'خطأ أو اقتراح أو سؤال',backup:'المقاطع المحفوظة',export:'احفظ نسخة',import:'استرجع نسخة',backupsub:'انقل مقاطعك المحفوظة وملاحظاتك إلى هاتف آخر',restored:n=>`استُرجع ${AN(n)} مقطعًا`,intro:'المقدمة',introsub:'في التفسير والاستعاذة والبسملة',lessonsr:(a,b)=>`الدروس ${AN(a)}–${AN(b)}`,parts:n=>`${AN(n)} ${n<11?'دروس':'درسًا'}`,search:'ابحث عن آية: ٢:٢٥٥، البقرة ٣٠، أو بكلمات عربية',findverse:'ابحث عن آية',night:'القراءة الليلية',lang:'English',
+ sub:"تفسير الشيخ إبراهيم إنياس",begin:'ابدأ بالدرس الأول',cont:n=>`تابع الدرس ${n}`,lesson:n=>`الدرس ${n}`,
  stopped:(a,b)=>`توقفتَ عند ${a} من ${b}`,resume:'تابِع',note:'تسجيلات سنة ١٩٦٤، مُنقّاة من الضجيج ومضغوطة للهاتف. الترجمة الإنجليزية مسودة. يظهر النص العربي درسًا درسًا كلما قوبل بالتسجيل.',
  aboutlink:'عن هذه النشرة',saved:'المقاطع المحفوظة',rh:n=>`منطق الفيضة · الدرس ${n}`,both:'كلاهما',ar:'العربية',en:'الإنجليزية',size:'حجم الخط',
  versesin:n=>`آيات هذا الدرس · ${n}`,noar:'يظهر النص العربي لهذا الدرس هنا بعد مقابلته بالتسجيل.',
@@ -492,7 +498,8 @@ function home(){
   ${pl?`<a class="cont" href="#l${pl.id}"><svg viewBox="-10 -10 20 20"><use href="#star8" x="-10" y="-10" width="20" height="20"/></svg><div><b>${t('lesson',pl.id)} · ${esc(short(pl.title))}</b><span>${t('stopped',fmt(pos.rel||0),fmt(pl.dur))}</span></div><i>${t('resume')}</i></a>`:''}
   <section class="page">${corners}
     <h2 class="rh">${t('contents')}</h2>
-    <div class="toc">${suraToc()}</div>
+    <div class="seg2" role="tablist"><button data-toc="s" aria-selected="${TOC!=='l'}">${t('tlessons')}</button><button data-toc="l" aria-selected="${TOC==='l'}">${t('lessonsT')}</button></div>
+    <div class="toc">${TOC==='l'?lessonToc():suraToc()}</div>
   </section>
   ${savedList()}
   <p class="note">${t('note')} <a href="#about">${t('aboutlink')}</a></p>`;
@@ -502,6 +509,14 @@ function home(){
 // Contents grouped by the sūra each lesson begins in; only the sūra you are in is open.
 // Contents by sūra, as a reader looks for it, with the Introduction (on tafsīr, the istiʿādha and the
 // basmala) apart from al-Fātiḥa (AK, Jan 2027). A sūra that runs across lessons lists them as its parts.
+let TOC=store.get('mf-toc')||'s';
+function lessonToc(){return IDX.lessons.map(l=>`
+      <a class="tr" href="#l${l.id}">
+        <div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>${lang==='ar'?AN(l.id):l.id}</div>
+        <div>${lang==='ar'?`<h3 class="arh" lang="ar">${esc(arT(l))}</h3>`:`<h3>${esc(short(l.title))}</h3>`}<div class="m"><b>${esc(rng(l.range))}</b></div></div>
+        <div><div class="am">${esc(l.arTitle)}</div><div class="du" dir="ltr">${hm(l.dur)}</div></div>
+      </a>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toc]');if(!b)return;TOC=b.dataset.toc;store.set('mf-toc',TOC);const y=scrollY;home();scrollTo(0,y)});
 function suraToc(){
   const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const intro=`<a class="tr su" href="#l1"><div class="med"><svg viewBox="-11 -11 22 22"><use href="#medal" x="-11" y="-11" width="22" height="22"/></svg>·</div><div><h3>${t('intro')}</h3><div class="m">${t('introsub')}</div></div><div><div class="am">المقدمة</div></div></a>`;
@@ -1096,15 +1111,32 @@ function searchPage(){cancelAnimationFrame(raf);$('results').innerHTML='';const 
   scrollTo(0,0);setTimeout(()=>$('q2').focus(),60)}
 function savedPage(){cancelAnimationFrame(raf);$('results').innerHTML='';$('view').innerHTML=(savedList()||`<section class="page">${corners}<div class="rh">${t('saved')}</div><p class="empty">${t('nosavedyet')}</p></section>`).replace('<div class="rh">','<h1 class="rh">').replace(/(<h1 class="rh">[^<]*)<\/div>/,'$1</h1>');scrollTo(0,0)}
 function morePage(){cancelAnimationFrame(raf);$('results').innerHTML='';const night=document.documentElement.classList.contains('night');
-  $('view').innerHTML=`<section class="page more">${corners}<h1 class="rh">${t('more')}</h1>
+  const go=(href,k,sub,ext)=>`<a class="mrow link" href="${href}"${ext?' target="_blank" rel="noopener"':''}><span><b>${t(k)}</b>${sub?`<small>${t(sub)}</small>`:''}</span><span aria-hidden="true">›</span></a>`;
+  $('view').innerHTML=`<section class="page more">${corners}<h1 class="rh">${t('tmore')}</h1>
+  <h2 class="sh">${t('display')}</h2>
   <div class="mrow"><span>${t('language')}</span><div class="opts">${[['en','English'],['fr','Français'],['ar','العربية']].map(([k,n])=>`<button data-setlang="${k}" aria-pressed="${lang===k}">${n}</button>`).join('')}</div></div>
   <div class="mrow"><span>${t('night')}</span><div class="opts"><button id="mnight" aria-pressed="${night}">${night?t('on'):t('off')}</button></div></div>
   <div class="mrow"><span>${t('size')}</span><div class="opts">${[[-1,'A'],[0,'A'],[1,'A'],[2,'A']].map(([k,n],i)=>`<button data-setsize="${k}" style="font-size:${14+i*3}px" aria-pressed="${size===k}">${n}</button>`).join('')}</div></div>
-  <a class="mrow link" href="#about"><span>${t('about')}</span><span aria-hidden="true">›</span></a>
+  <h2 class="sh">${t('backup')}</h2>
+  <div class="mrow"><span><small>${t('backupsub')}</small></span><div class="opts"><button id="bexp">${t('export')}</button><button id="bimp">${t('import')}</button></div></div>
+  <input id="bfile" type="file" accept="application/json,.json" hidden>
+  <h2 class="sh">${t('elsewhere')}</h2>
+  ${go('https://niassetafsir.org','site','sitesub',1)}
+  ${go('https://www.youtube.com/@niassetafsir','yt','ytsub',1)}
+  <button class="mrow link" id="mshare"><span><b>${t('shareapp')}</b></span><span aria-hidden="true">›</span></button>
+  ${go('https://niassetafsir.org/get-involved','feedback','feedbacksub',1)}
+  ${go('#about','about','',0)}
   </section>`;
   document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{lang=b.dataset.setlang;store.set('mf-lang',lang);applyStatic();morePage();setTab('more')});
   $('mnight').onclick=()=>{setNight(!document.documentElement.classList.contains('night'));morePage()};
   document.querySelectorAll('[data-setsize]').forEach(b=>b.onclick=()=>{size=+b.dataset.setsize;setSize();morePage()});
+  // No account: saved passages live on this phone, and a copy can be carried to another.
+  $('bexp').onclick=()=>{const blob=new Blob([JSON.stringify({app:'mantiq-al-fayda',v:1,saved:bmAll()})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mantiq-al-fayda-saved.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+  $('bimp').onclick=()=>$('bfile').click();
+  $('bfile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=JSON.parse(await f.text());if(!d||typeof d.saved!=='object')throw 0;
+    const all={...bmAll(),...d.saved};store.set('mf-bm',all);toast(t('restored',Object.keys(d.saved).length))}catch(_){toast('✕')}};
+  $('mshare').onclick=async()=>{const u='https://niassetafsir.org/app';try{if(navigator.share)await navigator.share({title:'Manṭiq al-Fayḍa',url:u});else{await navigator.clipboard.writeText(u);toast(u)}}catch(_){}};
   scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
   setTab(h==='saved'?'saved':h==='more'||h==='about'?'more':h==='search'?'search':'lessons');
@@ -1126,7 +1158,7 @@ $('plab').style.cursor='pointer';$('plab').onclick=()=>{if(PL.cur&&location.hash
   <a href="#" data-tab="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><span data-t="tlessons">Lessons</span></a>
   <a href="#search" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-t="tsearch">Search</span></a>
   <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="tsaved">Saved</span></a>
-  <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span data-t="tmore">More</span></a>
+  <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="tmore">More</span></a>
 </nav>
 <script>if('serviceWorker' in navigator){const SW=navigator.serviceWorker,had=!!SW.controller;let done=false;
 // A new version takes over by itself: reload once, unless the recording is playing.
