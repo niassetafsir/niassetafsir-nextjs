@@ -46,7 +46,7 @@ export default async function HomePage() {
         <h1 className="folio-title-ar" dir="rtl">منطق الفيضة</h1>
         <p className="folio-title-sub" dir="rtl">مَجْمُوعُ التَّفْسِيرِ لِصَاحِبِ الفَيْضَةِ وَأَصْحَابِهِ</p>
         <p className="folio-title-en">Manṭiq al-Fayḍa · The Speech of the Flood</p>
-        <p className="folio-title-en" style={{ marginTop: 2 }}>The tafsīr of Shaykh Ibrāhīm Niasse, in his own voice.</p>
+        <p className="folio-title-en" style={{ marginTop: 2 }}>The tafsīr of Shaykh Ibrāhīm Niasse, in his original recordings.</p>
         <p className="folio-title-en" style={{ marginTop: 6, fontStyle: 'normal', fontSize: 13.5 }}>
           <Link href="/about" className="hover:text-gold underline underline-offset-4 decoration-1">About this site and its name</Link>
         </p>
